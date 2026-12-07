@@ -20,6 +20,9 @@
 - **Benefit check (CTL-MON-10).** Predictive and generative AI from Limited tier now has to show that the service got
   better: expected benefit and baseline before go-live, a dated check after, and a continue, change or stop decision.
   Agents keep CTL-MON-09. 60 controls, all verified (ADR 024).
+- **Supplier contract terms.** The vendor assessment template asks three more questions: whether the contract says what
+  the AI may and may not do, bars training on your data without written agreement, and requires an updated list of
+  models, datasets and components. The agent brief's vendor line carries the first two.
 
 ## 0.5.1 (2026-11-10)
 Corrections and clarity after a practitioner review of 0.5.0. No change to scoring, controls or mappings.
