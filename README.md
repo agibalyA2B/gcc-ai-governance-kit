@@ -47,6 +47,9 @@ Qatar, Bahrain, Oman and Kuwait.
 | **Action matrix** | For six actions (classify or route, recommend, draft, update a record, communicate with the customer, decide), the kit pre-fills what the AI may do (Allowed, Needs approval or Blocked) from the recommended level and the tier. You can tighten a row, never loosen it, and add limits, reversibility and an approver role. |
 | **Agent brief** | One extra step turns the assessment into a six-block delegation brief: intent and when to stop, context, constraints, authority, evidence (four records linked to the controls) and done. Copy or download it as a committee annex or an engineering handover spec, with only the warnings your answers point to. It is a contract, not an enforcement mechanism. |
 | **Release stage** | Record where each deployment is on the release ladder (Pre-pilot to Controlled expansion). A banner warns when it runs at Bounded or Expansion while a stop-switch, logging or oversight control is marked Gap. |
+| **Launch checklist** | 16 checks before an agent moves up the release ladder, five of them for voice agents, each with the evidence to show and the stage that needs it. Open checks appear in the stage warning, the brief and the XLSX export. |
+| **"Not defensible as designed"** | A verdict when the design asks for more than any oversight setting covers (for example, a High-risk use case updating records alone for a day or longer), with the fix for each reason. |
+| **Organisation check** | Six questions about policy, accountability, committee, register, literacy and incidents give a readiness stage, not a score, beside evidence counts across your register and the most common gaps. |
 | **Fix in this order** | Lists the controls marked Gap or Partly met with their prerequisites first (for example the register before re-tiering, event logging before the agent audit trail), on screen and in the committee PDF. Every ordering link and its basis is in the [content audit](docs/content-audit.md). |
 | **Target-framework gap count** | Pick the framework you work towards (for example the UAE CSC AI Security Policy, ISO/IEC 42001 or NIST AI RMF) and see how many mapped controls are still open; NIST is grouped by Govern, Map, Measure and Manage. A count of kit controls, not a conformity assessment. |
 | **Honest verification** | Each control shows its sources and whether its references were checked against them: **all 60 verified**. See the [content audit](docs/content-audit.md). |
@@ -136,10 +139,7 @@ npm test && npm run e2e    # unit and end-to-end tests
 
 ## Roadmap
 
-- **First, binding instruments:** DIFC Regulation 10 (autonomous and semi-autonomous systems) and the CBUAE guidance
-  note (February 2026), so regulated firms see what is mandatory before what is good practice.
-- **Next:** an agent launch checklist per use case (with checks for voice and contact-centre agents); a "not
-  defensible as designed" verdict; an Organisation view with a readiness stage and evidence counts.
+- **First:** the CBUAE guidance note (February 2026), for licensed financial institutions.
 - **Later:** more GCC frameworks (the Saudi PDPL, Qatar, Bahrain, Oman, Kuwait); shareable read-only links; an
   assessment-history diff per use case.
 
@@ -170,7 +170,8 @@ and governance programmes in UAE federal government.
   وقانون الاتحاد الأوروبي، إضافةً إلى كود الإمارات للخدمات الحكومية وتصفير البيروقراطية والدليل الاتحادي للذكاء الاصطناعي المساعد. وتوصي الحقيبة بمستوى الاستقلالية المناسب للذكاء الاصطناعي وفق مصفوفة الأولويات الحكومية.
 - تحديد ما يجوز للذكاء الاصطناعي فعله في كل إجراء (مسموح، أو يحتاج إلى موافقة، أو محظور)، مع إمكانية التشديد دون التخفيف؛
 - إنشاء موجز تفويض من ستة بنود، كملحق للجنة أو كمواصفات تسليم للفريق التقني، مع التنبيهات التي تخص حالتك فقط؛
-- تسجيل مرحلة الإطلاق لكل نشر، مع تنبيه إذا بلغ مرحلة التنفيذ وفي الأساسيات فجوات.
+- تسجيل مرحلة الإطلاق لكل نشر، مع تنبيه إذا بلغ مرحلة التنفيذ وفي الأساسيات فجوات؛
+- قائمة تحقق قبل إطلاق الوكلاء، وفحص لجاهزية الجهة.
 
 تعمل بالكامل داخل المتصفح، ولا تغادر بياناتك جهازك.
 تُفتح الواجهة بالإنجليزية؛ اضغط «عربي» في أعلى الصفحة وسيُحفظ اختيارك.

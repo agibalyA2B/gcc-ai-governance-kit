@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 (2026-12-07)
+Before an agent goes live: a launch checklist, operating conditions and a plain verdict when a design cannot be
+defended, plus a readiness check for the organisation. Scoring, weights and autonomy levels are unchanged, and 0.5
+registers still load.
+
+**If you upgrade:** a deployment already at Shadow or later shows the release-stage warning until its launch checks are
+answered.
 
 - **Agent launch checklist.** 16 checks in English and Arabic on the Agent brief step, each with the evidence to show,
   the controls it supports and the release stage it must be complete for. Five are for voice agents and show only when
