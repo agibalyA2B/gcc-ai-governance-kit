@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-- **Agent launch checklist (data).** 16 checks in English and Arabic, each with the evidence to show, the controls it
-  supports and the release stage it must be complete for. Five are for voice agents (ADR 020).
+- **Agent launch checklist.** 16 checks in English and Arabic on the Agent brief step, each with the evidence to show,
+  the controls it supports and the release stage it must be complete for. Five are for voice agents and show only when
+  the new channel field says voice. Open checks join the release-stage banner, the brief and the XLSX export (ADR 020).
 
 ## 0.5.1 (2026-11-10)
 Corrections and clarity after a practitioner review of 0.5.0. No change to scoring, controls or mappings.

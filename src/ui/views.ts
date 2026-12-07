@@ -11,6 +11,7 @@ import { sensitivity } from '../core/sensitivity';
 import { actionMatrix, looser, PERMISSIONS, type ActionRow } from '../core/actions';
 import { buildBrief, type Audience, type Brief, type Table } from '../core/brief';
 import { STAGES, stageGaps } from '../core/stage';
+import { CHANNELS, CHECK_GROUPS, CHECK_STATUSES, checkStates, openAtStage, type CheckState } from '../core/checklist';
 import { fixOrder } from '../core/fixorder';
 import { gapCount, nistByFunction, NIST_FUNCTIONS } from '../core/gapcount';
 
@@ -140,6 +141,10 @@ export function detailsForm(lang: Lang, uc: UseCase): string {
       <p class="help" id="stage-hint">${t(lang, 'stage.hint')}${uc.stageDate ? ` (${t(lang, 'stage.since').replace('{date}', esc(uc.stageDate))})` : ''} <a href="${LADDER_GUIDE}" target="_blank" rel="noopener">${t(lang, 'stage.guide')}</a></p></div></fieldset>
     <div class="field"><label for="f-status">${t(lang, 'uc.status')}</label><select id="f-status" name="status">
       ${(['idea', 'pilot', 'production', 'retired'] as const).map((s) => `<option value="${s}" ${uc.status === s ? 'selected' : ''}>${t(lang, `status.${s}`)}</option>`).join('')}</select></div>
+    <div class="field"><label for="f-channel">${t(lang, 'uc.channel')}</label>
+      <select id="f-channel" name="channel" aria-describedby="channel-hint"><option value="">${t(lang, 'stage.unset')}</option>
+      ${CHANNELS.map((c) => `<option value="${c}" ${uc.channel === c ? 'selected' : ''}>${t(lang, `channel.${c}`)}</option>`).join('')}</select>
+      <p class="help" id="channel-hint">${t(lang, 'channel.hint')}</p></div>
     <fieldset class="deploy-fields eu-fields"><legend>${t(lang, 'eu.legend')}</legend><p class="help">${t(lang, 'eu.help')}</p>
       ${EU_EXPOSURE.map((v) => `<label class="option inline"><input type="radio" name="euExposure" value="${v}" ${uc.euExposure === v ? 'checked' : ''}/> <span>${t(lang, `eu.${v}`)}</span></label>`).join('')}</fieldset>
     ${euNote(lang, uc)}
@@ -236,13 +241,20 @@ function actionRowHtml(lang: Lang, r: ActionRow): string {
     <td><input data-action="act-text" data-field="approver" data-act="${r.id}" value="${esc(r.approver)}" maxlength="500" placeholder="${t(lang, 'act.approver.ph')}" aria-labelledby="${id} act-h-approver" ${r.permission === 'approval' ? '' : 'disabled'}/></td></tr>`;
 }
 
-/** Warning banner (ADR 016): an acting release stage while stop-switch, logging or oversight controls are Gap. */
+const launchStates = (uc: UseCase, r: TierResult, frameworks: FrameworkId[]): CheckState[] =>
+  r.tier === 'unacceptable' || actionMatrix(uc.answers, r.tier).level === 4 ? []
+    : checkStates(uc.channel, uc.checks, uc.evidence, new Set(applicableControls(r.tier, uc.answers, frameworks).map((c) => c.id)));
+
+/** One banner per stage (ADR 016, ADR 020): basics at Gap in an acting stage, launch checks still open, or both. */
 export function stageBanner(lang: Lang, uc: UseCase, r: TierResult, frameworks: FrameworkId[]): string {
   if (r.tier === 'unacceptable') return '';
   const gaps = stageGaps(uc.releaseStage, uc.evidence, new Set(applicableControls(r.tier, uc.answers, frameworks).map((c) => c.id)));
-  if (!gaps.length) return '';
-  return `<div class="notice warn stage-banner" role="alert" data-testid="stage-banner"><strong>${t(lang, 'stage.banner.h')}</strong>
-    <p>${t(lang, 'stage.banner').replace('{stage}', t(lang, `stage.${uc.releaseStage}`)).replace('{ids}', gaps.join(t(lang, 'br.comma')))}</p>
+  const open = openAtStage(launchStates(uc, r, frameworks), uc.releaseStage);
+  if (!gaps.length && !open.length) return '';
+  const stage = t(lang, `stage.${uc.releaseStage}`);
+  return `<div class="notice warn stage-banner" role="${gaps.length ? 'alert' : 'note'}" data-testid="stage-banner"><strong>${t(lang, gaps.length ? 'stage.banner.h' : 'lc.banner.h')}</strong>
+    ${gaps.length ? `<p>${t(lang, 'stage.banner').replace('{stage}', stage).replace('{ids}', gaps.join(t(lang, 'br.comma')))}</p>` : ''}
+    ${open.length ? `<p>${t(lang, 'lc.banner').replace('{n}', String(open.length)).replace('{stage}', stage)} <a href="#/uc/${esc(uc.id)}/brief">${t(lang, 'lc.banner.link')}</a></p>` : ''}
     <a href="${LADDER_GUIDE}" target="_blank" rel="noopener">${t(lang, 'stage.guide')}</a></div>`;
 }
 
@@ -433,6 +445,21 @@ function warningsHtml(b: Brief, lang: Lang): string {
       <dl>${w.fields.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>`).join('') : `<p>${t(lang, 'wr.none')}</p>`}</section>`;
 }
 
+/** Launch checklist (ADR 020): status and note per check, grouped; a Complete check says so when its control is at Gap. */
+function launchCard(lang: Lang, states: CheckState[]): string {
+  if (!states.length) return '';
+  const row = ({ item: i, entry, conflicts }: CheckState) => `<li class="control" data-check="${i.id}">
+      <strong>${esc(L(lang, i.text_en, i.text_ar))}</strong>
+      <p class="small muted">${t(lang, 'lc.evidence')} ${esc(L(lang, i.evidence_en, i.evidence_ar))} ${t(lang, 'lc.gate').replace('{stage}', t(lang, `stage.${i.gate}`))} <bdi>${i.controls.join(', ')}</bdi></p>
+      ${conflicts.length ? `<p class="small auto-exceeds" role="note">${t(lang, 'lc.conflict').replace('{ids}', conflicts.join(', '))}</p>` : ''}
+      <div class="evidence"><label>${t(lang, 'ev.status')}<select data-action="lc-status" data-check="${i.id}"><option value="">${t(lang, 'lc.unset')}</option>
+        ${CHECK_STATUSES.map((s) => `<option value="${s}" ${entry.status === s ? 'selected' : ''}>${t(lang, `lc.${s}`)}</option>`).join('')}</select></label>
+      <label>${t(lang, 'ev.note')}<textarea data-action="lc-note" data-check="${i.id}" rows="1" maxlength="1000">${esc(entry.note)}</textarea></label></div></li>`;
+  return `<section class="launch-box" data-testid="launch-checklist"><h3>${t(lang, 'lc.h')}</h3><p class="muted small">${t(lang, 'lc.intro')}</p>
+    ${CHECK_GROUPS.map((g) => { const s = states.filter((x) => x.item.group === g);
+      return s.length ? `<h4>${t(lang, `lc.g.${g}`)}</h4><ul class="controls">${s.map(row).join('')}</ul>` : ''; }).join('')}</section>`;
+}
+
 /** The agent brief screen (ADR 015): one extra step after the controls, two outputs, copy or download. */
 export function briefView(lang: Lang, uc: UseCase, frameworks: FrameworkId[], audience: Audience): string {
   const b = buildBrief(uc, lang, frameworks, audience);
@@ -447,6 +474,7 @@ export function briefView(lang: Lang, uc: UseCase, frameworks: FrameworkId[], au
       <button type="button" class="btn" data-action="brief-copy">${t(lang, 'br.copy')}</button>
       <button type="button" class="btn primary" data-action="brief-download">${t(lang, 'br.download')}</button></div>
     <article class="brief-doc" aria-label="${esc(b.title)}">${briefBody(b, lang)}</article>
+    ${launchCard(lang, launchStates(uc, computeTier(uc.answers), frameworks))}
     <div class="actions"><a class="btn primary" href="#/uc/${esc(uc.id)}/export">${t(lang, 'step.export')}</a></div>
   </section>`;
 }

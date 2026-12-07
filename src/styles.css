@@ -326,3 +326,5 @@ table.matrix input:disabled { background: var(--color-surface-muted); }
 .gap-box h3 { margin-block-start: 0; }
 .gap-table td, .gap-table th { text-align: center; }
 .gap-table th[scope='row'] { text-align: start; }
+.launch-box { margin-block-start: var(--space-5, 24px); }
+.launch-box .evidence { margin-block-start: var(--space-2); padding-block-start: var(--space-2); }

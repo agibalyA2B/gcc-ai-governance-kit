@@ -12,6 +12,7 @@ import { toCsv, toXlsx, download, readTable, type Row } from '../export/tabular'
 import { casesFromRows } from '../core/importTable';
 import { buildBrief, briefMarkdown, type Audience } from '../core/brief';
 import { isStage } from '../core/stage';
+import { checkStates, normaliseChannel, setCheck, type CheckStatus } from '../core/checklist';
 import { gapCount, nistByFunction, NIST_FUNCTIONS, type GapCount } from '../core/gapcount';
 import * as V from './views';
 
@@ -100,6 +101,20 @@ function gapSheet(uc: UseCase): { name: string; rows: Row[] }[] {
   const rows = [row(t(lang, 'reg.filter.all'), gapCount(uc, target, uc.evidence))];
   if (target === 'nist_ai_rmf') { const fns = nistByFunction(uc, uc.evidence); for (const fn of NIST_FUNCTIONS) rows.push(row(t(lang, `nist.${fn}`), fns[fn])); }
   return [{ name: t(lang, 'gap.sheet'), rows }];
+}
+
+/** XLSX sheet for the launch checklist (ADR 020); none when the use case gets no brief. */
+function launchSheet(uc: UseCase, fw: FrameworkId[]): { name: string; rows: Row[] }[] {
+  const r = computeTier(uc.answers);
+  if (r.tier === 'unacceptable' || actionMatrix(uc.answers, r.tier).level === 4) return [];
+  const applicable = new Set(applicableControls(r.tier, uc.answers, fw).map((c) => c.id));
+  const rows = checkStates(uc.channel, uc.checks, uc.evidence, applicable).map(({ item: i, entry, conflicts }): Row => ({
+    [t(lang, 'rep.id')]: i.id, [t(lang, 'lc.col.group')]: t(lang, `lc.g.${i.group}`), [t(lang, 'lc.col.check')]: lang === 'ar' ? i.text_ar : i.text_en,
+    [t(lang, 'lc.col.evidence')]: lang === 'ar' ? i.evidence_ar : i.evidence_en, [t(lang, 'lc.col.gate')]: t(lang, `stage.${i.gate}`),
+    [t(lang, 'ev.status')]: t(lang, `lc.${entry.status || 'unset'}`), [t(lang, 'ev.note')]: entry.note,
+    [t(lang, 'gap.controls')]: i.controls.join('; '), [t(lang, 'lc.col.conflict')]: conflicts.join('; '),
+  }));
+  return [{ name: t(lang, 'lc.sheet'), rows }];
 }
 
 function actionRows(uc: UseCase): Row[] {
@@ -210,7 +225,7 @@ function onClick(e: Event): void {
       download(`ai-register-${stamp()}.xlsx`, toXlsx([{ name: t(lang, 'reg.sheet'), rows: registerRows(store.list()) }], lang === 'ar'), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
       break;
     case 'ctl-csv': if (uc) download(`controls-${slug(uc.name)}-${stamp()}.csv`, toCsv(controlRows(uc, store.frameworks())), 'text/csv;charset=utf-8'); break;
-    case 'ctl-xlsx': if (uc) download(`controls-${slug(uc.name)}-${stamp()}.xlsx`, toXlsx([{ name: t(lang, 'step.controls'), rows: controlRows(uc, store.frameworks()) }, { name: t(lang, 'act.sheet'), rows: actionRows(uc) }, ...gapSheet(uc)], lang === 'ar'), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); break;
+    case 'ctl-xlsx': if (uc) download(`controls-${slug(uc.name)}-${stamp()}.xlsx`, toXlsx([{ name: t(lang, 'step.controls'), rows: controlRows(uc, store.frameworks()) }, { name: t(lang, 'act.sheet'), rows: actionRows(uc) }, ...launchSheet(uc, store.frameworks()), ...gapSheet(uc)], lang === 'ar'), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); break;
     case 'brief-copy':
       if (uc) void copyText(briefMarkdown(buildBrief(uc, lang, store.frameworks(), briefAudience), lang));
       break;
@@ -259,6 +274,7 @@ function onChange(e: Event): void {
   if (el.dataset.action === 'import-table-file') { void importTableFile((el as HTMLInputElement).files?.[0]); return; }
   if (el.dataset.action === 'ev-status' || el.dataset.action === 'ev-note') { saveEvidence(el); return; }
   if (el.dataset.action === 'act-perm' || el.dataset.action === 'act-rev') { saveAction(el); return; }
+  if (el.dataset.action === 'lc-status' || el.dataset.action === 'lc-note') { saveCheck(el); return; }
   const form = el.closest<HTMLFormElement>('form[data-form]');
   const uc = currentUc();
   if (!form || !uc) return;
@@ -267,7 +283,7 @@ function onChange(e: Event): void {
     store.save({ ...uc, name: String(fd.get('name') ?? '').trim(), owner: String(fd.get('owner') ?? '').trim(), businessUnit: String(fd.get('businessUnit') ?? ''),
       purpose: String(fd.get('purpose') ?? ''), status: String(fd.get('status') ?? 'idea') as UseCase['status'], notes: String(fd.get('notes') ?? ''),
       product: String(fd.get('product') ?? '').trim() || undefined, deployment: String(fd.get('deployment') ?? '').trim() || undefined,
-      ...stageFields(uc, String(fd.get('releaseStage') ?? '')), euExposure: euValue(fd.get('euExposure')) });
+      ...stageFields(uc, String(fd.get('releaseStage') ?? '')), euExposure: euValue(fd.get('euExposure')), channel: normaliseChannel(fd.get('channel')) });
     if (el.name === 'euExposure') { render(false); document.querySelector<HTMLInputElement>(`input[name="euExposure"][value="${el.value}"]`)?.focus(); }
   } else if (el.type === 'radio') {
     const answers: Answers = { ...uc.answers, [el.name]: el.value };
@@ -333,6 +349,18 @@ function saveAction(el: HTMLInputElement | HTMLSelectElement): void {
     render(false);
     document.querySelector<HTMLSelectElement>(`select[data-action="act-perm"][data-act="${id}"]`)?.focus();
   }
+}
+
+/** Saves one launch check. A status change redraws the brief, the banner and any conflict note. */
+function saveCheck(el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): void {
+  const uc = currentUc();
+  const id = el.dataset.check;
+  if (!uc || !id) return;
+  const status = el.dataset.action === 'lc-status';
+  store.save({ ...uc, checks: setCheck(uc.checks, id, status ? { status: el.value as CheckStatus | '' } : { note: el.value }) });
+  if (!status) return;
+  render(false);
+  document.querySelector<HTMLSelectElement>(`select[data-action="lc-status"][data-check="${id}"]`)?.focus();
 }
 
 async function copyText(text: string): Promise<void> {
@@ -417,6 +445,7 @@ export function start(): void {
   document.addEventListener('input', (e) => {
     const el = e.target as HTMLTextAreaElement;
     if (el.dataset?.action === 'ev-note') saveEvidence(el);
+    if (el.dataset?.action === 'lc-note') saveCheck(el);
     if (el.dataset?.action === 'act-text') saveAction(el as unknown as HTMLInputElement);
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
