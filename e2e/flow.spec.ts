@@ -477,3 +477,38 @@ test('not-defensible verdict: an imported setting above the ceiling shows on scr
   await page.locator('select[data-action="act-unseen"][data-act="classify"]').selectOption('day');
   await expect(page.getByTestId('verdict')).toContainText('Classify or route a request');
 });
+
+test('organisation tab: stage from six answers, register roll-up, backup and restore, Arabic on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Load 2 sample use cases' }).click();
+  await page.getByRole('link', { name: 'Citizen service triage agent' }).click();
+  await page.getByRole('link', { name: 'See applicable controls' }).click();
+  await page.locator('select[data-ctl="CTL-MON-04"]').selectOption('gap');
+  await page.getByRole('link', { name: 'Organisation', exact: true }).click();
+  const stage = page.getByTestId('org-stage').locator('[aria-current]');
+  await expect(stage).toHaveText('Starting');
+  await page.locator('select[data-org="policy"]').selectOption('yes');
+  await expect(stage).toHaveText('Principles agreed');
+  await page.locator('textarea[data-org="policy"]').fill('Policy <b>v2</b>');
+  await expect(page.getByTestId('org-gaps')).toContainText('CTL-MON-04');
+  await expect(page.getByTestId('org-themes').locator('tbody tr')).toHaveCount(6);
+  const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save a backup (.json)' }).click()]);
+  const saved = JSON.parse(readFileSync((await f.path())!, 'utf8'));
+  expect(saved.organisation).toEqual({ policy: { answer: 'yes', note: 'Policy <b>v2</b>' } });
+  await page.getByTestId('lang-toggle').click();
+  await expect(stage).toHaveText('المبادئ معتمدة');
+  expect(await page.getByTestId('org').innerText()).not.toMatch(/\borg\.[a-z]/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  // Restore: a full backup brings the check back; an older file without one leaves it alone.
+  await page.evaluate(() => localStorage.clear());
+  await page.goto('./');
+  await page.reload();
+  const restore = (o: object) => page.locator('[data-action="import-file"]').setInputFiles({ name: 'r.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(o)) });
+  await restore(saved);
+  await expect(page.locator('.toast')).toContainText('Imported 2');
+  page.on('dialog', (d) => d.accept());
+  await restore({ ...saved, organisation: undefined, useCases: saved.useCases.slice(0, 1) });
+  await expect(page.locator('.toast')).toContainText('Imported 1');
+  await page.goto('./#/org');
+  await expect(page.locator('textarea[data-org="policy"]')).toHaveValue('Policy <b>v2</b>');
+});

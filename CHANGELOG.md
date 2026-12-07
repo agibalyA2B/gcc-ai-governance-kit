@@ -11,6 +11,9 @@
 - **"Not defensible as designed".** A verdict on the tier screen, the brief and the committee PDF when a design asks for
   more than any oversight setting covers, with the fix for each reason. It makes visible a saved setting above the
   ceiling on a hard-to-reverse action, which was only noted in the matrix before (ADR 022).
+- **Organisation tab.** Six questions about policy, accountability, committee, register, literacy and incidents give a
+  readiness stage, not a score. Below it: evidence counts by theme across the register and the five controls most often
+  at Gap. It prints to PDF and travels with the register backup (ADR 023).
 
 ## 0.5.1 (2026-11-10)
 Corrections and clarity after a practitioner review of 0.5.0. No change to scoring, controls or mappings.

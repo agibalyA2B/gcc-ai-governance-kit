@@ -1,9 +1,11 @@
 import type { UseCase } from './usecase';
+import { normaliseOrg, type OrgCheck } from './org';
 import { ALL_FRAMEWORKS, type FrameworkId } from './frameworks';
 
 const KEY_CASES = 'gaigk.usecases.v1';
 const KEY_FW = 'gaigk.frameworks.v1';
 const KEY_TARGET = 'gaigk.target.v1';
+const KEY_ORG = 'gaigk.org.v1';
 
 /** Browser-only persistence. Falls back to memory when storage is blocked (private mode, policies). */
 class Store {
@@ -37,7 +39,7 @@ class Store {
   get1(id: string): UseCase | undefined { return this.list().find((x) => x.id === id); }
   remove(id: string): void { this.set(KEY_CASES, JSON.stringify(this.list().filter((x) => x.id !== id))); }
   replaceAll(cases: UseCase[]): void { this.set(KEY_CASES, JSON.stringify(cases)); }
-  clear(): void { this.set(KEY_CASES, '[]'); }
+  clear(): void { this.set(KEY_CASES, '[]'); this.set(KEY_ORG, 'null'); }
 
   frameworks(): FrameworkId[] {
     try {
@@ -52,6 +54,12 @@ class Store {
     const v = this.get(KEY_TARGET) ?? '';
     return (ALL_FRAMEWORKS as string[]).includes(v) ? (v as FrameworkId) : '';
   }
+  /** Entity check for the Organisation tab (ADR 023). */
+  org(): OrgCheck | undefined {
+    try { return normaliseOrg(JSON.parse(this.get(KEY_ORG) ?? 'null')); } catch { return undefined; }
+  }
+  setOrg(o: OrgCheck | undefined): void { this.set(KEY_ORG, JSON.stringify(normaliseOrg(o) ?? null)); }
+
   setTarget(fw: FrameworkId | ''): void { this.set(KEY_TARGET, fw); }
 }
 

@@ -201,6 +201,31 @@
     "exportedAt": {
       "type": "string",
       "description": "When the file was written, ISO 8601 (optional; 0.4)."
+    },
+    "organisation": {
+      "type": "object",
+      "description": "Entity check from the Organisation tab (optional; 0.6, ADR 023).",
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "$ref": "#/definitions/orgEntry"
+        },
+        "executive": {
+          "$ref": "#/definitions/orgEntry"
+        },
+        "committee": {
+          "$ref": "#/definitions/orgEntry"
+        },
+        "register": {
+          "$ref": "#/definitions/orgEntry"
+        },
+        "literacy": {
+          "$ref": "#/definitions/orgEntry"
+        },
+        "incident": {
+          "$ref": "#/definitions/orgEntry"
+        }
+      }
     }
   },
   "definitions": {
@@ -240,6 +265,27 @@
         }
       },
       "additionalProperties": false
+    },
+    "orgEntry": {
+      "type": "object",
+      "required": [
+        "answer",
+        "note"
+      ],
+      "properties": {
+        "answer": {
+          "enum": [
+            "",
+            "yes",
+            "partly",
+            "no"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
     }
   }
 }
