@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { CHECKLIST, CHECK_GROUPS } from './checklist';
+import { CHECKLIST, CHECK_GROUPS, checkStates, openAtStage, setCheck } from './checklist';
 import { CROSSWALK } from './controls';
 import { STAGES } from './stage';
+import { parseRegister } from './usecase';
 
 describe('launch checklist data (ADR 020)', () => {
   it('has unique ids and an item in every group', () => {
@@ -22,5 +23,41 @@ describe('launch checklist data (ADR 020)', () => {
     const item = CHECKLIST.find((i) => i.id === 'LC-ACT-02')!;
     expect(item.controls).toContain('CTL-MON-02');
     expect(item.text_en + item.evidence_en).not.toMatch(/month|year|\d/);
+  });
+});
+
+describe('launch checks on a use case', () => {
+  const all = new Set(CROSSWALK.map((c) => c.id));
+  const complete = { status: 'complete' as const, note: '' };
+  const ids = (s: ReturnType<typeof checkStates>) => s.map((x) => x.item.id);
+
+  it('shows voice checks only for the voice channel', () => {
+    expect(checkStates('voice', {}, {}, all)).toHaveLength(16);
+    for (const ch of [undefined, 'text', 'none'] as const) expect(checkStates(ch, {}, {}, all)).toHaveLength(11);
+  });
+  it('gates by stage: nothing before Shadow, everything by Expansion', () => {
+    const s = checkStates('text', {}, {}, all);
+    for (const st of [undefined, 'pre-pilot', 'replay'] as const) expect(openAtStage(s, st)).toEqual([]);
+    expect(ids(openAtStage(s, 'shadow'))).toEqual(['LC-REL-01', 'LC-ACT-01']);
+    expect(openAtStage(s, 'assisted')).toHaveLength(5);
+    expect(openAtStage(s, 'bounded')).toHaveLength(11);
+    expect(openAtStage(s, 'expansion')).toHaveLength(11);
+  });
+  it('keeps a Complete check open while an applicable linked control is at Gap', () => {
+    const checks = { 'LC-ACT-01': complete, 'LC-REL-01': { status: 'na' as const, note: '' } };
+    const gap = { 'CTL-ACC-02': { status: 'gap' as const, note: '' } };
+    expect(openAtStage(checkStates('text', checks, {}, all), 'shadow')).toEqual([]);
+    const open = openAtStage(checkStates('text', checks, gap, all), 'shadow');
+    expect(open.map((x) => [x.item.id, x.conflicts])).toEqual([['LC-ACT-01', ['CTL-ACC-02']]]);
+    expect(openAtStage(checkStates('text', checks, gap, new Set()), 'shadow')).toEqual([]);
+  });
+  it('cleans imported checks and channel, and loads a register without them', () => {
+    const u = { id: 'u', name: 'A', owner: 'B', answers: {}, createdAt: 'x', updatedAt: 'x' };
+    const bad = { ...u, channel: 'fax', checks: { 'LC-ACT-01': { status: 'complete', note: 'x'.repeat(2000) }, 'LC-ACT-02': { status: 'done' }, 'LC-ACT-03': null, 'LC-ZZZ-99': complete } };
+    const [a, b] = parseRegister({ format: 'gcc-ai-governance-kit/register', version: 1, useCases: [u, bad] })!;
+    expect([a.channel, a.checks, b.channel]).toEqual([undefined, undefined, undefined]);
+    expect(Object.keys(b.checks!)).toEqual(['LC-ACT-01']);
+    expect(b.checks!['LC-ACT-01'].note).toHaveLength(1000);
+    expect(setCheck(b.checks, 'LC-ACT-01', { status: '', note: '' })).toBeUndefined();
   });
 });

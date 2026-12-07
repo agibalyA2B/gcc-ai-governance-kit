@@ -1,6 +1,7 @@
 import type { Answers } from './scoring';
 import { normaliseEvidence, type EvidenceMap } from './evidence';
 import { normaliseActions, type ActionMatrix } from './actions';
+import { normaliseChannel, normaliseChecks, type Channel, type CheckMap } from './checklist';
 import { normaliseStage, normaliseStageDate, type Stage } from './stage';
 
 export type Status = 'idea' | 'pilot' | 'production' | 'retired';
@@ -19,6 +20,9 @@ export interface UseCase {
   stageDate?: string;
   /** Optional EU exposure answer: only surfaces the EN 18286 note, never changes the tier (ADR 017). */
   euExposure?: EuExposure;
+  /** How people reach the AI, and the launch checks recorded for this deployment (ADR 020). Never scored. */
+  channel?: Channel;
+  checks?: CheckMap;
 }
 
 export const EU_EXPOSURE = ['no', 'unsure', 'yes'] as const;
@@ -61,5 +65,5 @@ export function parseRegister(x: unknown): UseCase[] | null {
   const str = (v: unknown) => (typeof v === 'string' ? v : undefined);
   return ok ? (o.useCases as UseCase[]).map((u) => ({ ...u, evidence: normaliseEvidence(u.evidence), product: str(u.product), deployment: str(u.deployment), actions: normaliseActions(u.actions),
     releaseStage: normaliseStage(u.releaseStage), stageDate: normaliseStageDate(u.stageDate),
-    euExposure: isEu(u.euExposure) ? u.euExposure : undefined })) : null;
+    euExposure: isEu(u.euExposure) ? u.euExposure : undefined, channel: normaliseChannel(u.channel), checks: normaliseChecks(u.checks) })) : null;
 }

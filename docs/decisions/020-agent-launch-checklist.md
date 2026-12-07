@@ -17,5 +17,7 @@ list to finish before the next stage. Voice agents also need checks that text ag
 **Alternatives.** New controls for each check: rejected, because most restate a control at launch time. A template file
 only: rejected, because it could not warn when a stage runs ahead of its checks.
 
-**Consequences.** The evidence map stays the record of control status. The checklist never changes the tier, the
+**Consequences.** Status and note are saved on the use case. The evidence map stays the record of control status: a check
+marked Complete still counts as open while a linked control is at Gap. Open checks join the ADR 016 banner, including
+checks nobody has answered, so a deployment already at Shadow or later sees it until they are done. The checklist never changes the tier, the
 autonomy level or the action ceilings.

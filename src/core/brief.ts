@@ -4,6 +4,7 @@ import { recommendAutonomy, nextSteps, type AutonomyLevel } from './autonomy';
 import { actionMatrix, type ActionRow } from './actions';
 import { applicableControls, type Control } from './controls';
 import type { FrameworkId } from './frameworks';
+import { checkStates, openAtStage } from './checklist';
 import { showsEuNote, type UseCase } from './usecase';
 import { warningsFor, WARNING_FIELDS, type Severity } from './warnings';
 
@@ -126,9 +127,16 @@ function evidence(lang: Lang, uc: UseCase, applicable: Control[], audience: Audi
   };
 }
 
-function done(lang: Lang, level: AutonomyLevel): Block {
+function done(lang: Lang, uc: UseCase, level: AutonomyLevel, applicable: Control[]): Block {
   const T = (k: string) => t(lang, k);
-  return { id: 'done', title: T('br.b.done'), items: [T(`br.d.l${level}`), ...(level === 1 ? [T('br.d.l1.down')] : []), T('br.d.review')] };
+  const states = checkStates(uc.channel, uc.checks, uc.evidence, new Set(applicable.map((c) => c.id)));
+  const open = openAtStage(states, uc.releaseStage);
+  return {
+    id: 'done', title: T('br.b.done'),
+    items: [T(`br.d.l${level}`), ...(level === 1 ? [T('br.d.l1.down')] : []), T('br.d.review'),
+      fill(T('lc.summary'), { done: String(states.filter((s) => s.done).length), total: String(states.length) })],
+    ...(open.length ? { afterTitle: fill(T('lc.open.h'), { stage: T(`stage.${uc.releaseStage}`) }), after: open.map((s) => (lang === 'ar' ? s.item.text_ar : s.item.text_en)) } : {}),
+  };
 }
 
 export function buildBrief(uc: UseCase, lang: Lang, frameworks: FrameworkId[], audience: Audience = 'annex'): Brief {
@@ -150,7 +158,7 @@ export function buildBrief(uc: UseCase, lang: Lang, frameworks: FrameworkId[], a
     ...base, kind: 'brief', warnings,
     blocks: [
       intent(lang, uc, m.level), context(lang, uc, r.tier, r.points, m.level, m.provisional), constraints(lang, uc, r.tier),
-      authority(lang, m.rows, audience), evidence(lang, uc, applicable, audience), done(lang, m.level),
+      authority(lang, m.rows, audience), evidence(lang, uc, applicable, audience), done(lang, uc, m.level, applicable),
     ],
   };
 }

@@ -331,16 +331,16 @@ test('release stage: saved with a date, banner when Bounded runs with a Gap in t
   await page.getByLabel('Release stage').selectOption('bounded');
   await expect(page.locator('#stage-hint a')).toHaveAttribute('href', /autonomy-release-ladder\.md$/);
   await page.locator('.stepper').getByRole('link', { name: 'Controls' }).click();
-  await expect(page.getByTestId('stage-banner')).toHaveCount(0);
+  await expect(page.getByTestId('stage-banner')).not.toContainText('CTL-HUM-06');
   await page.locator('li.control', { hasText: 'Stop switch and rollback' }).locator('select[data-action="ev-status"]').selectOption('gap');
   await page.reload();
   await expect(page.getByTestId('stage-banner')).toContainText('CTL-HUM-06');
   await page.locator('.stepper').getByRole('link', { name: 'Agent brief' }).click();
   await expect(page.getByTestId('stage-banner')).toBeVisible();
   await expect(page.getByTestId('brief')).toContainText('Release stage: Bounded autonomy (since ');
-  // Moving back to Assisted clears the banner.
+  // Moving back to Replay clears the banner: nothing is gated that early.
   await page.locator('.stepper').getByRole('link', { name: 'Details' }).click();
-  await page.getByLabel('Release stage').selectOption('assisted');
+  await page.getByLabel('Release stage').selectOption('replay');
   await page.locator('.stepper').getByRole('link', { name: 'Agent brief' }).click();
   await expect(page.getByTestId('stage-banner')).toHaveCount(0);
 });
@@ -407,4 +407,34 @@ test('controls step has no horizontal scroll on a phone in Arabic, with a target
   await page.goto(page.url().replace(/\/[a-z]+$/, '/controls'));
   await expect(page.getByTestId('gap-nist')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test('launch checklist: voice checks by channel, saved, gated by stage, exported, in English and Arabic', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Load 2 sample use cases' }).click();
+  await page.getByRole('link', { name: 'Citizen service triage agent' }).click();
+  const step = (name: string) => page.locator('.stepper').getByRole('link', { name }).click();
+  const list = page.getByTestId('launch-checklist');
+  await step('Agent brief');
+  await expect(list.locator('li')).toHaveCount(11);
+  await step('Details');
+  await page.getByLabel('How do people reach it?').selectOption('voice');
+  await page.getByLabel('Release stage').selectOption('shadow');
+  await step('Agent brief');
+  await expect(list.locator('li')).toHaveCount(16);
+  await expect(page.getByTestId('stage-banner')).toContainText('still open for Shadow (live, nothing committed): 2');
+  for (const id of ['LC-REL-01', 'LC-ACT-01']) await list.locator(`select[data-check="${id}"]`).selectOption('complete');
+  await expect(page.getByTestId('stage-banner')).toHaveCount(0);
+  await list.locator('textarea[data-check="LC-ACT-01"]').fill('Register <b>row 4</b>');
+  await page.reload();
+  await expect(list.locator('textarea[data-check="LC-ACT-01"]')).toHaveValue('Register <b>row 4</b>');
+  await expect(page.locator('[data-block="done"]')).toContainText('2 of 16 checks done');
+  await page.getByTestId('lang-toggle').click();
+  await expect(list.locator('h3')).toHaveText('قائمة التحقق قبل الإطلاق');
+  expect(await list.innerText()).not.toMatch(/\b(lc|stage)\.[a-z]/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  await page.locator('.actions').getByRole('link', { name: 'التصدير' }).click();
+  const [x] = await Promise.all([page.waitForEvent('download'), page.locator('[data-action="ctl-xlsx"]').click()]);
+  const wb = XLSX.read(readFileSync((await x.path())!));
+  expect(XLSX.utils.sheet_to_json(wb.Sheets['قائمة الإطلاق'])).toHaveLength(16);
 });
