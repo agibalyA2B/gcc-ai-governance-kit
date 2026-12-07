@@ -14,7 +14,9 @@ import { buildBrief, briefMarkdown, type Audience } from '../core/brief';
 import { isStage } from '../core/stage';
 import { checkStates, normaliseChannel, setCheck, type CheckStatus } from '../core/checklist';
 import { gapCount, nistByFunction, NIST_FUNCTIONS, type GapCount } from '../core/gapcount';
+import { normaliseOrg, type OrgAnswer, type OrgItem } from '../core/org';
 import * as V from './views';
+import { orgReport, orgStageCard, orgView } from './orgView';
 
 const REPO = 'https://github.com/agibalyA2B/gcc-ai-governance-kit';
 let lang: Lang = initialLang();
@@ -32,6 +34,7 @@ function shell(content: string): string {
   <header class="header">
     <a class="brand" href="#/"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#C8A96A" stroke-width="1.6" aria-hidden="true"><rect x="6" y="6" width="16" height="16"/><rect x="6" y="6" width="16" height="16" transform="rotate(45 14 14)"/><circle cx="14" cy="14" r="3"/></svg>${t(lang, 'app.title')}</a>
     <nav class="nav" aria-label="${t(lang, 'nav.primary')}">
+      <a href="#/org">${t(lang, 'nav.org')}</a>
       <a href="#/guide">${t(lang, 'nav.guide')}</a>
       <a href="#/scoring">${t(lang, 'nav.scoring')}</a>
       <a href="#/templates">${t(lang, 'nav.templates')}</a>
@@ -152,6 +155,7 @@ function render(focus = true): void {
   let uc: UseCase | undefined;
 
   if (!page) content = V.registerView(lang, store.list(), store.frameworks(), store.persistent, regFilter);
+  else if (page === 'org') content = orgView(lang, store.org(), store.list(), store.frameworks());
   else if (page === 'guide') content = V.guideView(lang, import.meta.env.BASE_URL);
   else if (page === 'scoring') content = V.scoringView(lang);
   else if (page === 'about') content = V.aboutView(lang);
@@ -220,7 +224,7 @@ function onClick(e: Event): void {
     case 'import': document.querySelector<HTMLInputElement>('[data-action="import-file"]')?.click(); break;
     case 'import-table': document.querySelector<HTMLInputElement>('[data-action="import-table-file"]')?.click(); break;
     case 'export-json':
-      download(`ai-register-${stamp()}.json`, JSON.stringify({ format: REGISTER_FORMAT, version: 1, kitVersion: __KIT_VERSION__, exportedAt: new Date().toISOString(), useCases: store.list() }, null, 2), 'application/json');
+      download(`ai-register-${stamp()}.json`, JSON.stringify({ format: REGISTER_FORMAT, version: 1, kitVersion: __KIT_VERSION__, exportedAt: new Date().toISOString(), useCases: store.list(), organisation: store.org() }, null, 2), 'application/json');
       break;
     case 'export-xlsx':
       download(`ai-register-${stamp()}.xlsx`, toXlsx([{ name: t(lang, 'reg.sheet'), rows: registerRows(store.list()) }], lang === 'ar'), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
@@ -249,6 +253,10 @@ function onClick(e: Event): void {
       if (g) { document.getElementById('print-root')!.innerHTML = g.outerHTML; window.print(); }
       break;
     }
+    case 'org-pdf':
+      document.getElementById('print-root')!.innerHTML = orgReport(lang, store.org(), store.list(), store.frameworks());
+      window.print();
+      break;
     case 'pdf':
       if (uc) {
         document.getElementById('print-root')!.innerHTML = V.reportView(lang, uc, computeTier(uc.answers), store.frameworks(), store.target());
@@ -284,6 +292,7 @@ function onChange(e: Event): void {
   if (el.dataset.action === 'import-file') { void importFile((el as HTMLInputElement).files?.[0]); return; }
   if (el.dataset.action === 'import-table-file') { void importTableFile((el as HTMLInputElement).files?.[0]); return; }
   if (el.dataset.action === 'ev-status' || el.dataset.action === 'ev-note') { saveEvidence(el); return; }
+  if (el.dataset.action === 'org-answer' || el.dataset.action === 'org-note') { saveOrg(el); return; }
   if (['act-perm', 'act-rev', 'act-unseen'].includes(el.dataset.action ?? '')) { saveAction(el); return; }
   if (el.dataset.action === 'lc-status' || el.dataset.action === 'lc-note') { saveCheck(el); return; }
   const form = el.closest<HTMLFormElement>('form[data-form]');
@@ -376,6 +385,16 @@ function saveCheck(el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElemen
   document.querySelector<HTMLSelectElement>(`select[data-action="lc-status"][data-check="${id}"]`)?.focus();
 }
 
+/** Saves one entity-check answer or note and refreshes the stage in place. */
+function saveOrg(el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): void {
+  const id = el.dataset.org as OrgItem;
+  const org = store.org() ?? {};
+  const cur = org[id] ?? { answer: '' as const, note: '' };
+  store.setOrg({ ...org, [id]: el.dataset.action === 'org-answer' ? { ...cur, answer: el.value as OrgAnswer | '' } : { ...cur, note: el.value } });
+  const box = document.querySelector<HTMLElement>('[data-testid="org-stage"]');
+  if (box) box.innerHTML = orgStageCard(lang, store.org());
+}
+
 async function copyText(text: string): Promise<void> {
   try {
     await navigator.clipboard.writeText(text);
@@ -415,8 +434,10 @@ function onSubmit(e: Event): void {
 }
 
 /** Adds imported use cases, asking whether to replace the current register (same rule as a JSON restore). */
-function addImported(cases: UseCase[]): void {
+function addImported(cases: UseCase[], org?: ReturnType<typeof normaliseOrg>): void {
   const replace = store.list().length ? confirm(t(lang, 'reg.import.replace')) : true;
+  // A file without an entity check keeps the current one; a merge never overwrites it.
+  if (org && (replace || !store.org())) store.setOrg(org);
   if (replace) store.replaceAll(cases);
   else {
     const existing = new Map(store.list().map((u) => [u.id, u]));
@@ -441,9 +462,10 @@ async function importTableFile(file?: File): Promise<void> {
 async function importFile(file?: File): Promise<void> {
   if (!file) return;
   try {
-    const cases = parseRegister(JSON.parse(await file.text()));
+    const raw = JSON.parse(await file.text());
+    const cases = parseRegister(raw);
     if (!cases) throw new Error('schema');
-    addImported(cases);
+    addImported(cases, normaliseOrg(raw.organisation));
     toast(t(lang, 'reg.import.ok').replace('{n}', String(cases.length)));
   } catch {
     toast(t(lang, 'reg.import.bad'));
@@ -459,6 +481,7 @@ export function start(): void {
     const el = e.target as HTMLTextAreaElement;
     if (el.dataset?.action === 'ev-note') saveEvidence(el);
     if (el.dataset?.action === 'lc-note') saveCheck(el);
+    if (el.dataset?.action === 'org-note') saveOrg(el);
     if (el.dataset?.action === 'act-text') saveAction(el as unknown as HTMLInputElement);
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
