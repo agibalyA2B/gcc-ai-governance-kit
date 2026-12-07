@@ -458,3 +458,22 @@ test('operating conditions: saved per action and use case, shown in the brief, t
   await page.locator('.stepper').getByRole('link', { name: 'Risk tier' }).click();
   await expect(page.locator('.tier-result .tier-badge').first()).toHaveText(before);
 });
+
+test('not-defensible verdict: an imported setting above the ceiling shows on screen, brief and PDF until accepted', async ({ page }) => {
+  const answers = { runtime_ai: 'yes', impact: 'recommend-individuals', data: 'personal', affected: 'public', ai_type: 'agentic', autonomy: 'monitored', oversight: 'exceptions', access: 'record', reversibility: 'hard', usage: 'high', complexity: 'low', readiness: 'medium' };
+  const uc = { id: 'nd1', name: 'Refund agent', owner: 'Ops', businessUnit: '', purpose: '', status: 'pilot', notes: '', answers, createdAt: '2026-12-01', updatedAt: '2026-12-01', actions: { decide: { permission: 'allowed' } } };
+  await page.locator('[data-action="import-file"]').setInputFiles({ name: 'r.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ format: 'gcc-ai-governance-kit/register', version: 1, useCases: [uc] })) });
+  await page.getByRole('link', { name: 'Refund agent' }).click();
+  await expect(page.getByTestId('verdict')).toContainText('Decide, approve, refuse');
+  await page.locator('.stepper').getByRole('link', { name: 'Agent brief' }).click();
+  await expect(page.getByTestId('brief').getByTestId('verdict')).toContainText('Not defensible as designed');
+  await page.locator('.stepper').getByRole('link', { name: 'Export' }).click();
+  await page.evaluate(() => { window.print = () => {}; });
+  await page.locator('[data-action="pdf"]').click();
+  await expect(page.locator('#print-root .verdict')).toHaveCount(1);
+  await page.locator('.stepper').getByRole('link', { name: 'Risk tier' }).click();
+  await page.getByRole('button', { name: 'Accept the limit' }).click();
+  await expect(page.getByTestId('verdict')).toHaveCount(0);
+  await page.locator('select[data-action="act-unseen"][data-act="classify"]').selectOption('day');
+  await expect(page.getByTestId('verdict')).toContainText('Classify or route a request');
+});

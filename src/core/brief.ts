@@ -6,6 +6,7 @@ import { applicableControls, type Control } from './controls';
 import type { FrameworkId } from './frameworks';
 import { checkStates, openAtStage } from './checklist';
 import { showsEuNote, type UseCase } from './usecase';
+import { verdict, type VerdictItem } from './verdict';
 import { warningsFor, WARNING_FIELDS, type Severity } from './warnings';
 
 /**
@@ -30,6 +31,8 @@ export interface Brief {
   readiness: string[];
   /** Selective bad-practice warnings (plan §4): only those whose trigger fires here. */
   warnings: WarningCard[];
+  /** Why the design is not defensible as it stands (ADR 022); empty when it is. */
+  verdict: string[];
 }
 
 /** The four records (Hasbini & Seow, 2026) as references to existing controls: no second register (plan §1). */
@@ -140,11 +143,16 @@ function done(lang: Lang, uc: UseCase, level: AutonomyLevel, applicable: Control
   };
 }
 
+/** One sentence per verdict reason: what is wrong, then the fix. */
+export const verdictLines = (lang: Lang, items: VerdictItem[]): string[] =>
+  items.map((v) => fill(t(lang, `nd.${v.reason}`), { actions: v.actions.map((a) => t(lang, `act.${a}`)).join(t(lang, 'br.sep')) }));
+
 export function buildBrief(uc: UseCase, lang: Lang, frameworks: FrameworkId[], audience: Audience = 'annex'): Brief {
   const r = computeTier(uc.answers);
   const a = recommendAutonomy(uc.answers, r.tier);
   const m = actionMatrix(uc.answers, r.tier, uc.actions);
-  const base = { audience, title: t(lang, `br.${audience}`), name: uc.name, level: m.level, provisional: m.provisional, blocks: [] as Block[], readiness: [] as string[], warnings: [] as WarningCard[] };
+  const base = { audience, title: t(lang, `br.${audience}`), name: uc.name, level: m.level, provisional: m.provisional, blocks: [] as Block[], readiness: [] as string[], warnings: [] as WarningCard[],
+    verdict: verdictLines(lang, verdict(r.tier, m, uc.answers, uc.releaseStage)) };
   if (r.tier === 'unacceptable') return { ...base, kind: 'prohibited', readiness: [t(lang, 'br.x')] };
   if (m.level === 4)
     return { ...base, kind: 'readiness', readiness: [fill(t(lang, 'br.r.p'), { clarify: t(lang, 'auto.l4.clarify') }), ...nextSteps(a, uc.answers).map((s) => t(lang, `auto.step.${s}`)), t(lang, 'br.r.allowed')] };
@@ -172,6 +180,7 @@ const oneLine = (s: string) => s.replace(/\r?\n/g, ' ');
 export function briefMarkdown(b: Brief, lang: Lang, date = new Date().toISOString().slice(0, 10)): string {
   const T = (k: string) => t(lang, k);
   const out = [`# ${T('br.title')}: ${oneLine(b.name)}`, `*${b.title} · ${date}*`, '', `> ${T('br.notice')}`, ''];
+  if (b.verdict.length) out.push(`## ${T('nd.h')}`, '', ...b.verdict.map((x) => `- ${x}`), '');
   if (b.kind !== 'brief') {
     out.push(`## ${T(b.kind === 'prohibited' ? 'br.x.h' : 'br.r.h')}`, '', ...b.readiness.map((x, i) => (i === 0 ? `${x}\n` : `- ${x}`)));
   } else {

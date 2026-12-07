@@ -328,3 +328,4 @@ table.matrix input:disabled { background: var(--color-surface-muted); }
 .gap-table th[scope='row'] { text-align: start; }
 .launch-box { margin-block-start: var(--space-5, 24px); }
 .launch-box .evidence { margin-block-start: var(--space-2); padding-block-start: var(--space-2); }
+.verdict ul { margin-block: var(--space-2) 0; padding-inline-start: 1.2em; }
