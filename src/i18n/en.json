@@ -143,7 +143,7 @@
   "fix.none": "No control is marked Gap or Partly met yet.",
   "gap.h": "Target framework",
   "gap.intro": "Pick one framework to see how many kit controls mapped to it are still open for this use case. The choice is kept for the whole register.",
-  "gap.pick": "Framework",
+  "gap.pick": "Target framework",
   "gap.none": "Choose a framework",
   "gap.line": "{open} of {total} controls mapped to {fw} are still at Gap or Partly met; {unset} not reviewed yet.",
   "gap.zero": "No kit control mapped to {fw} applies to this use case.",
@@ -538,7 +538,7 @@
   "eu.note.link": "EU AI Act, EN 18286 and GCC organisations (note)",
   "br.c.eu": "EU exposure ({answer}): check whether you are a provider or a deployer under the EU AI Act before go-live; see the EN 18286 note.",
   "gd.s4.matrix": "<strong>What the AI may do.</strong> Under the recommendation, the action matrix sets each of six actions to Allowed, Needs approval or Blocked, pre-filled from the level and the tier. Make a row stricter if you need to; a looser setting is refused, because raising it needs a new assessment. Add limits and the approver's role where they apply.",
-  "gd.s4.stage": "<strong>Release stage.</strong> On the Details step, record where each deployment is on the release ladder, from Pre-pilot to Controlled expansion. If it is at Bounded autonomy or beyond while a stop-switch, logging or oversight control is marked Gap, every step shows a warning.",
+  "gd.s4.stage": "<strong>Release stage.</strong> On the Details step, record where each deployment is on the release ladder, from Pre-pilot to Controlled expansion. If it is at Bounded autonomy or beyond while a stop-switch, logging or oversight control is marked Gap, or if launch checks for its stage are still open, every step shows a warning.",
   "gd.s5.brief": "<strong>Agent brief.</strong> The step before Export builds a delegation brief from your answers: what the AI is for and when it must stop, what it may do, what must be recorded and when a person steps in. Choose the committee annex or the engineering handover spec, then copy it or download it as Markdown. The brief records what was agreed; it does not enforce it.",
   "ctl.ref.open": "Open the official source (new tab)",
   "ctl.ref.nolink": "No public URL: the source is cited in the control notes",
@@ -634,5 +634,11 @@
   "org.gaps.n": "at Gap in {n}",
   "org.pdf": "Print or save as PDF",
   "org.backup": "Save a backup (.json)",
-  "org.title": "AI readiness of the organisation"
+  "org.title": "AI readiness of the organisation",
+  "gd.s3.gap": "<strong>Target framework.</strong> Pick the framework you work towards to see how many of its mapped controls are still open for this use case. With NIST AI RMF, the count is split by function. It counts kit controls; it is not a conformity assessment.",
+  "gd.s3.fix": "<strong>Fix in this order.</strong> Open this list to see every control marked Gap or Partly met, with the ones to fix first at the top. It updates as you record evidence, and it prints in the committee report.",
+  "gd.s4.unseen": "<strong>Operating conditions.</strong> For each action, record the longest time before a person sees the result. On the Details step, record what the AI has to deal with: a closed form, open text or open speech. Both go into the agent brief, and neither changes the tier.",
+  "gd.s4.nd": "<strong>Not defensible as designed.</strong> This card appears when the design asks for more than any oversight setting covers. Each line says what is wrong and how to fix it.",
+  "gd.s5.launch": "<strong>Launch checklist.</strong> Under the agent brief, mark each check Complete, Incomplete or Not applicable and note the evidence. Each check says which release stage needs it. Choose Voice on the Details step to add the voice checks.",
+  "gd.s5.org": "<strong>Organisation.</strong> The <a href=\"#/org\">Organisation</a> tab asks six questions about the organisation itself and shows a readiness stage, not a score. Below it are the evidence counts across your register and the most common gaps."
 }

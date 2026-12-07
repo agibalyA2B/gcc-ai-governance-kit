@@ -198,6 +198,10 @@ That is why limits, monitoring and a fast suspension route matter more for AI th
 - The **action matrix** ([ADR 014](../decisions/014-action-matrix.md)) records the authority per action.
 - Each deployment has a **release stage** field ([ADR 016](../decisions/016-release-stage.md)). At Bounded or
   Expansion, the kit shows a warning while a stop-switch, logging or oversight control is marked Gap.
+- The **launch checklist** ([ADR 020](../decisions/020-agent-launch-checklist.md)) lists what must be complete before
+  Shadow, Assisted and Bounded. Open checks for the current stage join the same warning.
+- The **"not defensible as designed"** verdict ([ADR 022](../decisions/022-not-defensible-verdict.md)) appears when a
+  stage, an unsupervised run or a saved setting asks for more than the ceiling allows.
 - The **release contract** template (Templates page, English and Arabic) is the one-page version of the contract
   below.
 - The **agent brief** ([ADR 015](../decisions/015-agent-brief.md)) carries the stage and the action matrix to the
@@ -206,6 +210,16 @@ That is why limits, monitoring and a fast suspension route matter more for AI th
   the signed release contract can be filed.
 - **Per-deployment profiles** ([ADR 011](../decisions/011-per-deployment-profiles.md)) let each deployment sit on its
   own stage.
+
+## Further reading
+
+Context only; the kit maps no controls to these.
+
+- Australian Government, Digital Transformation Agency, *Agentic AI addendum to the AI technical standard for
+  Australian Government* (4 June 2026): <https://www.digital.gov.au/policy/ai/agentic-ai-addendum>.
+- World Economic Forum with Capgemini, *AI Agents in Action: Foundations for Evaluation and Governance*
+  (27 November 2025):
+  <https://www.weforum.org/publications/ai-agents-in-action-foundations-for-evaluation-and-governance/>.
 
 *This guide is practitioner guidance, not legal advice. Check the rules that govern your sector and the delegation
 of decision-making powers in your organisation.*

@@ -92,7 +92,11 @@ The standard is therefore available about fourteen months before the obligation 
    services rules this kit maps) remain the reference.
 2. When you buy from a provider that claims EU conformity, ask which standards it applies, for which system, and what
    the presumption covers. Put the answers in the vendor assessment template.
-3. If your AI output is used in the EU, check the deployer duties (Art. 26) with your legal team.
+3. If your AI output is used in the EU, check the deployer duties (Art. 26) with your legal team. One example is log
+   retention: deployers of high-risk systems keep the automatically generated logs under their control for a period
+   that suits the system's purpose, and at least six months unless other EU or national law says otherwise
+   (Art. 26(6); financial institutions keep them under their own EU rules). Outside the Act, the retention period is
+   yours to set; the kit's launch checklist asks you to state it.
 
 ## How it maps to the kit
 

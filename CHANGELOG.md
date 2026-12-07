@@ -14,6 +14,9 @@
 - **Organisation tab.** Six questions about policy, accountability, committee, register, literacy and incidents give a
   readiness stage, not a score. Below it: evidence counts by theme across the register and the five controls most often
   at Gap. It prints to PDF and travels with the register backup (ADR 023).
+- **Guide and labels.** The user guide covers the fix list, the gap count and the features above. The target picker is
+  now labelled "Target framework", so it no longer reads the same as the filter. The EU note gives the Art. 26(6) log
+  retention rule as an example, and the release-ladder guide lists two further sources on AI agents.
 
 ## 0.5.1 (2026-11-10)
 Corrections and clarity after a practitioner review of 0.5.0. No change to scoring, controls or mappings.
