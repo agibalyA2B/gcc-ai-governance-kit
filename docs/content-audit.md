@@ -40,6 +40,39 @@ was checked against an official source fetched on that date. Rows that fail this
 - 8 rows carry a UAE Charter principle name. They were held back as unverified until 15 Oct 2026, when the names were
   checked against the official Charter page (see "What could not be verified" below). One name was corrected.
 
+## DIFC Regulation 10 (added 7 Dec 2026)
+
+Source: DIFC Data Protection Regulations, Consolidated Version No. 2, in force 1 September 2023, linked from the
+Commissioner of Data Protection's pages: <https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf>. Regulation 10
+was read in full, including its guidance footnotes, and every reference below was checked against the text.
+
+**Scope note.** Regulation 10 applies under the DIFC data protection law, and only where an autonomous or
+semi-autonomous system processes personal data. It is not UAE federal or Dubai-wide law. The references are shown for
+every user, as with the PDPL.
+
+| Control | Regulation 10 |
+|---|---|
+| CTL-ACC-03 AI use-case register | 10.2.2(g) (register of use cases and processing, available on request) |
+| CTL-ACC-04 Impact assessment before approval | 10.2.2(d) (risk and impact assessment for unjust bias or high-risk processing) |
+| CTL-TRA-01 Disclose AI interaction | 10.2.2(a) (clear notice at first use of the system) |
+| CTL-TRA-03 Explanation on request | 10.3.1(c) (processing explainable to people in non-technical terms) |
+| CTL-DAT-03 Privacy review and data minimisation | 10.2.1 (general data protection principles of Art. 9 of the DIFC law, which include minimisation) |
+| CTL-DAT-05 Bias and fairness testing | 10.3.1(b) (fair treatment; avoid or mitigate bias) |
+| CTL-HUM-01 Defined human oversight model | 10.2.2(d) (the system seeks human intervention where processing may be unfair or discriminatory) |
+| CTL-HUM-04 Autonomy limits for agents | 10.3.2(a) (purposes set or approved by people, or set by the system only within human-defined limits) |
+| CTL-SEC-02 AI-specific security assessment | 10.3.1(d) (personal data kept secure and confidential; breaches prevented) |
+| CTL-MON-01 Performance monitoring with alerts | 10.3.1(e) (governance and control frameworks for monitoring the system) |
+| CTL-MON-05 Periodic review and re-tiering | 10.3.1(e) (regular review or audit of systems and processes) |
+
+Deliberately not mapped:
+- **10.3.3, high-risk processing.** It needs certification and an Autonomous Systems Officer. No kit control asks for
+  either, and a named business owner (CTL-ACC-02) is not that officer. DIFC's certification guidance (DIFC-DPC-GL-31,
+  10 August 2026) says the entity must assess early whether certification is required.
+- **10.3.5, complaints.** This is a complaint under the DIFC law, not a review by a person in the organisation, so
+  CTL-HUM-02 has no reference.
+- **10.2.2(b), the full content of the notice.** Much wider than CTL-TRA-01, which covers only telling people.
+- **10.2.2(e) and (f)**, human intervention for government access requests and for Regulation 9. No matching control.
+
 ## Sources (all checked 27 Sep 2026)
 
 | Key | Source | Result |

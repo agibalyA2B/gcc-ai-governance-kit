@@ -164,6 +164,13 @@
             "items": {
               "type": "string"
             }
+          },
+          "difc_reg10": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^10\\.[23]\\.[0-9](\\([a-h]\\))?$"
+            }
           }
         }
       },
