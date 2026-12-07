@@ -23,6 +23,9 @@
 - **Supplier contract terms.** The vendor assessment template asks three more questions: whether the contract says what
   the AI may and may not do, bars training on your data without written agreement, and requires an updated list of
   models, datasets and components. The agent brief's vendor line carries the first two.
+- **DIFC Regulation 10.** A tenth framework, for autonomous and semi-autonomous systems that process personal data
+  under the DIFC data protection law. Eleven controls cite it, each checked against the official text; what was left
+  out, and why, is in the content audit (ADR 025).
 
 ## 0.5.1 (2026-11-10)
 Corrections and clarity after a practitioner review of 0.5.0. No change to scoring, controls or mappings.

@@ -1,10 +1,11 @@
-export type FrameworkId = 'uae_charter' | 'uae_gov_code' | 'uae_pdpl' | 'uae_csc_ai' | 'dubai_ethics' | 'sdaia' | 'iso42001' | 'nist_ai_rmf' | 'eu_ai_act';
+export type FrameworkId = 'uae_charter' | 'uae_gov_code' | 'uae_pdpl' | 'uae_csc_ai' | 'difc_reg10' | 'dubai_ethics' | 'sdaia' | 'iso42001' | 'nist_ai_rmf' | 'eu_ai_act';
 
 export const FRAMEWORKS: { id: FrameworkId; en: string; ar: string; short: string }[] = [
   { id: 'uae_charter', en: 'UAE AI Charter', ar: 'ميثاق الإمارات للذكاء الاصطناعي', short: 'UAE' },
   { id: 'uae_gov_code', en: 'UAE Gov Services Code', ar: 'كود الإمارات للخدمات الحكومية', short: 'UAE Gov Code' },
   { id: 'uae_pdpl', en: 'UAE PDPL', ar: 'قانون حماية البيانات الشخصية', short: 'PDPL' },
   { id: 'uae_csc_ai', en: 'UAE AI Security Policy (CSC)', ar: 'السياسة الوطنية للأمن السيبراني للذكاء الاصطناعي', short: 'CSC AI' },
+  { id: 'difc_reg10', en: 'DIFC Regulation 10', ar: 'اللائحة 10 لمركز دبي المالي العالمي', short: 'DIFC Reg 10' },
   { id: 'dubai_ethics', en: 'Dubai AI Ethics', ar: 'أخلاقيات الذكاء الاصطناعي في دبي', short: 'Dubai' },
   { id: 'sdaia', en: 'SDAIA AI Ethics', ar: 'مبادئ أخلاقيات الذكاء الاصطناعي (سدايا)', short: 'SDAIA' },
   { id: 'iso42001', en: 'ISO/IEC 42001', ar: 'آيزو/آي إي سي 42001', short: 'ISO 42001' },
@@ -21,6 +22,7 @@ export const FRAMEWORK_SOURCES: Record<FrameworkId, string> = {
   uae_gov_code: 'https://uaecabinet.ae/en/news/under-directives-of-uae-president-and-in-world-first-mohammed-bin-rashid-reveals-new-uae-government-framework-to-deploy-agentic-ai-across-50-of-government-sectors-operations-within-two-years',
   uae_pdpl: 'https://uaelegislation.gov.ae/en/legislations/1972',
   uae_csc_ai: 'https://csc.gov.ae/en/w/national-artificial-intelligence-security-policy',
+  difc_reg10: 'https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf',
   dubai_ethics: 'https://www.digitaldubai.ae/docs/default-source/ai-principles-resources/ai-ethics.pdf',
   sdaia: 'https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf',
   iso42001: 'https://www.iso.org/standard/81230.html',

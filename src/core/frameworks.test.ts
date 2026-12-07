@@ -33,3 +33,18 @@ describe('UAE PDPL and CSC AI Security Policy (added 16 Oct 2026)', () => {
     expect(CROSSWALK.find((c) => c.id === 'CTL-HUM-02')!.refs.uae_pdpl).toEqual(['Art. 18']);
   });
 });
+
+describe('DIFC Regulation 10 (ADR 025)', () => {
+  it('has the official source and eleven references, all verified', () => {
+    expect(FRAMEWORK_SOURCES.difc_reg10).toMatch(/difc\.com\/.*data-protection-regulation\.pdf$/);
+    const rows = CROSSWALK.filter((c) => c.refs.difc_reg10.length);
+    expect(rows.length).toBe(11);
+    for (const c of rows) {
+      expect(c.verified).toBe(true);
+      expect(c.source_urls).toContain(FRAMEWORK_SOURCES.difc_reg10);
+    }
+  });
+  it('leaves the right to challenge unmapped: 10.3.5 is a complaint to the Commissioner, not a human review', () => {
+    expect(CROSSWALK.find((c) => c.id === 'CTL-HUM-02')!.refs.difc_reg10).toEqual([]);
+  });
+});
