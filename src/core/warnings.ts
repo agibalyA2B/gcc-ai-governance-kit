@@ -1,6 +1,7 @@
 import type { Answers, Tier } from './scoring';
 import type { EvidenceMap } from './evidence';
-import type { ActionRow } from './actions';
+import { longRuns, type ActionRow } from './actions';
+import type { Inputs } from './usecase';
 import type { AutonomyLevel } from './autonomy';
 
 /**
@@ -10,7 +11,7 @@ import type { AutonomyLevel } from './autonomy';
  */
 export type Severity = 'critical' | 'high';
 export type Owner = 'owner' | 'platform' | 'risk' | 'supervisor' | 'procurement';
-export interface WarningContext { answers: Answers; tier: Tier; level: AutonomyLevel; rows: ActionRow[]; evidence: EvidenceMap; applicable: Set<string> }
+export interface WarningContext { answers: Answers; tier: Tier; level: AutonomyLevel; rows: ActionRow[]; evidence: EvidenceMap; applicable: Set<string>; inputs?: Inputs }
 export interface WarningDef { id: string; severity: Severity; gcc?: boolean; owner: Owner; when: (c: WarningContext) => boolean }
 
 const agentic = (c: WarningContext) => c.answers.ai_type === 'agentic';
@@ -28,13 +29,14 @@ export const WARNINGS: WarningDef[] = [
   { id: 'perms', severity: 'critical', owner: 'platform', when: (c) => agentic(c) && !!c.answers.access && c.answers.access !== 'none' && unmet(c, 'CTL-SEC-04') },
   { id: 'irreversible', severity: 'critical', owner: 'owner',
     when: (c) => !!c.answers.reversibility && c.answers.reversibility !== 'easy' && c.rows.some((r) => ['update', 'communicate', 'decide'].includes(r.id) && r.permission === 'allowed') },
+  { id: 'unseen', severity: 'critical', owner: 'owner', when: (c) => longRuns(c.tier, c.rows).length > 0 },
   { id: 'subagent', severity: 'critical', owner: 'platform', when: (c) => agentic(c) && c.level <= 2 },
   { id: 'rubber', severity: 'high', owner: 'supervisor', when: (c) => has(c, 'approval') },
   { id: 'copy', severity: 'high', owner: 'supervisor', when: (c) => c.level === 3 },
   { id: 'drift', severity: 'high', owner: 'owner', when: (c) => c.level <= 2 && c.answers.monitoring !== 'yes' },
   { id: 'updates', severity: 'high', owner: 'procurement', when: (c) => c.answers.third_party === 'local' || c.answers.third_party === 'external' },
   { id: 'injection', severity: 'high', owner: 'platform', when: (c) => genOrAgent(c) && !!c.answers.access && c.answers.access !== 'none' },
-  { id: 'dialect', severity: 'high', gcc: true, owner: 'owner', when: (c) => genOrAgent(c) && publicFacing(c) },
+  { id: 'dialect', severity: 'high', gcc: true, owner: 'owner', when: (c) => genOrAgent(c) && (publicFacing(c) || c.inputs === 'text' || c.inputs === 'speech') },
   { id: 'holiday', severity: 'high', gcc: true, owner: 'risk', when: (c) => has(c, 'approval') && publicFacing(c) },
 ];
 

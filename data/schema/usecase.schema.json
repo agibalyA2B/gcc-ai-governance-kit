@@ -182,6 +182,14 @@
                 }
               }
             }
+          },
+          "inputs": {
+            "enum": [
+              "closed",
+              "text",
+              "speech"
+            ],
+            "description": "Input conditions; shown in the brief, never scored (optional; 0.6, ADR 021)."
           }
         }
       }
@@ -220,6 +228,15 @@
         "approver": {
           "type": "string",
           "maxLength": 500
+        },
+        "unseen": {
+          "enum": [
+            "step",
+            "session",
+            "day",
+            "longer"
+          ],
+          "description": "Longest time before a person sees the result (optional; 0.6, ADR 021)."
         }
       },
       "additionalProperties": false

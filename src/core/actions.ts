@@ -10,7 +10,11 @@ export type ActionId = (typeof ACTIONS)[number];
 export const PERMISSIONS = ['allowed', 'approval', 'blocked'] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 export type Reversible = '' | 'yes' | 'no';
-export interface ActionSetting { permission?: Permission; limits?: string; reversible?: Reversible; approver?: string }
+/** Longest time the AI runs this action before a person sees the result (ADR 021). Recorded, never scored. */
+export const UNSEEN = ['step', 'session', 'day', 'longer'] as const;
+export type Unseen = (typeof UNSEEN)[number];
+const isUnseen = (v: unknown): v is Unseen => (UNSEEN as readonly unknown[]).includes(v);
+export interface ActionSetting { permission?: Permission; limits?: string; reversible?: Reversible; approver?: string; unseen?: Unseen | '' }
 export type ActionMatrix = Partial<Record<ActionId, ActionSetting>>;
 export type CapReason = 'tier-high' | 'irreversible' | 'regulated' | 'unacceptable';
 
@@ -39,7 +43,7 @@ export interface ActionRow {
   /** A stored setting (for example from an imported file) was looser than the ceiling and was ignored. */
   loosened: boolean;
   capReasons: CapReason[];
-  limits: string; reversible: Reversible; approver: string;
+  limits: string; reversible: Reversible; approver: string; unseen: Unseen | '';
 }
 export interface MatrixResult { level: AutonomyLevel; provisional: boolean; rows: ActionRow[] }
 
@@ -68,11 +72,18 @@ export function actionMatrix(answers: Answers, tier: Tier, settings: ActionMatri
     const loosened = !!chosen && looser(chosen, ceiling);
     return {
       id, ceiling, permission: chosen && !loosened ? chosen : ceiling, loosened, capReasons,
-      limits: s.limits ?? '', reversible: s.reversible ?? '', approver: s.approver ?? '',
+      limits: s.limits ?? '', reversible: s.reversible ?? '', approver: s.approver ?? '', unseen: s.unseen ?? '',
     };
   });
   return { level, provisional, rows };
 }
+
+/**
+ * High tier, and an action that takes effect runs alone for a day or longer before anyone sees it. Recommendations and
+ * drafts do not count: they change nothing until a person uses them.
+ */
+export const longRuns = (tier: Tier, rows: ActionRow[]): ActionRow[] => tier !== 'high' ? []
+  : rows.filter((r) => r.id !== 'recommend' && r.id !== 'draft' && r.permission === 'allowed' && (r.unseen === 'day' || r.unseen === 'longer'));
 
 const MAX_TEXT = 500;
 const isPerm = (p: unknown): p is Permission => (PERMISSIONS as readonly unknown[]).includes(p);
@@ -90,6 +101,7 @@ export function normaliseActions(raw: unknown): ActionMatrix | undefined {
     if (text(v.limits)) s.limits = text(v.limits);
     if (v.reversible === 'yes' || v.reversible === 'no') s.reversible = v.reversible;
     if (text(v.approver)) s.approver = text(v.approver);
+    if (isUnseen(v.unseen)) s.unseen = v.unseen;
     if (Object.keys(s).length) out[id] = s;
   }
   return Object.keys(out).length ? out : undefined;

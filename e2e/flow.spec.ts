@@ -438,3 +438,23 @@ test('launch checklist: voice checks by channel, saved, gated by stage, exported
   const wb = XLSX.read(readFileSync((await x.path())!));
   expect(XLSX.utils.sheet_to_json(wb.Sheets['قائمة الإطلاق'])).toHaveLength(16);
 });
+
+test('operating conditions: saved per action and use case, shown in the brief, tier unchanged', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Load 2 sample use cases' }).click();
+  await page.getByRole('link', { name: 'Citizen service triage agent' }).click();
+  const before = await page.locator('.tier-result .tier-badge').first().innerText();
+  await page.locator('select[data-action="act-unseen"][data-act="recommend"]').selectOption('session');
+  await expect(page.locator('select[data-action="act-unseen"][data-act="decide"]')).toBeDisabled();
+  await page.locator('.stepper').getByRole('link', { name: 'Details' }).click();
+  await page.getByLabel('What does it have to deal with?').selectOption('speech');
+  await page.locator('.stepper').getByRole('link', { name: 'Agent brief' }).click();
+  await expect(page.locator('[data-block="authority"] tbody tr').nth(1)).toContainText('One case or call');
+  await expect(page.locator('[data-block="constraints"]')).toContainText('Open speech');
+  await page.getByTestId('lang-toggle').click();
+  await expect(page.locator('[data-block="constraints"]')).toContainText('كلام حر');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  await page.getByTestId('lang-toggle').click();
+  await page.locator('.stepper').getByRole('link', { name: 'Risk tier' }).click();
+  await expect(page.locator('.tier-result .tier-badge').first()).toHaveText(before);
+});

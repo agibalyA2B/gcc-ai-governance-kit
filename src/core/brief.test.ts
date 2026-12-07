@@ -45,7 +45,7 @@ describe('Authority comes from the action matrix', () => {
     const b = buildBrief(uc({ ...internal, ...prio[2] }, { actions: { communicate: { permission: 'blocked', approver: 'Supervisor' } } }), 'en', fw);
     const a = block(b, 'authority');
     expect(a.table!.rows).toHaveLength(6);
-    expect(a.table!.rows[4]).toEqual(['Communicate with the customer or citizen', 'Blocked', '—', '—', 'Supervisor']);
+    expect(a.table!.rows[4]).toEqual(['Communicate with the customer or citizen', 'Blocked', '—', '—', '—', 'Supervisor']);
     expect(a.after!.join(' ')).toContain('Role for accountability, task for privilege');
     expect(a.after!.join(' ')).toContain('never gets more authority than its caller');
   });

@@ -88,6 +88,7 @@ function constraints(lang: Lang, uc: UseCase, tier: Tier): Block {
   else if (a.cross_border === 'unsure') items.push(T('br.c.cross.unsure'));
   if (a.affected === 'public' || a.affected === 'vulnerable') items.push(T('br.c.disclose'));
   if (a.affected === 'vulnerable') items.push(T('br.c.vulnerable'));
+  if (uc.inputs) items.push(T('br.c.inputs').replace('{inputs}', T(`inputs.${uc.inputs}`)));
   if (tier === 'high') items.push(T('br.c.high'));
   if (showsEuNote(uc)) items.push(T('br.c.eu').replace('{answer}', T(`eu.${uc.euExposure}`)));
   const vendor = a.third_party === 'local' || a.third_party === 'external';
@@ -99,8 +100,8 @@ function authority(lang: Lang, rows: ActionRow[], audience: Audience): Block {
   return {
     id: 'authority', title: T('br.b.authority'), items: [],
     table: {
-      head: ['act.col.action', 'act.col.setting', 'act.col.limits', 'act.col.rev', 'act.col.approver'].map(T),
-      rows: rows.map((r) => [T(`act.${r.id}`), T(`perm.${r.permission}`), r.limits || '—', r.reversible ? T(`act.rev.${r.reversible}`) : '—', r.approver || '—']),
+      head: ['act.col.action', 'act.col.setting', 'act.col.limits', 'act.col.unseen', 'act.col.rev', 'act.col.approver'].map(T),
+      rows: rows.map((r) => [T(`act.${r.id}`), T(`perm.${r.permission}`), r.limits || '—', r.unseen && r.permission !== 'blocked' ? T(`unseen.${r.unseen}`) : '—', r.reversible ? T(`act.rev.${r.reversible}`) : '—', r.approver || '—']),
     },
     after: [T('br.a.role'), T('br.a.sub'), T('br.a.whole'), T('br.a.content'), ...(audience === 'handover' ? [T('br.a.enforce')] : [])],
   };
@@ -149,7 +150,7 @@ export function buildBrief(uc: UseCase, lang: Lang, frameworks: FrameworkId[], a
     return { ...base, kind: 'readiness', readiness: [fill(t(lang, 'br.r.p'), { clarify: t(lang, 'auto.l4.clarify') }), ...nextSteps(a, uc.answers).map((s) => t(lang, `auto.step.${s}`)), t(lang, 'br.r.allowed')] };
   const applicable = applicableControls(r.tier, uc.answers, frameworks);
   const T = (k: string) => t(lang, k);
-  const warnings = warningsFor({ answers: uc.answers, tier: r.tier, level: m.level, rows: m.rows, evidence: uc.evidence ?? {}, applicable: new Set(applicable.map((c) => c.id)) })
+  const warnings = warningsFor({ answers: uc.answers, tier: r.tier, level: m.level, rows: m.rows, evidence: uc.evidence ?? {}, applicable: new Set(applicable.map((c) => c.id)), inputs: uc.inputs })
     .map((w): WarningCard => ({
       id: w.id, severity: w.severity, gcc: !!w.gcc, title: T(`wr.${w.id}.title`),
       fields: [...WARNING_FIELDS.map((f): [string, string] => [T(`wr.f.${f}`), T(`wr.${w.id}.${f}`)]), [T('wr.f.owner'), T(`wr.role.${w.owner}`)]],
