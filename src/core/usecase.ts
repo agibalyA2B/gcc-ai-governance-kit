@@ -22,6 +22,8 @@ export interface UseCase {
   euExposure?: EuExposure;
   /** How people reach the AI, and the launch checks recorded for this deployment (ADR 020). Never scored. */
   channel?: Channel;
+  /** What the AI has to deal with: a closed form, open text or open speech (ADR 021). Never scored. */
+  inputs?: Inputs;
   checks?: CheckMap;
 }
 
@@ -30,6 +32,10 @@ export type EuExposure = (typeof EU_EXPOSURE)[number];
 const isEu = (v: unknown): v is EuExposure => (EU_EXPOSURE as readonly unknown[]).includes(v);
 /** The note is shown when the AI may reach the EU, or nobody knows yet. */
 export const showsEuNote = (uc: Pick<UseCase, 'euExposure'>): boolean => uc.euExposure === 'yes' || uc.euExposure === 'unsure';
+
+export const INPUTS = ['closed', 'text', 'speech'] as const;
+export type Inputs = (typeof INPUTS)[number];
+export const normaliseInputs = (v: unknown): Inputs | undefined => ((INPUTS as readonly unknown[]).includes(v) ? (v as Inputs) : undefined);
 
 export const newId = (): string =>
   (globalThis.crypto?.randomUUID?.() ?? `uc-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
@@ -65,5 +71,5 @@ export function parseRegister(x: unknown): UseCase[] | null {
   const str = (v: unknown) => (typeof v === 'string' ? v : undefined);
   return ok ? (o.useCases as UseCase[]).map((u) => ({ ...u, evidence: normaliseEvidence(u.evidence), product: str(u.product), deployment: str(u.deployment), actions: normaliseActions(u.actions),
     releaseStage: normaliseStage(u.releaseStage), stageDate: normaliseStageDate(u.stageDate),
-    euExposure: isEu(u.euExposure) ? u.euExposure : undefined, channel: normaliseChannel(u.channel), checks: normaliseChecks(u.checks) })) : null;
+    euExposure: isEu(u.euExposure) ? u.euExposure : undefined, channel: normaliseChannel(u.channel), inputs: normaliseInputs(u.inputs), checks: normaliseChecks(u.checks) })) : null;
 }

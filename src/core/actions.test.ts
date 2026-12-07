@@ -1,4 +1,4 @@
-import { actionMatrix, setAction, normaliseActions, ACTIONS, PROVISIONAL_LEVEL } from './actions';
+import { actionMatrix, setAction, normaliseActions, ACTIONS, PROVISIONAL_LEVEL, longRuns } from './actions';
 
 // Prioritisation answers that give each recommended level (see autonomy.test.ts).
 const L1 = { usage: 'high', complexity: 'low', readiness: 'high' };
@@ -76,5 +76,24 @@ describe('normaliseActions', () => {
   });
   it('covers the six actions of the release-ladder guide', () => {
     expect(ACTIONS).toEqual(['classify', 'recommend', 'draft', 'update', 'communicate', 'decide']);
+  });
+});
+
+describe('operating conditions (ADR 021)', () => {
+  const high = { impact: 'recommend-individuals', data: 'personal', affected: 'public', ai_type: 'agentic', autonomy: 'monitored', oversight: 'exceptions', access: 'record', reversibility: 'easy', usage: 'high', complexity: 'low', readiness: 'medium' };
+  const runs = (settings: Parameters<typeof actionMatrix>[2], tier: 'high' | 'limited' = 'high') => longRuns(tier, actionMatrix(high, tier, settings).rows).map((r) => r.id);
+  it('flags classify and update running alone for a day or longer at High tier', () => {
+    expect(runs({ classify: { unseen: 'day' }, update: { unseen: 'longer' } })).toEqual(['classify', 'update']);
+  });
+  it('ignores drafts, recommendations, short runs, approvals, unset values and lower tiers', () => {
+    expect(runs({ draft: { unseen: 'longer' }, recommend: { unseen: 'longer' }, classify: { unseen: 'session' }, communicate: { unseen: 'longer' } })).toEqual([]);
+    expect(runs({ update: { unseen: 'longer', permission: 'approval' } })).toEqual([]);
+    expect(runs({})).toEqual([]);
+    expect(runs({ update: { unseen: 'longer' } }, 'limited')).toEqual([]);
+  });
+  it('never changes a ceiling, and drops unknown values on import', () => {
+    const c = (s = {}) => actionMatrix(high, 'high', s).rows.map((r) => r.ceiling);
+    expect(c({ update: { unseen: 'longer' } })).toEqual(c());
+    expect(normaliseActions({ update: { unseen: 'week' }, classify: { unseen: 'day' } })).toEqual({ classify: { unseen: 'day' } });
   });
 });

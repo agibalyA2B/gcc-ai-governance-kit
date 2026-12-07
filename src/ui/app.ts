@@ -1,9 +1,9 @@
 import { applyLang, initialLang, storeLang, t, type Lang } from '../i18n';
 import { computeTier, topReasons, aiInScope, type Answers } from '../core/scoring';
 import { store } from '../core/store';
-import { blankUseCase, sampleUseCases, newId, parseRegister, REGISTER_FORMAT, EU_EXPOSURE, type UseCase } from '../core/usecase';
+import { blankUseCase, sampleUseCases, newId, parseRegister, REGISTER_FORMAT, EU_EXPOSURE, normaliseInputs, type UseCase } from '../core/usecase';
 import { setEvidence, type EvidenceStatus } from '../core/evidence';
-import { actionMatrix, setAction, type ActionId, type Permission, type Reversible } from '../core/actions';
+import { actionMatrix, setAction, type ActionId, type Permission, type Reversible, type Unseen } from '../core/actions';
 import { newDeployment } from '../core/products';
 import { privateSectorExamples } from '../core/samples';
 import { applicableControls } from '../core/controls';
@@ -122,6 +122,7 @@ function actionRows(uc: UseCase): Row[] {
   return actionMatrix(uc.answers, r.tier, uc.actions).rows.map((x) => ({
     [t(lang, 'act.col.action')]: t(lang, `act.${x.id}`), [t(lang, 'act.col.rec')]: t(lang, `perm.${x.ceiling}`),
     [t(lang, 'act.col.setting')]: t(lang, `perm.${x.permission}`), [t(lang, 'act.col.limits')]: x.limits,
+    [t(lang, 'act.col.unseen')]: x.unseen && x.permission !== 'blocked' ? t(lang, `unseen.${x.unseen}`) : '',
     [t(lang, 'act.col.rev')]: t(lang, `act.rev.${x.reversible || 'unset'}`), [t(lang, 'act.col.approver')]: x.approver,
   }));
 }
@@ -273,7 +274,7 @@ function onChange(e: Event): void {
   if (el.dataset.action === 'import-file') { void importFile((el as HTMLInputElement).files?.[0]); return; }
   if (el.dataset.action === 'import-table-file') { void importTableFile((el as HTMLInputElement).files?.[0]); return; }
   if (el.dataset.action === 'ev-status' || el.dataset.action === 'ev-note') { saveEvidence(el); return; }
-  if (el.dataset.action === 'act-perm' || el.dataset.action === 'act-rev') { saveAction(el); return; }
+  if (['act-perm', 'act-rev', 'act-unseen'].includes(el.dataset.action ?? '')) { saveAction(el); return; }
   if (el.dataset.action === 'lc-status' || el.dataset.action === 'lc-note') { saveCheck(el); return; }
   const form = el.closest<HTMLFormElement>('form[data-form]');
   const uc = currentUc();
@@ -283,7 +284,7 @@ function onChange(e: Event): void {
     store.save({ ...uc, name: String(fd.get('name') ?? '').trim(), owner: String(fd.get('owner') ?? '').trim(), businessUnit: String(fd.get('businessUnit') ?? ''),
       purpose: String(fd.get('purpose') ?? ''), status: String(fd.get('status') ?? 'idea') as UseCase['status'], notes: String(fd.get('notes') ?? ''),
       product: String(fd.get('product') ?? '').trim() || undefined, deployment: String(fd.get('deployment') ?? '').trim() || undefined,
-      ...stageFields(uc, String(fd.get('releaseStage') ?? '')), euExposure: euValue(fd.get('euExposure')), channel: normaliseChannel(fd.get('channel')) });
+      ...stageFields(uc, String(fd.get('releaseStage') ?? '')), euExposure: euValue(fd.get('euExposure')), channel: normaliseChannel(fd.get('channel')), inputs: normaliseInputs(fd.get('inputs')) });
     if (el.name === 'euExposure') { render(false); document.querySelector<HTMLInputElement>(`input[name="euExposure"][value="${el.value}"]`)?.focus(); }
   } else if (el.type === 'radio') {
     const answers: Answers = { ...uc.answers, [el.name]: el.value };
@@ -337,6 +338,7 @@ function saveAction(el: HTMLInputElement | HTMLSelectElement): void {
   const row = actionMatrix(uc.answers, r.tier, uc.actions).rows.find((x) => x.id === id)!;
   const patch = el.dataset.action === 'act-perm' ? { permission: el.value as Permission }
     : el.dataset.action === 'act-rev' ? { reversible: el.value as Reversible }
+    : el.dataset.action === 'act-unseen' ? { unseen: el.value as Unseen | '' }
     : { [el.dataset.field === 'approver' ? 'approver' : 'limits']: el.value };
   const next = setAction(uc.actions, id, patch, row.ceiling);
   if (!next) {

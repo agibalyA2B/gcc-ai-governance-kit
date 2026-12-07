@@ -5,6 +5,9 @@
 - **Agent launch checklist.** 16 checks in English and Arabic on the Agent brief step, each with the evidence to show,
   the controls it supports and the release stage it must be complete for. Five are for voice agents and show only when
   the new channel field says voice. Open checks join the release-stage banner, the brief and the XLSX export (ADR 020).
+- **Operating conditions.** Each action can record the longest time before a person sees the result, and each use case
+  what it has to deal with (closed form, open text or open speech). Both go into the agent brief. A new warning fires
+  when a High-risk use case classifies or updates records alone for a day or longer (ADR 021).
 
 ## 0.5.1 (2026-11-10)
 Corrections and clarity after a practitioner review of 0.5.0. No change to scoring, controls or mappings.

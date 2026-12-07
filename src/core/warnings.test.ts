@@ -62,3 +62,17 @@ describe('warnings are selective', () => {
     expect(ids(ctx({ ...agent, impact: 'prohibited' }))).toEqual([]);
   });
 });
+
+describe('operating-condition warnings (ADR 021)', () => {
+  it('open text or speech brings the dialect warning to an internal generative tool; a closed form does not', () => {
+    const tool = { ...quietTool, ai_type: 'generative' };
+    expect(ids(ctx(tool))).not.toContain('dialect');
+    expect(ids(ctx(tool, { inputs: 'closed' }))).not.toContain('dialect');
+    for (const inputs of ['text', 'speech'] as const) expect(ids(ctx(tool, { inputs }))).toContain('dialect');
+  });
+  it('the long-run warning needs a stated long run', () => {
+    const rows = actionMatrix(agent, 'high', { classify: { unseen: 'day' } }).rows;
+    expect(ids(ctx(agent))).not.toContain('unseen');
+    expect(ids(ctx(agent, { tier: 'high', rows }))).toContain('unseen');
+  });
+});
