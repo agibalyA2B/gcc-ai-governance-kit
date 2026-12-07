@@ -57,6 +57,19 @@ describe('oversight effectiveness control (ADR 013)', () => {
   });
 });
 
+describe('benefit check control (ADR 024)', () => {
+  it('applies to predictive and generative AI from Limited; agents keep CTL-MON-09', () => {
+    expect(byId('CTL-MON-10').verified).toBe(true);
+    for (const t of ['predictive', 'generative']) {
+      expect(ids('limited', t)).toContain('CTL-MON-10');
+      expect(ids('limited', t)).not.toContain('CTL-MON-09');
+      expect(ids('little', t)).not.toContain('CTL-MON-10');
+    }
+    expect(ids('high', 'agentic')).not.toContain('CTL-MON-10');
+    expect(ids('high', 'agentic')).toContain('CTL-MON-09');
+  });
+});
+
 describe('NIST AI RMF references (completed 9 Nov 2026)', () => {
   // Every subcategory ID in NIST AI 100-1, Tables 1-4 (72 in all).
   const range = (fn: string, ids: string) => ids.split(' ').map((n) => `${fn} ${n}`);
