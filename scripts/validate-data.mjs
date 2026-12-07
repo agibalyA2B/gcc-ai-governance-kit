@@ -6,7 +6,8 @@ import addFormats from 'ajv-formats';
 const ajv = new Ajv({ allErrors: true, allowUnionTypes: true });
 addFormats(ajv);
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url)));
-const checks = [['data/questions.json', 'data/schema/questions.schema.json'], ['data/crosswalk.json', 'data/schema/crosswalk.schema.json']];
+const checks = [['data/questions.json', 'data/schema/questions.schema.json'], ['data/crosswalk.json', 'data/schema/crosswalk.schema.json'],
+  ['data/launch-checklist.json', 'data/schema/launch-checklist.schema.json']];
 let failed = false;
 for (const [file, schema] of checks) {
   if (!existsSync(new URL(`../${file}`, import.meta.url))) { console.log(`skip ${file} (not present yet)`); continue; }
@@ -29,5 +30,9 @@ const visit = (id, path) => {
   state.set(id, 'done');
 };
 for (const id of deps.keys()) visit(id, []);
+// Launch checklist (ADR 020): unique ids, and every linked control exists.
+const lc = read('data/launch-checklist.json');
+if (new Set(lc.map((i) => i.id)).size !== lc.length) { failed = true; console.error('duplicate checklist ids'); }
+for (const i of lc) for (const c of i.controls) if (!deps.has(c)) { failed = true; console.error(`${i.id}: unknown control ${c}`); }
 if (cw.length) console.log(`crosswalk: ${cw.length} controls, ${cw.filter((c) => c.verified).length} verified, ${[...deps.values()].flat().length} dependencies`);
 process.exit(failed ? 1 : 0);
