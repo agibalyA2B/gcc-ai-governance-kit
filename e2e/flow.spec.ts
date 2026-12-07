@@ -436,7 +436,7 @@ test('launch checklist: voice checks by channel, saved, gated by stage, exported
   await page.locator('.actions').getByRole('link', { name: 'التصدير' }).click();
   const [x] = await Promise.all([page.waitForEvent('download'), page.locator('[data-action="ctl-xlsx"]').click()]);
   const wb = XLSX.read(readFileSync((await x.path())!));
-  expect(XLSX.utils.sheet_to_json(wb.Sheets['قائمة الإطلاق'])).toHaveLength(16);
+  expect(XLSX.utils.sheet_to_json(wb.Sheets['قائمة التحقق قبل الإطلاق'])).toHaveLength(16);
 });
 
 test('operating conditions: saved per action and use case, shown in the brief, tier unchanged', async ({ page }) => {
