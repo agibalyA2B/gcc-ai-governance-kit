@@ -34,6 +34,9 @@ Licensed under CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
 | Human oversight support | Does the service provide logs sufficient to review or audit individual outputs or decisions? |  |  |  |  |
 | Human oversight support | Can a human reviewer override, correct or reject an output before it takes effect? |  |  |  |  |
 | Human oversight support | Can we disable or stop the service quickly if a serious problem is discovered? |  |  |  |  |
+| Contract terms and exit/portability | Does the contract state what the AI may and may not do? |  |  |  |  |
+| Contract terms and exit/portability | Does the contract bar the vendor from training models on our data unless we agree in writing? |  |  |  |  |
+| Contract terms and exit/portability | Will the vendor give us a list of the models, datasets and components used, and update it when they change? |  |  |  |  |
 | Contract terms and exit/portability | Does the contract clearly define each party's responsibilities for oversight, monitoring and incident response? |  |  |  |  |
 | Contract terms and exit/portability | Do we have audit rights over the vendor's controls, directly or through an independent report? |  |  |  |  |
 | Contract terms and exit/portability | What are the liability and indemnity terms if the AI causes harm or loss? |  |  |  |  |

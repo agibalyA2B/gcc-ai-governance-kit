@@ -77,6 +77,14 @@ describe('templates pack', () => {
   });
 });
 
+describe('vendor assessment template', () => {
+  it('asks about permitted actions, training on our data and a component list, in English and Arabic', () => {
+    const md = (lang: string) => readFileSync(join(ROOT, 'public/templates', lang, 'vendor-ai-risk-assessment.md'), 'utf8');
+    for (const x of ['may and may not do', 'unless we agree in writing', 'models, datasets and components']) expect(md('en')).toContain(x);
+    for (const x of ['وما لا يجوز', 'ما لم نوافق كتابياً', 'ومجموعات البيانات والمكوّنات']) expect(md('ar')).toContain(x);
+  });
+});
+
 describe('release contract template', () => {
   it('has the eight evidence dimensions and the four outcomes, in English and Arabic, RTL in Arabic', () => {
     for (const lang of LANGS) {

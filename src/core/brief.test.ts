@@ -81,6 +81,7 @@ describe('Constraints', () => {
     expect(c.items.join(' ')).toContain('inference and tool payloads');
     expect(c.items.join(' ')).toContain('written answer from the provider');
     expect(c.after!.join(' ')).toContain('vendor or integrator');
+    expect(c.after!.join(' ')).toContain('unless it agrees in writing');
   });
 });
 

@@ -386,7 +386,7 @@
   "br.c.high": "High risk: an impact assessment and a go/no-go decision come before go-live.",
   "br.c.resp": "Who is responsible",
   "br.c.resp.entity": "The entity owns the decision, the authority it grants, the oversight, the disclosure to people and the incident decisions. These cannot be handed to a vendor.",
-  "br.c.resp.vendor": "The vendor or integrator must document the model and version, notify changes before they go live, keep the records in block 5 readable by the entity, support the stop switch, and report incidents within an agreed time. Put these in the contract.",
+  "br.c.resp.vendor": "The vendor or integrator must keep the AI within the actions in block 4, not train models on the entity's data unless it agrees in writing, document the model and version, notify changes before they go live, keep the records in block 5 readable by the entity, support the stop switch, and report incidents within an agreed time. Put these in the contract.",
   "br.c.resp.inhouse": "Built in-house: the same duties sit with the delivery team, named in the register.",
   "br.a.role": "Role for accountability, task for privilege: the owner's role carries the accountability; the AI holds only the access each task needs, for as long as the task lasts.",
   "br.a.sub": "A sub-agent never gets more authority than its caller.",
