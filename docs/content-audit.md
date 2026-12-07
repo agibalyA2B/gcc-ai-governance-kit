@@ -14,11 +14,11 @@ was checked against an official source fetched on that date. Rows that fail this
 | data | 9 | 9 |
 | human-oversight | 11 | 11 |
 | safety-security | 10 | 10 |
-| monitoring | 9 | 9 |
-| **Total** | **59** | **59 (100%)** |
+| monitoring | 10 | 10 |
+| **Total** | **60** | **60 (100%)** |
 
 - NIST AI RMF references were completed on 9 Nov 2026: 9 of the 12 controls that had none now cite a subcategory
-  from NIST AI 100-1, so 56 of 59 controls map to NIST, and every NIST ID is checked against the 72 subcategories in
+  from NIST AI 100-1, so 56 of the 59 controls at that date mapped to NIST (57 of 60 since 7 Dec 2026), and every NIST ID is checked against the 72 subcategories in
   Tables 1–4. Three controls have no NIST ref because no subcategory covers them: telling an affected person about an
   AI-informed decision (CTL-TRA-04), showing a customer which data an agent used (CTL-TRA-08) and "Ask once"
   (CTL-DAT-09). A nearest-fit ref was considered for the first two (MEASURE 2.8) and rejected on review: it is about
@@ -31,9 +31,12 @@ was checked against an official source fetched on that date. Rows that fail this
   CTL-MON-08 and CTL-MON-09. All 17 are verified.
 - 2 controls were added on 28 Sep 2026 by splitting AI security testing out of CTL-SEC-02 (see ADR 010):
   CTL-SEC-09 (red-team and jailbreak testing) and CTL-SEC-10 (model supply chain security). Both are verified.
+- 1 control was added on 7 Dec 2026 (see ADR 024): CTL-MON-10, benefit check, for predictive and generative AI.
+  MEASURE 4.3 was considered and left out because it fits only partly. Verified.
 - 3 controls apply to generative and agentic AI (CTL-DAT-09, CTL-HUM-09, CTL-SEC-09), all verified.
 - 4 controls apply only to generative AI (CTL-TRA-02, CTL-DAT-06, CTL-DAT-07, CTL-SEC-03), all verified.
-- 34 controls cite the UAE Government Services Code framework (`uae_gov_code`): 21 existing rows and the 13 new ones.
+- 35 controls cite the UAE Government Services Code framework (`uae_gov_code`): 21 earlier rows, the 13 added on
+  27 Sep 2026 and CTL-MON-10.
 - 8 rows carry a UAE Charter principle name. They were held back as unverified until 15 Oct 2026, when the names were
   checked against the official Charter page (see "What could not be verified" below). One name was corrected.
 
@@ -87,7 +90,7 @@ The paraphrase next to each one is ours.
 | Code 1.5 | Pre-fill from verified government records; apply "ask once" | «طلب البيانات مرة واحدة» | CTL-DAT-09 |
 | Code 1.6 | Show fee details and the total before payment is confirmed | «إظهار القيمة الإجمالية قبل تأكيد الدفع» | CTL-HUM-10 |
 | Code 1.7 | When live chat cannot answer, escalate to a specialist and keep the full conversation context | «الاحتفاظ بسياق المحادثة كاملًا» | CTL-HUM-09 |
-| Code 2.1 | Periodic KPIs for AI tools with corrective action; runtime monitoring of the AI assistant; governance review before launch for each agent and on change; a review log per agent; a documented continue / modify / stop decision | «مراجعة حوكمة قبل الإطلاق لكل وكيل»، «سجل مراجعة لكل وكيل» | CTL-ACC-05, CTL-ACC-09, CTL-MON-01, CTL-MON-05, CTL-MON-09 |
+| Code 2.1 | Periodic KPIs for AI tools with corrective action; runtime monitoring of the AI assistant; governance review before launch for each agent and on change; a review log per agent; a documented continue / modify / stop decision | «مراجعة حوكمة قبل الإطلاق لكل وكيل»، «سجل مراجعة لكل وكيل» | CTL-ACC-05, CTL-ACC-09, CTL-MON-01, CTL-MON-05, CTL-MON-09, CTL-MON-10 |
 | Code 2.3 | KPIs per agent covering decision quality, bias and service impact, linked to customer satisfaction, with a continue / modify / stop decision | «مؤشرات أداء شاملة لكل وكيل» | CTL-MON-09 |
 | Code 2.4 | Right to object in real time to decisions by an AI agent, with human review | «حق المتعامل في الاعتراض» | CTL-HUM-02 |
 | Code 4.5 | Tell the customer clearly when the AI assistant cannot complete the service, with next steps | «تعذر إكمال الخدمة» | CTL-TRA-09 |
@@ -191,6 +194,7 @@ Source keys are listed in the table above.
 | CTL-MON-07 | Dubai: Security; ISO: A.6.2.6; NIST: GOVERN 1.7, MANAGE 2.4 | DUB, XW, NIST | yes | all refs confirmed |
 | CTL-MON-08 | Dubai: Security; SDAIA: Accountability & Responsibility; ISO: A.6.2.6; NIST: MEASURE 2.4, MANAGE 2.4; Gov: Code 5.5, Agentic Reference p.8 | DUB, SDA, XW, NIST, CODE, AGR | yes | all refs confirmed; AGR ref(s) confirmed against the text but not publicly hosted, recorded in notes |
 | CTL-MON-09 | Gov: Code 2.1, Code 2.3, Agentic Guide §05, Agentic Guide §06; SDAIA: Reliability & Safety; ISO: A.6.2.6; NIST: MEASURE 2.4, MANAGE 1.1 | CODE, EGS, SDA, XW, NIST | yes | new control (27 Sep 2026); all refs confirmed |
+| CTL-MON-10 | Gov: Code 2.1; ISO: A.6.2.6; NIST: MAP 3.1, MANAGE 1.1 | CODE, XW, NIST | yes | new control (7 Dec 2026); all refs confirmed |
 
 ## UAE PDPL and the CSC AI Security Policy (added 16 Oct 2026)
 

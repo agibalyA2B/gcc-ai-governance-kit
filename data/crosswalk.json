@@ -2805,5 +2805,47 @@
     "verified": true,
     "verified_on": "2026-09-27",
     "notes": "ISO/IEC 42001 numbers confirmed via the NIST-hosted crosswalk, which cites the FDIS Annex B guidance numbering that parallels Annex A."
+  },
+  {
+    "id": "CTL-MON-10",
+    "theme": "monitoring",
+    "title_en": "Benefit check after go-live",
+    "title_ar": "التحقق من الفائدة بعد الإطلاق",
+    "control_text_en": "Before go-live, record the benefit you expect and today's baseline. After go-live, check on a set date whether the service improved, and record a decision to continue, change or stop.",
+    "control_text_ar": "قبل الإطلاق، تسجيل الفائدة المتوقعة وخط الأساس الحالي. وبعد الإطلاق، التحقق في موعد محدد من تحسّن الخدمة، وتوثيق قرار الاستمرار أو التعديل أو الإيقاف.",
+    "applies_when": {
+      "min_tier": "limited",
+      "ai_types": [
+        "predictive",
+        "generative"
+      ],
+      "data": []
+    },
+    "refs": {
+      "uae_charter": [],
+      "uae_gov_code": [
+        "Code 2.1"
+      ],
+      "uae_pdpl": [],
+      "uae_csc_ai": [],
+      "dubai_ethics": [],
+      "sdaia": [],
+      "iso42001": [
+        "A.6.2.6"
+      ],
+      "nist_ai_rmf": [
+        "MAP 3.1",
+        "MANAGE 1.1"
+      ],
+      "eu_ai_act": []
+    },
+    "source_urls": [
+      "https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf",
+      "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "https://uaecabinet.ae/en/news/under-directives-of-uae-president-and-in-world-first-mohammed-bin-rashid-reveals-new-uae-government-framework-to-deploy-agentic-ai-across-50-of-government-sectors-operations-within-two-years"
+    ],
+    "verified": true,
+    "verified_on": "2026-12-07",
+    "notes": "ISO/IEC 42001 numbers confirmed via the NIST-hosted crosswalk, which cites the FDIS Annex B guidance numbering that parallels Annex A."
   }
 ]

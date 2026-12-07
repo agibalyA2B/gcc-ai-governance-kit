@@ -17,6 +17,9 @@
 - **Guide and labels.** The user guide covers the fix list, the gap count and the features above. The target picker is
   now labelled "Target framework", so it no longer reads the same as the filter. The EU note gives the Art. 26(6) log
   retention rule as an example, and the release-ladder guide lists two further sources on AI agents.
+- **Benefit check (CTL-MON-10).** Predictive and generative AI from Limited tier now has to show that the service got
+  better: expected benefit and baseline before go-live, a dated check after, and a continue, change or stop decision.
+  Agents keep CTL-MON-09. 60 controls, all verified (ADR 024).
 
 ## 0.5.1 (2026-11-10)
 Corrections and clarity after a practitioner review of 0.5.0. No change to scoring, controls or mappings.
