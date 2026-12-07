@@ -4,7 +4,7 @@
     "text_en": "The release contract is agreed in writing for each action the AI will take.",
     "text_ar": "وثيقة اعتماد الإطلاق متفق عليها كتابياً لكل إجراء سينفذه الذكاء الاصطناعي.",
     "evidence_en": "Signed release contract with its thresholds.",
-    "evidence_ar": "وثيقة اعتماد الإطلاق موقّعة ومعها الحدود المطلوبة."
+    "evidence_ar": "وثيقة اعتماد الإطلاق موقّعة، وتتضمن العتبات المحددة."
   },
   {
     "id": "LC-REL-02", "group": "release", "gate": "bounded", "controls": ["CTL-HUM-06", "CTL-HUM-08"],
@@ -32,7 +32,7 @@
     "text_en": "The stop switch and the rollback have both been tested.",
     "text_ar": "اختُبرت آلية الإيقاف وآلية التراجع كلتاهما.",
     "evidence_en": "Date and result of the last drill, including one action reversed.",
-    "evidence_ar": "تاريخ آخر تمرين ونتيجته، بما في ذلك إجراء واحد جرى عكسه."
+    "evidence_ar": "تاريخ آخر تمرين ونتيجته، بما في ذلك التراجع عن إجراء واحد."
   },
   {
     "id": "LC-ACT-04", "group": "alone", "gate": "bounded", "controls": ["CTL-MON-02", "CTL-MON-03"],
