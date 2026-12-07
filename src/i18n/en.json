@@ -587,5 +587,10 @@
   "wr.unseen.risk": "One fault repeats across every case in that time, and people are affected before anyone knows.",
   "wr.unseen.platform": "A time or volume limit that pauses the action until a named person has looked at the results.",
   "wr.unseen.manual": "A named person checks the results during each shift and can switch the tool off.",
-  "wr.unseen.evidence": "The limit, the review times and who reviewed (CTL-HUM-04, CTL-MON-08)."
+  "wr.unseen.evidence": "The limit, the review times and who reviewed (CTL-HUM-04, CTL-MON-08).",
+  "nd.h": "Not defensible as designed",
+  "nd.stage": "The release stage lets the AI act, but nothing may be delegated to it yet. Move the stage back, or do the readiness steps and reassess.",
+  "nd.run": "High risk, and this runs alone for a day or longer before a person sees the result: {actions}. Shorten that time, or narrow what it can change.",
+  "nd.ceiling": "A saved setting asks for more authority than the kit allows on an action that is hard to reverse: {actions}. Accept the limit in the action matrix, or redesign the action so it can be reversed and reassess.",
+  "act.accept": "Accept the limit"
 }

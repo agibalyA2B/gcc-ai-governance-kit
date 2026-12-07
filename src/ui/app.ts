@@ -233,6 +233,16 @@ function onClick(e: Event): void {
     case 'brief-download':
       if (uc) download(`agent-brief-${briefAudience}-${slug(uc.name)}-${stamp()}.md`, briefMarkdown(buildBrief(uc, lang, store.frameworks(), briefAudience), lang), 'text/markdown;charset=utf-8');
       break;
+    case 'act-accept': {
+      const id = el.dataset.act as ActionId;
+      if (uc) {
+        const { ceiling } = actionMatrix(uc.answers, computeTier(uc.answers).tier, uc.actions).rows.find((x) => x.id === id)!;
+        store.save({ ...uc, actions: setAction(uc.actions, id, { permission: ceiling }, ceiling) ?? uc.actions });
+        render(false);
+        document.querySelector<HTMLSelectElement>(`select[data-action="act-perm"][data-act="${id}"]`)?.focus();
+      }
+      break;
+    }
     case 'goto': document.getElementById(el.dataset.target!)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); break;
     case 'print-guide': {
       const g = document.querySelector('.guide');
@@ -347,9 +357,10 @@ function saveAction(el: HTMLInputElement | HTMLSelectElement): void {
     return;
   }
   store.save({ ...uc, actions: Object.keys(next).length ? next : undefined });
-  if (el.dataset.action === 'act-perm') {
+  if (el instanceof HTMLSelectElement) {
+    const kind = el.dataset.action;
     render(false);
-    document.querySelector<HTMLSelectElement>(`select[data-action="act-perm"][data-act="${id}"]`)?.focus();
+    document.querySelector<HTMLSelectElement>(`select[data-action="${kind}"][data-act="${id}"]`)?.focus();
   }
 }
 

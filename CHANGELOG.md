@@ -8,6 +8,9 @@
 - **Operating conditions.** Each action can record the longest time before a person sees the result, and each use case
   what it has to deal with (closed form, open text or open speech). Both go into the agent brief. A new warning fires
   when a High-risk use case classifies or updates records alone for a day or longer (ADR 021).
+- **"Not defensible as designed".** A verdict on the tier screen, the brief and the committee PDF when a design asks for
+  more than any oversight setting covers, with the fix for each reason. It makes visible a saved setting above the
+  ceiling on a hard-to-reverse action, which was only noted in the matrix before (ADR 022).
 
 ## 0.5.1 (2026-11-10)
 Corrections and clarity after a practitioner review of 0.5.0. No change to scoring, controls or mappings.

@@ -9,9 +9,10 @@ import { esc, tierIcon } from './html';
 import { recommendAutonomy, nextSteps, type AutonomyResult } from '../core/autonomy';
 import { sensitivity } from '../core/sensitivity';
 import { actionMatrix, looser, PERMISSIONS, UNSEEN, type ActionRow } from '../core/actions';
-import { buildBrief, type Audience, type Brief, type Table } from '../core/brief';
+import { buildBrief, verdictLines, type Audience, type Brief, type Table } from '../core/brief';
 import { STAGES, stageGaps } from '../core/stage';
 import { CHANNELS, CHECK_GROUPS, CHECK_STATUSES, checkStates, openAtStage, type CheckState } from '../core/checklist';
+import { verdict } from '../core/verdict';
 import { fixOrder } from '../core/fixorder';
 import { gapCount, nistByFunction, NIST_FUNCTIONS } from '../core/gapcount';
 
@@ -239,7 +240,7 @@ function actionRowHtml(lang: Lang, r: ActionRow): string {
   return `<tr data-act="${r.id}" data-ceiling="${r.ceiling}"><th scope="row" id="${id}">${t(lang, `act.${r.id}`)}</th>
     <td>${permBadge(lang, r.ceiling)}${r.capReasons.length ? `<br/><span class="small muted">${r.capReasons.map((c) => t(lang, `act.cap.${c}`)).join('; ')}</span>` : ''}</td>
     <td><select data-action="act-perm" data-act="${r.id}" aria-labelledby="${id} act-h-setting">${PERMISSIONS.map((p) => `<option value="${p}" ${r.permission === p ? 'selected' : ''}>${t(lang, `perm.${p}`)}${looser(p, r.ceiling) ? ` (${t(lang, 'act.above')})` : ''}</option>`).join('')}</select>
-      ${r.loosened ? `<p class="small auto-exceeds" role="note">${t(lang, 'act.loosened')}</p>` : ''}</td>
+      ${r.loosened ? `<p class="small auto-exceeds" role="note">${t(lang, 'act.loosened')} <button type="button" class="link" data-action="act-accept" data-act="${r.id}">${t(lang, 'act.accept')}</button></p>` : ''}</td>
     <td><input data-action="act-text" data-field="limits" data-act="${r.id}" value="${esc(r.limits)}" maxlength="500" placeholder="${t(lang, 'act.limits.ph')}" aria-labelledby="${id} act-h-limits" ${r.permission === 'blocked' ? 'disabled' : ''}/></td>
     <td><select data-action="act-unseen" data-act="${r.id}" aria-labelledby="${id} act-h-unseen" ${r.permission === 'blocked' ? 'disabled' : ''}>${(['', ...UNSEEN] as const).map((v) => `<option value="${v}" ${r.unseen === v ? 'selected' : ''}>${t(lang, v ? `unseen.${v}` : 'act.rev.unset')}</option>`).join('')}</select></td>
     <td><select data-action="act-rev" data-act="${r.id}" aria-labelledby="${id} act-h-rev">${(['', 'yes', 'no'] as const).map((v) => `<option value="${v}" ${r.reversible === v ? 'selected' : ''}>${t(lang, `act.rev.${v || 'unset'}`)}</option>`).join('')}</select></td>
@@ -262,6 +263,12 @@ export function stageBanner(lang: Lang, uc: UseCase, r: TierResult, frameworks: 
     ${open.length ? `<p>${t(lang, 'lc.banner').replace('{n}', String(open.length)).replace('{stage}', stage)} <a href="#/uc/${esc(uc.id)}/brief">${t(lang, 'lc.banner.link')}</a></p>` : ''}
     <a href="${LADDER_GUIDE}" target="_blank" rel="noopener">${t(lang, 'stage.guide')}</a></div>`;
 }
+
+/** Verdict card (ADR 022): the design asks for more than any oversight setting covers. */
+export function verdictCard(lang: Lang, lines: string[]): string {
+  return lines.length ? `<div class="notice danger-note verdict" role="note" data-testid="verdict"><strong>${t(lang, 'nd.h')}</strong><ul>${lines.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
+}
+const verdictFor = (lang: Lang, uc: UseCase, r: TierResult) => verdictCard(lang, verdictLines(lang, verdict(r.tier, actionMatrix(uc.answers, r.tier, uc.actions), uc.answers, uc.releaseStage)));
 
 /** The action matrix (ADR 014): six actions, pre-filled ceilings, tighten-only settings. */
 export function actionMatrixCard(lang: Lang, uc: UseCase, r: TierResult): string {
@@ -318,6 +325,7 @@ export function tierView(lang: Lang, uc: UseCase, r: TierResult): string {
     ${sensitivityCard(lang, uc, r)}
     ${euNote(lang, uc)}
     ${autonomyCard(lang, uc, r)}
+    ${verdictFor(lang, uc, r)}
     ${actionMatrixCard(lang, uc, r)}
     ${!r.deepComplete ? `<div class="prompt ${r.tier === 'high' || r.tier === 'unacceptable' ? 'strong' : ''}">
       <p>${t(lang, r.tier === 'high' || r.tier === 'unacceptable' ? 'tier.deep.strong' : 'tier.deep.offer')}</p>
@@ -478,7 +486,7 @@ export function briefView(lang: Lang, uc: UseCase, frameworks: FrameworkId[], au
       <span class="spacer"></span>
       <button type="button" class="btn" data-action="brief-copy">${t(lang, 'br.copy')}</button>
       <button type="button" class="btn primary" data-action="brief-download">${t(lang, 'br.download')}</button></div>
-    <article class="brief-doc" aria-label="${esc(b.title)}">${briefBody(b, lang)}</article>
+    <article class="brief-doc" aria-label="${esc(b.title)}">${verdictCard(lang, b.verdict)}${briefBody(b, lang)}</article>
     ${launchCard(lang, launchStates(uc, computeTier(uc.answers), frameworks))}
     <div class="actions"><a class="btn primary" href="#/uc/${esc(uc.id)}/export">${t(lang, 'step.export')}</a></div>
   </section>`;
@@ -509,6 +517,7 @@ export function reportView(lang: Lang, uc: UseCase, r: TierResult, frameworks: F
       ${(() => { const s = sensitivity(uc.answers); return s.changes.length && r.tier !== 'unacceptable' ? `<tr><th>${t(lang, 'rep.sens')}</th><td>${tierBadge(lang, s.fixed.tier)} (${s.fixed.points} ${t(lang, 'tier.points')})</td></tr>` : ''; })()}
       <tr><th>${t(lang, 'fw.legend')}</th><td>${esc(fwNames)}</td></tr>
       ${(() => { const a = recommendAutonomy(uc.answers, r.tier); return a.complete ? `<tr><th>${t(lang, 'auto.title')}</th><td>${t(lang, 'auto.level')} ${a.recommended}: ${levelLabel(lang, a.recommended!)}${a.exceeds ? ` — ${autonomyVerdict(lang, a)}` : ''}${stepsList(lang, a, uc)}</td></tr>` : ''; })()}</tbody></table>
+    ${verdictFor(lang, uc, r)}
     <h2>${t(lang, 'tier.why')}</h2><ul>${topReasons(r, lang).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <h2>${t(lang, 'rep.controls')}</h2>
     ${r.tier === 'unacceptable' ? `<p>${t(lang, 'ctl.unacceptable')}</p>` : `<p class="small">${evidenceSummaryText(lang, list.map((c) => c.id), uc.evidence)}</p>
