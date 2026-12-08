@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 (date set at release)
+The UAE federal decree-law on AI in federal entities: a new framework, four controls, a discretionary-decision rule in
+the action matrix, a decision trace drill and a bilingual decision notice. The decree's official text was not yet
+available, so all of it is labelled "Needs verification" until the text is read. Scoring, weights, triggers and tiers
+are unchanged, and 0.6 registers still load.
+
+**If you upgrade:** a saved framework selection stays as it was; tick the UAE AI decree to see its references and the
+four new controls. Use cases at Limited and above then show CTL-HUM-12 and CTL-MON-11.
 
 - **UAE federal AI decree-law.** An eleventh framework for the decree-law on the use of AI in federal entities,
   announced on 8 Dec 2026. Nine existing controls cite it. Its official text was not available yet, so every reference
