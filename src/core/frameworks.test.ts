@@ -1,4 +1,4 @@
-import { FRAMEWORKS, FRAMEWORK_SOURCES, refSource } from './frameworks';
+import { FRAMEWORKS, FRAMEWORK_SOURCES, PENDING_FRAMEWORKS, refSource, refStatus } from './frameworks';
 import { CROSSWALK } from './controls';
 
 describe('official source links (every reference is checkable)', () => {
@@ -46,5 +46,33 @@ describe('DIFC Regulation 10 (ADR 025)', () => {
   });
   it('leaves the right to challenge unmapped: 10.3.5 is a complaint to the Commissioner, not a human review', () => {
     expect(CROSSWALK.find((c) => c.id === 'CTL-HUM-02')!.refs.difc_reg10).toEqual([]);
+  });
+});
+
+describe('UAE federal AI decree-law (ADR 026): mapped, never shown as verified until the official text is read', () => {
+  const rows = CROSSWALK.filter((c) => (c.refs.uae_ai_decree ?? []).length);
+  const NEWS = ['wam.ae', 'uaebarq.ae', 'alquds.com', 'cnnbusinessarabic.com'];
+  it('is framework #11, a UAE federal source, and still pending', () => {
+    expect(FRAMEWORKS).toHaveLength(11);
+    expect(FRAMEWORKS.findIndex((f) => f.id === 'uae_ai_decree')).toBe(FRAMEWORKS.findIndex((f) => f.id === 'uae_csc_ai') + 1);
+    expect(PENDING_FRAMEWORKS).toEqual(['uae_ai_decree']);
+    expect(FRAMEWORK_SOURCES.uae_ai_decree).toMatch(/^https:\/\/www\.wam\.ae\//);
+  });
+  it('maps the existing controls that genuinely fit', () => {
+    expect(rows.map((c) => c.id).filter((id) => !/-(TRA-10|HUM-12|MON-11|ACC-12)$/.test(id)).sort()).toEqual(
+      ['CTL-ACC-02', 'CTL-ACC-04', 'CTL-DAT-03', 'CTL-HUM-01', 'CTL-HUM-02', 'CTL-HUM-11', 'CTL-MON-05', 'CTL-SEC-02', 'CTL-TRA-04']);
+  });
+  it('cites no article number while pending, and every row says so and links the news sources', () => {
+    for (const c of rows) {
+      for (const r of c.refs.uae_ai_decree) expect(r, c.id).not.toMatch(/\d/);
+      expect(c.notes, c.id).toContain('needs-verification');
+      expect(c.notes, c.id).toContain('news summary only');
+      expect(c.notes, c.id).toContain('official text pending');
+      for (const host of NEWS) expect(c.source_urls.some((u) => u.includes(host)), `${c.id} ${host}`).toBe(true);
+    }
+  });
+  it('labels each decree reference as needing verification', () => {
+    expect(refStatus('uae_ai_decree')).toBe('needs-verification');
+    expect(refStatus('uae_pdpl')).toBe('verified');
   });
 });

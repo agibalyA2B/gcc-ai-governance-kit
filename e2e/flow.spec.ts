@@ -512,3 +512,16 @@ test('organisation tab: stage from six answers, register roll-up, backup and res
   await page.goto('./#/org');
   await expect(page.locator('textarea[data-org="policy"]')).toHaveValue('Policy <b>v2</b>');
 });
+
+test('UAE AI decree references show as needing verification, on screen and in the CSV', async ({ page }) => {
+  await page.getByRole('button', { name: 'Load 2 sample use cases' }).click();
+  await page.getByRole('link', { name: 'Citizen service triage agent' }).click();
+  await page.getByRole('link', { name: 'See applicable controls' }).click();
+  const chip = page.locator('.ref-chip', { hasText: 'UAE AI Decree' }).first();
+  await expect(chip).toContainText('Needs verification');
+  await page.locator('select[data-action="ctl-fw"]').selectOption('uae_ai_decree');
+  await expect(page.locator('li.control').first()).toBeVisible();
+  await page.getByRole('link', { name: 'Export' }).last().click();
+  const [csv] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Controls (CSV)' }).click()]);
+  expect(readFileSync(await csv.path(), 'utf8')).toContain('(Needs verification)');
+});

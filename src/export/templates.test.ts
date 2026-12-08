@@ -98,3 +98,11 @@ describe('release contract template', () => {
     expect(readFileSync(join(ROOT, 'public/templates/ar/release-contract.md'), 'utf8')).toContain('لم يثبت بعد');
   });
 });
+
+describe('UAE AI decree in the control checklist (ADR 026)', () => {
+  it('lists decree references with the needs-verification label in both languages', () => {
+    expect(readFileSync(join(ROOT, 'public/templates/en/control-checklist.csv'), 'utf8'))
+      .toContain('UAE Federal AI Decree-Law (federal entities): Grievance and appeal rights (Needs verification)');
+    expect(readFileSync(join(ROOT, 'public/templates/ar/control-checklist.md'), 'utf8')).toContain('(بحاجة إلى تحقق)');
+  });
+});

@@ -7,7 +7,7 @@ import { actionMatrix, setAction, type ActionId, type Permission, type Reversibl
 import { newDeployment } from '../core/products';
 import { privateSectorExamples } from '../core/samples';
 import { applicableControls } from '../core/controls';
-import { FRAMEWORKS, type FrameworkId } from '../core/frameworks';
+import { FRAMEWORKS, refText, type FrameworkId } from '../core/frameworks';
 import { toCsv, toXlsx, download, readTable, type Row } from '../export/tabular';
 import { casesFromRows } from '../core/importTable';
 import { buildBrief, briefMarkdown, type Audience } from '../core/brief';
@@ -71,7 +71,7 @@ function controlRows(uc: UseCase, fw: FrameworkId[]): Row[] {
       [t(lang, 'rep.control')]: lang === 'ar' ? c.title_ar : c.title_en,
       [t(lang, 'rep.text')]: lang === 'ar' ? c.control_text_ar : c.control_text_en,
     };
-    for (const f of FRAMEWORKS.filter((x) => fw.includes(x.id))) row[f.short] = (c.refs[f.id] ?? []).join('; ');
+    for (const f of FRAMEWORKS.filter((x) => fw.includes(x.id))) row[f.short] = (c.refs[f.id] ?? []).length ? refText(f.id, c.refs[f.id], t(lang, 'ctl.needs'), '; ') : '';
     row[t(lang, 'rep.status')] = c.verified ? t(lang, 'ctl.verified') : t(lang, 'ctl.needs');
     const e = uc.evidence?.[c.id];
     row[t(lang, 'ev.status')] = e?.status ? t(lang, `ev.${e.status}`) : t(lang, 'ev.unset');

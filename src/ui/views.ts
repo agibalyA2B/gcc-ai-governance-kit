@@ -1,6 +1,6 @@
 import { t, type Lang } from '../i18n';
 import { QUESTIONS, computeTier, topReasons, aiInScope, TIER_ORDER, type Tier, type TierResult } from '../core/scoring';
-import { FRAMEWORKS, refSource, type FrameworkId } from '../core/frameworks';
+import { FRAMEWORKS, refSource, refStatus, refText, type FrameworkId } from '../core/frameworks';
 import { applicableControls, verifiedShare, THEMES, CROSSWALK, type Control } from '../core/controls';
 import { EU_EXPOSURE, INPUTS, showsEuNote, type UseCase } from '../core/usecase';
 import { groupByProduct } from '../core/products';
@@ -343,7 +343,9 @@ function refChips(lang: Lang, c: Control, frameworks: FrameworkId[]): string {
     const parts = [...groups.entries()].map(([u, refs]) => u
       ? `<a class="ref-link" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(t(lang, 'ctl.ref.open'))}">${esc(refs.join(', '))}<span class="ref-ext" aria-hidden="true">↗</span></a>`
       : `<span class="ref-nolink" title="${esc(t(lang, 'ctl.ref.nolink'))}">${esc(refs.join(', '))}<span class="ref-ext" aria-hidden="true">ⓘ</span></span>`);
-    return `<span class="ref-chip">${esc(f.short)}: ${parts.join(', ')}</span>`;
+    const pending = refStatus(f.id) === 'needs-verification'
+      ? ` <span class="vbadge pending" title="${esc(t(lang, 'ctl.ref.pending'))}"><span aria-hidden="true">⏱</span> ${t(lang, 'ctl.needs')}</span>` : '';
+    return `<span class="ref-chip">${esc(f.short)}: ${parts.join(', ')}${pending}</span>`;
   }).join('');
 }
 
@@ -523,7 +525,7 @@ export function reportView(lang: Lang, uc: UseCase, r: TierResult, frameworks: F
     ${r.tier === 'unacceptable' ? `<p>${t(lang, 'ctl.unacceptable')}</p>` : `<p class="small">${evidenceSummaryText(lang, list.map((c) => c.id), uc.evidence)}</p>
     <table class="checklist"><thead><tr><th>${t(lang, 'ev.status')}</th><th>${t(lang, 'rep.control')}</th><th>${t(lang, 'rep.refs')}</th><th>${t(lang, 'ev.note')}</th><th>${t(lang, 'rep.status')}</th></tr></thead>
     <tbody>${list.map((c) => { const e = uc.evidence?.[c.id]; return `<tr><td>${e?.status ? t(lang, `ev.${e.status}`) : '☐'}</td><td><strong>${esc(L(lang, c.title_en, c.title_ar))}</strong><br/>${esc(L(lang, c.control_text_en, c.control_text_ar))}</td>
-      <td>${FRAMEWORKS.filter((f) => frameworks.includes(f.id) && (c.refs[f.id] ?? []).length).map((f) => `${esc(f.short)}: ${esc(c.refs[f.id].join(', '))}`).join('<br/>')}</td>
+      <td>${FRAMEWORKS.filter((f) => frameworks.includes(f.id) && (c.refs[f.id] ?? []).length).map((f) => `${esc(f.short)}: ${esc(refText(f.id, c.refs[f.id], t(lang, 'ctl.needs')))}`).join('<br/>')}</td>
       <td class="ev-cell">${esc(e?.note ?? '')}</td>
       <td>${c.verified ? t(lang, 'ctl.verified') : t(lang, 'ctl.needs')}</td></tr>`; }).join('')}</tbody></table>
     <p class="small">${t(lang, 'rep.verification')} ${share.verified}/${share.total}.</p>

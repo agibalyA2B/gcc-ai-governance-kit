@@ -21,6 +21,10 @@ describe('committee report evidence', () => {
   it('renders Arabic status labels', () => {
     expect(reportView('ar', withEvidence, r, [...ALL_FRAMEWORKS])).toContain('<td>مستوفى</td>');
   });
+  it('labels decree references as needing verification while the official text is unread (ADR 026)', () => {
+    expect(reportView('en', uc, r, [...ALL_FRAMEWORKS])).toContain('UAE AI Decree: Grievance and appeal rights (Needs verification)');
+    expect(reportView('ar', uc, r, [...ALL_FRAMEWORKS])).toContain('UAE AI Decree: Grievance and appeal rights (بحاجة إلى تحقق)');
+  });
   it('still renders for a use case with no evidence', () => {
     expect(reportView('en', uc, r, [...ALL_FRAMEWORKS])).toContain('<td>☐</td>');
   });
