@@ -9,6 +9,7 @@ Quick check,How much does it act on its own?,"It only suggests; a person decides
 Quick check,How is its work reviewed by people?,A person reviews every output (0); People review samples or exceptions (5); Only when someone complains (12); No routine review (20),,
 Quick check,What can it change in other systems?,"Nothing: no access, or read-only (0); Writes to internal, non-critical tools (8); Writes to systems of record, makes payments, or sends external messages (15)",,
 Quick check,"If it gets something wrong, can the result be undone?","Yes, easily (0); Yes, with effort (6); No, or only with lasting harm (15)",,
+Decisions with legal effects,Does the AI have a substantive role in a decision that has legal effects on a person?,Yes: its output shapes decisions with legal effects on people; No: it has no substantive role in such decisions,,
 Deep-dive,How many people does it affect per month?,"Fewer than 1,000 (0); 1,000 to 100,000 (4); More than 100,000 (8)",,
 Deep-dive,Can you explain an individual result to the person affected?,"Yes, in plain language (0); Partly (4); No (8)",,
 Deep-dive,Does it rely on a third-party model or service?,"No, built and hosted in-house (0); Yes, hosted in-country under our control (3); Yes, an external service outside our control (6)",,

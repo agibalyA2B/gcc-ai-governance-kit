@@ -177,9 +177,9 @@ function buildImpactAssessment(lang) {
   const machineHeader = IMPACT_FIELDS;
   const humanHeader = impactHumanHeader(lang);
   const questionRows = questionsData.questions.map((qq) => [
-    qq.level === 'intake' ? T('intake.label', lang) : qq.level === 'quick' ? T('step.quick', lang) : qq.level === 'deep' ? T('step.deep', lang) : T('prio.title', lang),
+    qq.level === 'intake' ? T('intake.label', lang) : qq.level === 'quick' ? T('step.quick', lang) : qq.level === 'deep' ? T('step.deep', lang) : qq.level === 'context' ? T('ctx.title', lang) : T('prio.title', lang),
     qq[`text_${lang}`],
-    qq.options.map((o) => (qq.level === 'prio' || qq.level === 'intake' ? o[lang] : `${o[lang]} (${o.points})`)).join('; '),
+    qq.options.map((o) => (qq.level === 'prio' || qq.level === 'intake' || qq.level === 'context' ? o[lang] : `${o[lang]} (${o.points})`)).join('; '),
     '',
     '',
   ]);

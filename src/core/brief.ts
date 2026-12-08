@@ -40,7 +40,7 @@ export const RECORDS: { id: 'manifest' | 'auth' | 'action' | 'outcome'; controls
   { id: 'manifest', controls: ['CTL-ACC-08', 'CTL-ACC-10', 'CTL-TRA-05', 'CTL-ACC-03'] },
   { id: 'auth', controls: ['CTL-ACC-02', 'CTL-ACC-05', 'CTL-HUM-04', 'CTL-HUM-07', 'CTL-SEC-08'] },
   { id: 'action', controls: ['CTL-MON-03', 'CTL-MON-02', 'CTL-HUM-05'] },
-  { id: 'outcome', controls: ['CTL-MON-01', 'CTL-MON-09', 'CTL-MON-10', 'CTL-HUM-02', 'CTL-MON-06'] },
+  { id: 'outcome', controls: ['CTL-MON-01', 'CTL-MON-09', 'CTL-MON-10', 'CTL-HUM-02', 'CTL-ACC-12', 'CTL-MON-06'] },
 ];
 
 const answerLabel = (lang: Lang, qid: string, oid: string | undefined): string => {

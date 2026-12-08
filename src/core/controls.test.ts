@@ -1,6 +1,7 @@
 import { applicableControls, CROSSWALK } from './controls';
 import { ALL_FRAMEWORKS } from './frameworks';
 
+const DECREE_ONLY = ['CTL-ACC-12', 'CTL-TRA-10', 'CTL-HUM-12', 'CTL-MON-11'];
 const byId = (id: string) => CROSSWALK.find((c) => c.id === id)!;
 const ids = (tier: 'little' | 'limited' | 'high', ai_type: string) => applicableControls(tier, { ai_type }, [...ALL_FRAMEWORKS]).map((c) => c.id);
 
@@ -38,8 +39,8 @@ describe('UAE AI Charter references (verified 15 Oct 2026)', () => {
     'Governance and accountability', 'Technological excellence', 'Human commitment', 'Peaceful coexistence with AI',
     'Promoting AI awareness for an inclusive future', 'Commitment to treaties and applicable laws',
   ];
-  it('every control is verified', () => {
-    expect(CROSSWALK.filter((c) => !c.verified).map((c) => c.id)).toEqual([]);
+  it('every control is verified, except the four whose only source is the decree-law awaiting its official text', () => {
+    expect(CROSSWALK.filter((c) => !c.verified).map((c) => c.id)).toEqual(DECREE_ONLY);
   });
   it('every Charter reference uses an official principle name', () => {
     for (const c of CROSSWALK) for (const name of c.refs.uae_charter) expect(OFFICIAL).toContain(name);
@@ -84,7 +85,8 @@ describe('NIST AI RMF references (completed 9 Nov 2026)', () => {
     for (const c of CROSSWALK) for (const r of c.refs.nist_ai_rmf) expect(NIST_IDS).toContain(r);
   });
   it('every control carries a NIST reference except three that no subcategory covers, and says so', () => {
-    const unmapped = CROSSWALK.filter((c) => !c.refs.nist_ai_rmf.length).map((c) => c.id);
+    // The four decree-law controls (ADR 027) are mapped to nothing else until their verification pass.
+    const unmapped = CROSSWALK.filter((c) => !c.refs.nist_ai_rmf.length && !DECREE_ONLY.includes(c.id)).map((c) => c.id);
     expect(unmapped).toEqual(['CTL-TRA-04', 'CTL-TRA-08', 'CTL-DAT-09']);
     for (const id of unmapped) expect(byId(id).notes).toMatch(/no subcategory covers/);
   });
@@ -114,5 +116,51 @@ describe('control dependencies (ADR 018)', () => {
     expect(deps('CTL-MON-05')).toContain('CTL-ACC-03'); // register before re-tiering
     expect(deps('CTL-MON-03')).toContain('CTL-MON-02'); // logging before the agent audit trail
     expect(deps('CTL-ACC-05')).toContain('CTL-ACC-02'); // named owner before go/no-go
+  });
+});
+
+describe('controls from the UAE federal AI decree-law (ADR 027)', () => {
+  const all = [...ALL_FRAMEWORKS];
+  const base = { ai_type: 'predictive', data: 'none' };
+  const legal = { ...base, legal_effect: 'yes' };
+  const on = (tier: 'little' | 'limited' | 'high', answers: Record<string, string>) => applicableControls(tier, answers, all).map((c) => c.id);
+
+  it('adds four controls, one per theme it serves, each pending verification and citing only the decree', () => {
+    expect(DECREE_ONLY.map((id) => byId(id).theme)).toEqual(['accountability', 'transparency', 'human-oversight', 'monitoring']);
+    for (const id of DECREE_ONLY) {
+      const c = byId(id);
+      expect(c.verified, id).toBe(false);
+      expect(c.verified_on, id).toBeNull();
+      expect(Object.entries(c.refs).filter(([, v]) => v.length).map(([k]) => k), id).toEqual(['uae_ai_decree']);
+      expect(c.control_text_ar, id).toMatch(/[؀-ۿ]/);
+    }
+  });
+  it('keeps the decision notice distinct from the AI-interaction disclosure', () => {
+    expect(byId('CTL-TRA-10').control_text_en).toMatch(/letter or screen/);
+    expect(byId('CTL-TRA-01').control_text_en).not.toMatch(/letter/);
+  });
+  it('switches on the notice, the decision record, the right to challenge and the discretion rule for a decision with legal effects', () => {
+    for (const tier of ['little', 'limited', 'high'] as const) {
+      const ids = on(tier, legal);
+      for (const id of ['CTL-TRA-10', 'CTL-ACC-12', 'CTL-HUM-02', 'CTL-HUM-12']) expect(ids, `${tier} ${id}`).toContain(id);
+    }
+  });
+  it('leaves them off without that answer, so existing assessments see no new control except the re-assessment triggers from Limited', () => {
+    expect(on('little', base)).not.toEqual(expect.arrayContaining(['CTL-TRA-10']));
+    for (const tier of ['little', 'limited', 'high'] as const) {
+      const ids = on(tier, base);
+      for (const id of ['CTL-TRA-10', 'CTL-ACC-12']) expect(ids, `${tier} ${id}`).not.toContain(id);
+    }
+    expect(on('little', base)).not.toContain('CTL-HUM-02');
+    expect(on('limited', base)).not.toContain('CTL-HUM-02');
+    expect(on('limited', { ...base, data: 'personal' })).toContain('CTL-HUM-02');
+    expect(on('limited', base)).toContain('CTL-HUM-12');
+    expect(on('little', base)).not.toContain('CTL-HUM-12');
+    for (const t of ['predictive', 'generative', 'agentic']) expect(on('limited', { ...base, ai_type: t })).toContain('CTL-MON-11');
+    expect(on('little', base)).not.toContain('CTL-MON-11');
+  });
+  it('still needs a selected framework that maps the control', () => {
+    expect(applicableControls('high', legal, ['nist_ai_rmf']).map((c) => c.id)).not.toContain('CTL-TRA-10');
+    expect(applicableControls('high', legal, ['uae_ai_decree']).map((c) => c.id)).toEqual(expect.arrayContaining(DECREE_ONLY));
   });
 });

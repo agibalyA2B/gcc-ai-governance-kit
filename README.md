@@ -7,11 +7,12 @@
 [**Try it live →**](https://agibalya2b.github.io/gcc-ai-governance-kit/) · [User guide](https://agibalya2b.github.io/gcc-ai-governance-kit/#/guide) · [Templates](https://agibalya2b.github.io/gcc-ai-governance-kit/#/templates) · [How scoring works](https://agibalya2b.github.io/gcc-ai-governance-kit/#/scoring) · [العربية](#بالعربية)
 
 ![CI](https://github.com/agibalyA2B/gcc-ai-governance-kit/actions/workflows/deploy.yml/badge.svg)
-![Controls verified](https://img.shields.io/badge/controls%20verified-60%2F60-2e7d5b)
+![Controls verified](https://img.shields.io/badge/controls%20verified-60%2F64-b7791f)
 ![Languages](https://img.shields.io/badge/languages-AR%20%7C%20EN-0f5257)
 ![Code: MIT](https://img.shields.io/badge/code-MIT-blue) ![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey)
 
-<sub>60/60 verified: two UAE sources have no public URL, the Government Services Data Sharing Policy (May 2026) and
+<sub>60/64 verified. The four new controls from the UAE federal AI decree-law, and every reference to the decree,
+stay "Needs verification" until its official text is published. Two UAE sources have no public URL, the Government Services Data Sharing Policy (May 2026) and
 the Agentic AI National Reference (July 2026). Their references were checked against the full text and are cited in
 the control notes. See the [content audit](docs/content-audit.md).</sub>
 
@@ -42,7 +43,7 @@ Qatar, Bahrain, Oman and Kuwait.
 | **Use-case register** | Record AI use cases with owner, purpose and status, and group several deployments of one product. Saved only in your browser; export as JSON or XLSX, and import a backup or a filled register template (XLSX/CSV). Includes government and private-sector examples. |
 | **Two-level risk questionnaire** | An 8-question *Quick check* (including four agentic-AI factors) gives a first tier in about 2 minutes; a 10-question *Deep-dive* can only raise it. |
 | **Explainable tier** | Four tiers aligned to SDAIA's risk levels. Every weight is visible, rules that set a minimum tier are named, and the top reasons are in plain language. |
-| **Framework-filtered controls** | 60 controls across six themes, mapped to the UAE AI Charter, the **UAE Code for Government Services and Zero Bureaucracy**, the **UAE PDPL**, the **UAE Cyber Security Council's AI security policy** (with the federal agentic-AI guide, national reference and data-sharing policy), the **UAE federal AI decree-law** (references marked as needing verification until the official text is published), **DIFC Regulation 10**, Dubai AI Ethics, SDAIA, ISO/IEC 42001 (clause numbers only), NIST AI RMF and the EU AI Act. Pick the frameworks you follow. |
+| **Framework-filtered controls** | 64 controls across six themes, mapped to the UAE AI Charter, the **UAE Code for Government Services and Zero Bureaucracy**, the **UAE PDPL**, the **UAE Cyber Security Council's AI security policy** (with the federal agentic-AI guide, national reference and data-sharing policy), the **UAE federal AI decree-law** (references marked as needing verification until the official text is published), **DIFC Regulation 10**, Dubai AI Ethics, SDAIA, ISO/IEC 42001 (clause numbers only), NIST AI RMF and the EU AI Act. Pick the frameworks you follow. |
 | **What would lower your tier** | Separates operational gaps (testing, monitoring, incident handling, hosting, disclosure) from structural causes, and shows the tier once the operational gaps are closed. |
 | **Recommended autonomy** | Three prioritisation questions (usage, complexity, readiness), from the UAE AI-assistant priority matrix, recommend how much autonomy the AI should have, and warn when a design goes beyond it. |
 | **Action matrix** | For six actions (classify or route, recommend, draft, update a record, communicate with the customer, decide), the kit pre-fills what the AI may do (Allowed, Needs approval or Blocked) from the recommended level and the tier. You can tighten a row, never loosen it, and add limits, reversibility and an approver role. |
@@ -53,7 +54,7 @@ Qatar, Bahrain, Oman and Kuwait.
 | **Organisation check** | Six questions about policy, accountability, committee, register, literacy and incidents give a readiness stage, not a score, beside evidence counts across your register and the most common gaps. |
 | **Fix in this order** | Lists the controls marked Gap or Partly met with their prerequisites first (for example the register before re-tiering, event logging before the agent audit trail), on screen and in the committee PDF. Every ordering link and its basis is in the [content audit](docs/content-audit.md). |
 | **Target-framework gap count** | Pick the framework you work towards (for example the UAE CSC AI Security Policy, ISO/IEC 42001 or NIST AI RMF) and see how many mapped controls are still open; NIST is grouped by Govern, Map, Measure and Manage. A count of kit controls, not a conformity assessment. |
-| **Honest verification** | Each control shows its sources and whether its references were checked against them: **all 60 verified**. See the [content audit](docs/content-audit.md). |
+| **Honest verification** | Each control shows its sources and whether its references were checked against them: **60 of 64 verified**; the other four, and every decree-law reference, wait for the decree's official text. See the [content audit](docs/content-audit.md). |
 | **Control-evidence map** | Record Met / Partly met / Gap / N/A and the evidence for each applicable control; it is saved with the use case and flows into every export. |
 | **Committee-ready outputs** | A one-to-two-page *AI Use-Case Risk Summary* (print to PDF) with evidence status and a sign-off block, plus control lists as CSV/XLSX with right-to-left Arabic sheets. |
 | **User guide** | An in-app [guide](https://agibalya2b.github.io/gcc-ai-governance-kit/#/guide) in Arabic and English, with screenshots: the three steps, what each tier means, reading controls and badges, exports and backups. Also as PDF: [English](docs/USER-GUIDE.pdf) · [العربية](docs/USER-GUIDE-ar.pdf). |

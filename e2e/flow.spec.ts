@@ -525,3 +525,20 @@ test('UAE AI decree references show as needing verification, on screen and in th
   const [csv] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Controls (CSV)' }).click()]);
   expect(readFileSync(await csv.path(), 'utf8')).toContain('(Needs verification)');
 });
+
+test('legal-effect answer: optional, tier unchanged, switches on the notice and the decision record', async ({ page }) => {
+  await page.getByRole('button', { name: 'Load 2 sample use cases' }).click();
+  await page.getByRole('link', { name: 'Website FAQ chatbot' }).click();
+  const badge = page.locator('.tier-result .tier-badge');
+  const before = await badge.textContent();
+  const step = (name: string) => page.locator('.stepper').getByRole('link', { name }).click();
+  await step('Controls');
+  await expect(page.locator('li.control', { hasText: 'Notice inside the decision' })).toHaveCount(0);
+  await step('Quick check');
+  await page.locator('input[name="legal_effect"][value="yes"]').check();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(badge).toHaveText(before!);
+  await step('Controls');
+  await expect(page.locator('li.control', { hasText: 'Notice inside the decision' })).toHaveCount(1);
+  await expect(page.locator('li.control', { hasText: 'Decision record for each case' })).toHaveCount(1);
+});

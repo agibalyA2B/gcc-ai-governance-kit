@@ -551,6 +551,52 @@
     "notes": "p.6, p.7, p.9, p.13, p.14 of the UAE Agentic AI National Reference (July 2026) confirmed against the document text; no public URL known, so it is recorded here rather than in source_urls."
   },
   {
+    "id": "CTL-ACC-12",
+    "theme": "accountability",
+    "title_en": "Decision record for each case",
+    "title_ar": "سجل قرار لكل حالة",
+    "control_text_en": "For each decision with legal effects that the AI contributed to, keep a record that a reviewer or appeal body can retrieve quickly: which AI step was involved, the model or rule version and the date it took effect, who approved the decision, and the exact notice the person received.",
+    "control_text_ar": "الاحتفاظ، لكل قرار يرتّب آثاراً قانونية أسهم فيه الذكاء الاصطناعي، بسجل يمكن لجهة المراجعة أو التظلم استرجاعه بسرعة، يبيّن خطوة الذكاء الاصطناعي المعنية، وإصدار النموذج أو القاعدة وتاريخ سريانه، ومن اعتمد القرار، ونص الإشعار الذي تلقّاه الشخص.",
+    "applies_when": {
+      "min_tier": "little",
+      "ai_types": [],
+      "data": [],
+      "requires": [
+        {
+          "q": "legal_effect",
+          "in": [
+            "yes"
+          ]
+        }
+      ]
+    },
+    "refs": {
+      "uae_charter": [],
+      "uae_gov_code": [],
+      "uae_pdpl": [],
+      "uae_csc_ai": [],
+      "uae_ai_decree": [
+        "Grievance and appeal rights",
+        "Entity stays responsible"
+      ],
+      "difc_reg10": [],
+      "dubai_ethics": [],
+      "sdaia": [],
+      "iso42001": [],
+      "nist_ai_rmf": [],
+      "eu_ai_act": []
+    },
+    "source_urls": [
+      "https://www.wam.ae/ar/article/c3ncq3x-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A-%D8%B4%D8%A3%D9%86-%D8%AA%D9%86%D8%B8%D9%8A%D9%85",
+      "https://www.uaebarq.ae/ar/2026/12/08/%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D9%8B-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA-11/",
+      "https://alquds.com/ar/posts/283928-uae-decree-regulating-artificial-intelligence-use",
+      "https://cnnbusinessarabic.com/technology/1154127/"
+    ],
+    "verified": false,
+    "verified_on": null,
+    "notes": "needs-verification: new control (8 Dec 2026), written in our own words from the announcement of the UAE federal AI decree-law. UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. No other framework is mapped yet: none of the checked sources in the kit covers this control as written."
+  },
+  {
     "id": "CTL-TRA-01",
     "theme": "transparency",
     "title_en": "Disclose AI interaction",
@@ -997,6 +1043,51 @@
     "verified": true,
     "verified_on": "2026-09-27",
     "notes": "NIST ref added 2026-11-09 from NIST AI 100-1 Table 4: MANAGE 4.3 covers communicating errors to affected people."
+  },
+  {
+    "id": "CTL-TRA-10",
+    "theme": "transparency",
+    "title_en": "Notice inside the decision",
+    "title_ar": "الإشعار ضمن القرار نفسه",
+    "control_text_en": "When AI had a substantive role in a decision with legal effects on a person, say so in the decision itself, in the letter or screen that gives the outcome: what the AI did, who took the decision, and how to ask for a review, in plain Arabic and English. If security or confidentiality rules prevent the notice, record why. This is separate from telling people they are dealing with an AI.",
+    "control_text_ar": "عندما يكون للذكاء الاصطناعي دور جوهري في قرار يرتّب آثاراً قانونية على شخص، يُذكر ذلك في القرار نفسه، أي في الخطاب أو الشاشة التي تُبلغه بالنتيجة: ما الذي قام به الذكاء الاصطناعي، ومن اتخذ القرار، وكيف يطلب مراجعته، بلغة عربية وإنجليزية واضحة. وإذا حالت متطلبات الأمن أو السرية دون الإشعار، يُوثَّق السبب. ويختلف ذلك عن إبلاغ الأشخاص بأنهم يتعاملون مع نظام ذكاء اصطناعي.",
+    "applies_when": {
+      "min_tier": "little",
+      "ai_types": [],
+      "data": [],
+      "requires": [
+        {
+          "q": "legal_effect",
+          "in": [
+            "yes"
+          ]
+        }
+      ]
+    },
+    "refs": {
+      "uae_charter": [],
+      "uae_gov_code": [],
+      "uae_pdpl": [],
+      "uae_csc_ai": [],
+      "uae_ai_decree": [
+        "Notice of substantive AI role"
+      ],
+      "difc_reg10": [],
+      "dubai_ethics": [],
+      "sdaia": [],
+      "iso42001": [],
+      "nist_ai_rmf": [],
+      "eu_ai_act": []
+    },
+    "source_urls": [
+      "https://www.wam.ae/ar/article/c3ncq3x-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A-%D8%B4%D8%A3%D9%86-%D8%AA%D9%86%D8%B8%D9%8A%D9%85",
+      "https://www.uaebarq.ae/ar/2026/12/08/%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D9%8B-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA-11/",
+      "https://alquds.com/ar/posts/283928-uae-decree-regulating-artificial-intelligence-use",
+      "https://cnnbusinessarabic.com/technology/1154127/"
+    ],
+    "verified": false,
+    "verified_on": null,
+    "notes": "needs-verification: new control (8 Dec 2026), written in our own words from the announcement of the UAE federal AI decree-law. UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. No other framework is mapped yet: none of the checked sources in the kit covers this control as written."
   },
   {
     "id": "CTL-DAT-01",
@@ -1528,6 +1619,14 @@
       "ai_types": [],
       "data": [
         "personal"
+      ],
+      "also_if": [
+        {
+          "q": "legal_effect",
+          "in": [
+            "yes"
+          ]
+        }
       ]
     },
     "depends_on": [
@@ -1577,7 +1676,7 @@
     ],
     "verified": true,
     "verified_on": "2026-09-27",
-    "notes": "ISO/IEC 42001 numbers confirmed via the NIST-hosted crosswalk, which cites the FDIS Annex B guidance numbering that parallels Annex A. Added 2026-10-16 and checked against the official text: UAE PDPL (Federal Decree-Law 45/2021) Art. 18. needs-verification: UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. The rest of this row stays verified as dated."
+    "notes": "ISO/IEC 42001 numbers confirmed via the NIST-hosted crosswalk, which cites the FDIS Annex B guidance numbering that parallels Annex A. Added 2026-10-16 and checked against the official text: UAE PDPL (Federal Decree-Law 45/2021) Art. 18. needs-verification: UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. The rest of this row stays verified as dated. From 8 Dec 2026 it also applies, at any tier, when the AI has a substantive role in a decision with legal effects on a person (ADR 027)."
   },
   {
     "id": "CTL-HUM-03",
@@ -2024,6 +2123,55 @@
     "verified": true,
     "verified_on": "2026-10-15",
     "notes": "New control (15 Oct 2026, ADR 013). Uses the same references as CTL-HUM-01, already checked against these sources; Art. 14(4)(b) names automation bias and MAP 3.5 requires oversight processes to be assessed, not only defined. Complements CTL-HUM-03 (training and override rates). needs-verification: UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. The rest of this row stays verified as dated."
+  },
+  {
+    "id": "CTL-HUM-12",
+    "theme": "human-oversight",
+    "title_en": "AI does not exercise discretion",
+    "title_ar": "لا سلطة تقديرية للذكاء الاصطناعي",
+    "control_text_en": "The AI may analyse cases and recommend, but every decision that involves discretion is taken by a named person with the authority to depart from the recommendation. Flag discretionary decisions in the action matrix, where the AI can never be allowed to act alone.",
+    "control_text_ar": "يجوز للذكاء الاصطناعي تحليل الحالات وتقديم التوصيات، أما كل قرار ينطوي على سلطة تقديرية فيتخذه شخص محدد يملك صلاحية مخالفة التوصية. وتُحدَّد القرارات التقديرية في مصفوفة الإجراءات، ولا يجوز فيها السماح للذكاء الاصطناعي بالتصرف منفرداً.",
+    "applies_when": {
+      "min_tier": "limited",
+      "ai_types": [],
+      "data": [],
+      "also_if": [
+        {
+          "q": "legal_effect",
+          "in": [
+            "yes"
+          ]
+        }
+      ]
+    },
+    "depends_on": [
+      "CTL-HUM-01"
+    ],
+    "refs": {
+      "uae_charter": [],
+      "uae_gov_code": [],
+      "uae_pdpl": [],
+      "uae_csc_ai": [],
+      "uae_ai_decree": [
+        "No discretionary power for AI",
+        "Not a delegation of powers"
+      ],
+      "difc_reg10": [],
+      "dubai_ethics": [],
+      "sdaia": [],
+      "iso42001": [],
+      "nist_ai_rmf": [],
+      "eu_ai_act": []
+    },
+    "source_urls": [
+      "https://www.wam.ae/ar/article/c3ncq3x-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A-%D8%B4%D8%A3%D9%86-%D8%AA%D9%86%D8%B8%D9%8A%D9%85",
+      "https://www.uaebarq.ae/ar/2026/12/08/%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D9%8B-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA-11/",
+      "https://alquds.com/ar/posts/283928-uae-decree-regulating-artificial-intelligence-use",
+      "https://cnnbusinessarabic.com/technology/1154127/"
+    ],
+    "verified": false,
+    "verified_on": null,
+    "notes": "needs-verification: new control (8 Dec 2026), written in our own words from the announcement of the UAE federal AI decree-law. UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. No other framework is mapped yet: none of the checked sources in the kit covers this control as written."
   },
   {
     "id": "CTL-SEC-01",
@@ -3054,5 +3202,45 @@
     "verified": true,
     "verified_on": "2026-12-07",
     "notes": "ISO/IEC 42001 numbers confirmed via the NIST-hosted crosswalk, which cites the FDIS Annex B guidance numbering that parallels Annex A."
+  },
+  {
+    "id": "CTL-MON-11",
+    "theme": "monitoring",
+    "title_en": "Risk re-assessment triggers",
+    "title_ar": "مسببات إعادة تقييم المخاطر",
+    "control_text_en": "List the events that make you re-assess the risk and re-classify the system before it carries on: a change of model, prompt, tool, data source or scope; a serious incident or complaint; and a set interval. Name who runs the re-assessment and record the result.",
+    "control_text_ar": "تحديد الأحداث التي تستوجب إعادة تقييم المخاطر وإعادة تصنيف النظام قبل استمرار تشغيله: تغيير النموذج أو التعليمات أو الأداة أو مصدر البيانات أو النطاق، ووقوع حادثة أو شكوى جسيمة، وانقضاء فترة زمنية محددة. وتسمية المسؤول عن إعادة التقييم، وتوثيق نتيجته.",
+    "applies_when": {
+      "min_tier": "limited",
+      "ai_types": [],
+      "data": []
+    },
+    "depends_on": [
+      "CTL-MON-05"
+    ],
+    "refs": {
+      "uae_charter": [],
+      "uae_gov_code": [],
+      "uae_pdpl": [],
+      "uae_csc_ai": [],
+      "uae_ai_decree": [
+        "Risk classification during use"
+      ],
+      "difc_reg10": [],
+      "dubai_ethics": [],
+      "sdaia": [],
+      "iso42001": [],
+      "nist_ai_rmf": [],
+      "eu_ai_act": []
+    },
+    "source_urls": [
+      "https://www.wam.ae/ar/article/c3ncq3x-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A-%D8%B4%D8%A3%D9%86-%D8%AA%D9%86%D8%B8%D9%8A%D9%85",
+      "https://www.uaebarq.ae/ar/2026/12/08/%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D9%8B-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA-11/",
+      "https://alquds.com/ar/posts/283928-uae-decree-regulating-artificial-intelligence-use",
+      "https://cnnbusinessarabic.com/technology/1154127/"
+    ],
+    "verified": false,
+    "verified_on": null,
+    "notes": "needs-verification: new control (8 Dec 2026), written in our own words from the announcement of the UAE federal AI decree-law. UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. No other framework is mapped yet: none of the checked sources in the kit covers this control as written."
   }
 ]

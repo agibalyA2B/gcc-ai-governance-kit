@@ -6,6 +6,13 @@
   announced on 8 Dec 2026. Nine existing controls cite it. Its official text was not available yet, so every reference
   is a topic from the government announcement, never an article number, and is labelled "Needs verification" on
   screen, in the report and in the exports (ADR 026).
+- **Four controls from the decree-law.** A notice inside the decision itself when AI had a substantive role in a
+  decision with legal effects (CTL-TRA-10), a decision record for each case that a review can retrieve (CTL-ACC-12),
+  no discretionary power for the AI (CTL-HUM-12) and risk re-assessment triggers during use (CTL-MON-11). All four wait
+  for the official text, so 60 of 64 controls are verified (ADR 027).
+- **Decisions with legal effects.** An optional, unscored question after the quick check. A Yes switches on the
+  notice, the decision record, the right to challenge (CTL-HUM-02) and the discretion rule at any tier. Tiers, weights
+  and triggers do not change (ADR 027).
 
 ## 0.6.0 (2026-12-07)
 Before an agent goes live: a launch checklist, operating conditions and a plain verdict when a design cannot be

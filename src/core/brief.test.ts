@@ -103,3 +103,11 @@ describe('Markdown outputs', () => {
     expect(md).toContain('a \\| b');
   });
 });
+
+describe('decision record in the brief (ADR 027)', () => {
+  it('lists the per-case decision record under Outcome when the AI shapes decisions with legal effects', () => {
+    const rows = (a: Record<string, string>) => buildBrief(uc({ ...agent, ...prio[2], ...a }), 'en', fw).blocks.find((x) => x.id === 'evidence')!.table!.rows[3][2];
+    expect(rows({ legal_effect: 'yes' })).toContain('CTL-ACC-12 Decision record for each case');
+    expect(rows({})).not.toContain('CTL-ACC-12');
+  });
+});
