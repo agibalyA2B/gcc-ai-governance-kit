@@ -111,3 +111,21 @@ describe('decision record in the brief (ADR 027)', () => {
     expect(rows({})).not.toContain('CTL-ACC-12');
   });
 });
+
+describe('discretion in the brief (ADR 028)', () => {
+  const auth = (b: ReturnType<typeof buildBrief>) => block(b, 'authority');
+  const NOT_DELEGATION = "Using AI is not a delegation of the entity's powers.";
+  it('the committee annex states that AI use is not a delegation, when decisions have legal effects or one is flagged', () => {
+    const has = (a: Record<string, string>, extra: Partial<UseCase> = {}, audience: 'annex' | 'handover' = 'annex') =>
+      auth(buildBrief(uc({ ...agent, ...prio[2], ...a }, extra), 'en', fw, audience)).after!.some((x) => x.startsWith(NOT_DELEGATION));
+    expect(has({ legal_effect: 'yes' })).toBe(true);
+    expect(has({}, { actions: { decide: { discretionary: true } } })).toBe(true);
+    expect(has({})).toBe(false);
+    expect(has({ legal_effect: 'yes' }, {}, 'handover')).toBe(true);
+  });
+  it('marks a flagged action in the authority table', () => {
+    const rows = auth(buildBrief(uc({ ...agent, ...prio[2] }, { actions: { decide: { discretionary: true } } }), 'en', fw)).table!.rows;
+    expect(rows[5][0]).toMatch(/\(discretionary decision\)$/);
+    expect(rows[5][1]).not.toBe('Allowed');
+  });
+});

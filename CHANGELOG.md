@@ -13,6 +13,10 @@
 - **Decisions with legal effects.** An optional, unscored question after the quick check. A Yes switches on the
   notice, the decision record, the right to challenge (CTL-HUM-02) and the discretion rule at any tier. Tiers, weights
   and triggers do not change (ADR 027).
+- **Discretionary decisions.** Classify, update, communicate and decide can each be ticked as a discretionary decision
+  in the action matrix. A ticked action needs a person's approval and can never be set to Allowed. The agent brief then
+  states that using AI is not a delegation of the entity's powers, and a new warning fires when decisions with legal
+  effects are still set to Allowed (ADR 028).
 
 ## 0.6.0 (2026-12-07)
 Before an agent goes live: a launch checklist, operating conditions and a plain verdict when a design cannot be

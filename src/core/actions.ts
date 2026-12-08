@@ -14,9 +14,15 @@ export type Reversible = '' | 'yes' | 'no';
 export const UNSEEN = ['step', 'session', 'day', 'longer'] as const;
 export type Unseen = (typeof UNSEEN)[number];
 const isUnseen = (v: unknown): v is Unseen => (UNSEEN as readonly unknown[]).includes(v);
-export interface ActionSetting { permission?: Permission; limits?: string; reversible?: Reversible; approver?: string; unseen?: Unseen | '' }
+/**
+ * Actions a person may flag as a discretionary decision (ADR 028). Recommending and drafting are left out: the AI may
+ * always analyse and recommend, and a draft changes nothing until a person uses it.
+ */
+export const DISCRETION_ACTIONS = ['classify', 'update', 'communicate', 'decide'] as const;
+const canBeDiscretionary = (id: ActionId): boolean => (DISCRETION_ACTIONS as readonly string[]).includes(id);
+export interface ActionSetting { permission?: Permission; limits?: string; reversible?: Reversible; approver?: string; unseen?: Unseen | ''; discretionary?: boolean }
 export type ActionMatrix = Partial<Record<ActionId, ActionSetting>>;
-export type CapReason = 'tier-high' | 'irreversible' | 'regulated' | 'unacceptable';
+export type CapReason = 'tier-high' | 'irreversible' | 'regulated' | 'discretionary' | 'unacceptable';
 
 /** Higher rank = more freedom. */
 const RANK: Record<Permission, number> = { blocked: 0, approval: 1, allowed: 2 };
@@ -44,17 +50,20 @@ export interface ActionRow {
   loosened: boolean;
   capReasons: CapReason[];
   limits: string; reversible: Reversible; approver: string; unseen: Unseen | '';
+  /** Flagged as a discretionary decision: a person decides, so the AI never acts alone (ADR 028). */
+  discretionary: boolean;
 }
 export interface MatrixResult { level: AutonomyLevel; provisional: boolean; rows: ActionRow[] }
 
 /** Tier floors: the strictest an action must be whatever the level. */
-function floors(id: ActionId, tier: Tier, answers: Answers): { cap: Permission; reason: CapReason }[] {
+function floors(id: ActionId, tier: Tier, answers: Answers, discretionary: boolean): { cap: Permission; reason: CapReason }[] {
   if (tier === 'unacceptable') return [{ cap: B, reason: 'unacceptable' }];
   const out: { cap: Permission; reason: CapReason }[] = [];
   if (tier === 'high' && (id === 'decide' || id === 'communicate')) out.push({ cap: N, reason: 'tier-high' });
   if (id === 'decide' && answers.reversibility && answers.reversibility !== 'easy') out.push({ cap: N, reason: 'irreversible' });
   if (id === 'update' && answers.reversibility === 'hard') out.push({ cap: N, reason: 'irreversible' });
   if (id === 'decide' && answers.regulated === 'yes') out.push({ cap: N, reason: 'regulated' });
+  if (discretionary) out.push({ cap: N, reason: 'discretionary' });
   return out;
 }
 
@@ -64,15 +73,16 @@ export function actionMatrix(answers: Answers, tier: Tier, settings: ActionMatri
   const level: AutonomyLevel = tier === 'unacceptable' ? 4 : a.recommended ?? PROVISIONAL_LEVEL;
   const rows = ACTIONS.map((id, i): ActionRow => {
     const base = BY_LEVEL[level][i];
-    const fl = floors(id, tier, answers);
+    const s = settings[id] ?? {};
+    const discretionary = !!s.discretionary && canBeDiscretionary(id);
+    const fl = floors(id, tier, answers, discretionary);
     const ceiling = fl.reduce((p, f) => min(p, f.cap), base);
     const capReasons = fl.filter((f) => looser(base, f.cap)).map((f) => f.reason);
-    const s = settings[id] ?? {};
     const chosen = s.permission;
     const loosened = !!chosen && looser(chosen, ceiling);
     return {
       id, ceiling, permission: chosen && !loosened ? chosen : ceiling, loosened, capReasons,
-      limits: s.limits ?? '', reversible: s.reversible ?? '', approver: s.approver ?? '', unseen: s.unseen ?? '',
+      limits: s.limits ?? '', reversible: s.reversible ?? '', approver: s.approver ?? '', unseen: s.unseen ?? '', discretionary,
     };
   });
   return { level, provisional, rows };
@@ -102,6 +112,7 @@ export function normaliseActions(raw: unknown): ActionMatrix | undefined {
     if (v.reversible === 'yes' || v.reversible === 'no') s.reversible = v.reversible;
     if (text(v.approver)) s.approver = text(v.approver);
     if (isUnseen(v.unseen)) s.unseen = v.unseen;
+    if (v.discretionary === true && canBeDiscretionary(id)) s.discretionary = true;
     if (Object.keys(s).length) out[id] = s;
   }
   return Object.keys(out).length ? out : undefined;

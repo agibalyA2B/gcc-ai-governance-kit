@@ -123,7 +123,7 @@ function launchSheet(uc: UseCase, fw: FrameworkId[]): { name: string; rows: Row[
 function actionRows(uc: UseCase): Row[] {
   const r = computeTier(uc.answers);
   return actionMatrix(uc.answers, r.tier, uc.actions).rows.map((x) => ({
-    [t(lang, 'act.col.action')]: t(lang, `act.${x.id}`), [t(lang, 'act.col.rec')]: t(lang, `perm.${x.ceiling}`),
+    [t(lang, 'act.col.action')]: `${t(lang, `act.${x.id}`)}${x.discretionary ? ` (${t(lang, 'act.disc.mark')})` : ''}`, [t(lang, 'act.col.rec')]: t(lang, `perm.${x.ceiling}`),
     [t(lang, 'act.col.setting')]: t(lang, `perm.${x.permission}`), [t(lang, 'act.col.limits')]: x.limits,
     [t(lang, 'act.col.unseen')]: x.unseen && x.permission !== 'blocked' ? t(lang, `unseen.${x.unseen}`) : '',
     [t(lang, 'act.col.rev')]: t(lang, `act.rev.${x.reversible || 'unset'}`), [t(lang, 'act.col.approver')]: x.approver,
@@ -293,7 +293,7 @@ function onChange(e: Event): void {
   if (el.dataset.action === 'import-table-file') { void importTableFile((el as HTMLInputElement).files?.[0]); return; }
   if (el.dataset.action === 'ev-status' || el.dataset.action === 'ev-note') { saveEvidence(el); return; }
   if (el.dataset.action === 'org-answer' || el.dataset.action === 'org-note') { saveOrg(el); return; }
-  if (['act-perm', 'act-rev', 'act-unseen'].includes(el.dataset.action ?? '')) { saveAction(el); return; }
+  if (['act-perm', 'act-rev', 'act-unseen', 'act-disc'].includes(el.dataset.action ?? '')) { saveAction(el); return; }
   if (el.dataset.action === 'lc-status' || el.dataset.action === 'lc-note') { saveCheck(el); return; }
   const form = el.closest<HTMLFormElement>('form[data-form]');
   const uc = currentUc();
@@ -355,7 +355,10 @@ function saveAction(el: HTMLInputElement | HTMLSelectElement): void {
   if (!uc || !id) return;
   const r = computeTier(uc.answers);
   const row = actionMatrix(uc.answers, r.tier, uc.actions).rows.find((x) => x.id === id)!;
-  const patch = el.dataset.action === 'act-perm' ? { permission: el.value as Permission }
+  const flag = el instanceof HTMLInputElement && el.dataset.action === 'act-disc';
+  // Flagging a discretionary decision tightens an Allowed row to Needs approval in the same step (ADR 028).
+  const patch = flag ? { discretionary: el.checked || undefined, ...(el.checked && row.permission === 'allowed' ? { permission: 'approval' as Permission } : {}) }
+    : el.dataset.action === 'act-perm' ? { permission: el.value as Permission }
     : el.dataset.action === 'act-rev' ? { reversible: el.value as Reversible }
     : el.dataset.action === 'act-unseen' ? { unseen: el.value as Unseen | '' }
     : { [el.dataset.field === 'approver' ? 'approver' : 'limits']: el.value };
@@ -366,10 +369,10 @@ function saveAction(el: HTMLInputElement | HTMLSelectElement): void {
     return;
   }
   store.save({ ...uc, actions: Object.keys(next).length ? next : undefined });
-  if (el instanceof HTMLSelectElement) {
+  if (el instanceof HTMLSelectElement || flag) {
     const kind = el.dataset.action;
     render(false);
-    document.querySelector<HTMLSelectElement>(`select[data-action="${kind}"][data-act="${id}"]`)?.focus();
+    document.querySelector<HTMLElement>(`[data-action="${kind}"][data-act="${id}"]`)?.focus();
   }
 }
 
