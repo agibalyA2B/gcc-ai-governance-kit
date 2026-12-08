@@ -11,13 +11,17 @@ row's own status covers only the references that were checked.
 
 | Theme | Controls | Verified |
 |---|---|---|
-| accountability | 11 | 11 |
-| transparency | 9 | 9 |
+| accountability | 12 | 11 |
+| transparency | 10 | 9 |
 | data | 9 | 9 |
-| human-oversight | 11 | 11 |
+| human-oversight | 12 | 11 |
 | safety-security | 10 | 10 |
-| monitoring | 10 | 10 |
-| **Total** | **60** | **60 (100%)** |
+| monitoring | 11 | 10 |
+| **Total** | **64** | **60 (94%)** |
+
+- 4 controls were added on 8 Dec 2026 from the announcement of the UAE federal AI decree-law (see ADR 027):
+  CTL-ACC-12, CTL-TRA-10, CTL-HUM-12 and CTL-MON-11. They cite only the decree, are **not verified** and carry a
+  `needs-verification:` note until its official text is published and read.
 
 - NIST AI RMF references were completed on 9 Nov 2026: 9 of the 12 controls that had none now cite a subcategory
   from NIST AI 100-1, so 56 of the 59 controls at that date mapped to NIST (57 of 60 since 7 Dec 2026), and every NIST ID is checked against the 72 subcategories in
@@ -61,6 +65,10 @@ and not the private sector or the free zones.
 | CTL-HUM-02 Right to challenge a decision | Grievance and appeal rights |
 | CTL-DAT-03 Privacy review and data minimisation | Data limited to purpose |
 | CTL-SEC-02 AI-specific security assessment | Confidentiality and cybersecurity |
+
+New controls citing it (not verified): CTL-ACC-12 (Grievance and appeal rights; Entity stays responsible), CTL-TRA-10
+(Notice of substantive AI role), CTL-HUM-12 (No discretionary power for AI; Not a delegation of powers) and CTL-MON-11
+(Risk classification during use). No other framework is mapped on them yet.
 
 **Left out.** CTL-TRA-03 (explanation on request): the reports mention notice and review rights, not an explanation,
 so the fit is not shown. The Cabinet's implementing controls are a watch item: they will be mapped when published.

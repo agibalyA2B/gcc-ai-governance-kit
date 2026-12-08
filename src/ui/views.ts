@@ -186,6 +186,15 @@ function intakeBlock(lang: Lang, uc: UseCase): string {
       <span>${esc(L(lang, o.en, o.ar))}</span></label>`).join('')}</fieldset>`;
 }
 
+/** Unscored context question (ADR 027): it only switches controls on, so it is neither counted nor required. */
+function contextBlock(lang: Lang, uc: UseCase): string {
+  return QUESTIONS.questions.filter((x) => x.level === 'context').map((q) => `<section class="context-block" aria-labelledby="ctx-h-${q.id}">
+    <h3 id="ctx-h-${q.id}">${t(lang, 'ctx.title')}${optionalBadge(lang)}</h3><p class="muted">${t(lang, 'ctx.intro')}</p>
+    <fieldset class="context-q"><legend>${esc(L(lang, q.text_en, q.text_ar))}</legend><p class="help">${esc(L(lang, q.help_en, q.help_ar))}</p>
+    ${q.options.map((o) => `<label class="option"><input type="radio" name="${q.id}" value="${o.id}" ${uc.answers[q.id] === o.id ? 'checked' : ''}/>
+      <span>${esc(L(lang, o.en, o.ar))}</span></label>`).join('')}</fieldset></section>`).join('');
+}
+
 export function questionsForm(lang: Lang, uc: UseCase, level: 'quick' | 'deep', showPoints: boolean): string {
   if (level === 'quick' && !aiInScope(uc.answers))
     return `<form class="card" data-form="quick"><h2 tabindex="-1">${t(lang, 'step.quick')}</h2>${intakeBlock(lang, uc)}${scopeNone(lang)}
@@ -199,6 +208,7 @@ export function questionsForm(lang: Lang, uc: UseCase, level: 'quick' | 'deep', 
     ${level === 'quick' ? intakeBlock(lang, uc) : ''}
     <p class="muted">${t(lang, `${level}.intro`)} <span class="progress" aria-live="polite">${answered}/${qs.length}</span></p>
     ${questionBlock(lang, uc, qs, showPoints)}
+    ${level === 'quick' ? contextBlock(lang, uc) : ''}
     ${prio.length ? `<section class="prio-block"><h3>${t(lang, 'prio.title')}${optionalBadge(lang)}</h3><p class="muted">${t(lang, 'prio.intro')}</p><p class="notice prio-note">${t(lang, 'prio.notrisk')}</p>${questionBlock(lang, uc, prio, false)}</section>` : ''}
     ${showCredit ? `<p class="small muted b2b-credit">${t(lang, 'q.b2b.credit')}</p>` : ''}
     <div class="actions"><button class="btn primary" type="submit">${t(lang, 'nav.next')}</button></div></form>`;
@@ -548,6 +558,7 @@ export function scoringView(lang: Lang): string {
     <h2>${t(lang, 'step.quick')}</h2><table class="weights"><tbody>${section('quick')}</tbody></table>
     <h2>${t(lang, 'step.deep')}</h2><table class="weights"><tbody>${section('deep')}</tbody></table>
     <p class="muted">${t(lang, 'sc.deep.rule')}</p>
+    <h2>${t(lang, 'ctx.title')}</h2><p>${t(lang, 'sc.ctx')}</p>
     <h2>${t(lang, 'sens.title')}</h2><p>${t(lang, 'sc.sens')}</p>
     <ul>${QUESTIONS.questions.filter((q) => q.fix).map((q) => `<li>${esc(L(lang, q.text_en, q.text_ar))} ${lang === 'ar' ? '←' : '→'} <strong>${esc(optLabel(lang, q.id, q.fix!).o)}</strong></li>`).join('')}</ul>
     <h2>${t(lang, 'auto.title')}</h2><p>${t(lang, 'sc.auto')}</p>

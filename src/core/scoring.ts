@@ -5,7 +5,7 @@ export const TIER_ORDER: Tier[] = ['little', 'limited', 'high', 'unacceptable'];
 
 export interface Option { id: string; points: number; en: string; ar: string }
 export interface Question {
-  id: string; level: 'intake' | 'quick' | 'deep' | 'prio'; factor: string;
+  id: string; level: 'intake' | 'quick' | 'deep' | 'prio' | 'context'; factor: string;
   text_en: string; text_ar: string; help_en: string; help_ar: string; options: Option[];
   /** Operational (fixable without redesign) questions name the option that closes the gap. */
   fix?: string;

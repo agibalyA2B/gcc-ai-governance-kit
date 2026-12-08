@@ -72,3 +72,16 @@ describe('target-framework gap count in the committee report (ADR 019)', () => {
     expect(reportView('ar', uc, r, [...ALL_FRAMEWORKS], 'nist_ai_rmf')).toContain('الحوكمة (Govern)');
   });
 });
+
+describe('decision with legal effects in the quick check (ADR 027)', () => {
+  it('is asked after the eight scored questions, optional and without points', async () => {
+    const { questionsForm } = await import('./views');
+    const uc = sampleUseCases('en')[0];
+    const html = questionsForm('en', uc, 'quick', true);
+    expect(html.match(/class="question"/g)).toHaveLength(8);
+    expect(html).toContain('name="legal_effect"');
+    expect(html.indexOf('name="legal_effect"')).toBeGreaterThan(html.indexOf('name="reversibility"'));
+    expect(html).toContain('Decisions with legal effects');
+    expect(questionsForm('ar', uc, 'quick', true)).toContain('القرارات ذات الأثر القانوني');
+  });
+});

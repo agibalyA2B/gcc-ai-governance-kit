@@ -152,3 +152,18 @@ describe('question data', () => {
     expect(QUESTIONS.questions.find((q) => q.id === 'complexity')!.b2b_en).toMatch(/do not soften/i);
   });
 });
+
+describe('decision with legal effects (ADR 027): switches controls on, never moves the tier', () => {
+  it('is an unscored context question with yes and no', () => {
+    const q = QUESTIONS.questions.find((x) => x.id === 'legal_effect')!;
+    expect(q).toMatchObject({ level: 'context' });
+    expect(q.options.map((o) => [o.id, o.points])).toEqual([['yes', 0], ['no', 0]]);
+    expect(QUESTIONS.triggers.some((t) => t.when.some((w) => w.q === 'legal_effect'))).toBe(false);
+  });
+  it('leaves every locked fixture exactly as it was', () => {
+    for (const f of fixtures) for (const v of ['yes', 'no']) {
+      const a = computeTier(f.answers), b = computeTier({ ...f.answers, legal_effect: v });
+      expect({ ...b, factors: b.factors.length }).toEqual({ ...a, factors: a.factors.length });
+    }
+  });
+});

@@ -127,8 +127,8 @@ thead th { font-size: 0.85rem; color: var(--color-text-muted); background: #fbfa
 [aria-invalid='true'] { border-color: var(--tier-unacceptable) !important; }
 .actions { display: flex; gap: var(--space-2); justify-content: flex-end; margin-block-start: var(--space-6); }
 
-.question, .intake { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); margin: 0 0 var(--space-4); }
-.question legend, .intake legend { font-weight: 600; padding-inline: var(--space-2); }
+.question, .intake, .context-q { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); margin: 0 0 var(--space-4); }
+.question legend, .intake legend, .context-q legend { font-weight: 600; padding-inline: var(--space-2); }
 .intake { border-color: var(--color-accent); background: var(--color-surface-muted); }
 .scope-none h3 { margin-block-start: 0; }
 .auto-steps h4 { margin: var(--space-3) 0 var(--space-2); }
@@ -223,8 +223,8 @@ html[lang='ar'] .badge-optional { font-family: var(--font-arabic); }
   .report footer { margin-block-start: 12pt; border-top: 1px solid #ccc; padding-top: 4pt; }
 }
 .btn-lg { padding: 13px 22px; font-size: 1rem; border-radius: 12px; }
-.prio-block { margin-block-start: var(--space-6); padding-block-start: var(--space-4); border-top: 2px dashed var(--color-border); }
-.prio-block h3 { color: var(--color-primary); margin-block: 0 var(--space-2); }
+.prio-block, .context-block { margin-block-start: var(--space-6); padding-block-start: var(--space-4); border-top: 2px dashed var(--color-border); }
+.prio-block h3, .context-block h3 { color: var(--color-primary); margin-block: 0 var(--space-2); }
 .autonomy { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); margin-block: var(--space-4); background: #f4f8f8; }
 .autonomy h3 { margin-block: 0 var(--space-2); font-size: 1rem; }
 .autonomy.warn { background: #fff4ec; border-color: var(--tier-high); }

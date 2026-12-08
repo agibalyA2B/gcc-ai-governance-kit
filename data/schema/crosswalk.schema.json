@@ -1,6 +1,21 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Control crosswalk",
+  "definitions": {
+    "conditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["q", "in"],
+        "properties": {
+          "q": { "type": "string" },
+          "in": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    }
+  },
   "type": "array",
   "items": {
     "type": "object",
@@ -82,6 +97,14 @@
                 "sensitive"
               ]
             }
+          },
+          "requires": {
+            "description": "Extra gate (ADR 027): every condition must match an answer, on top of the tier, AI-type and data filters.",
+            "$ref": "#/definitions/conditions"
+          },
+          "also_if": {
+            "description": "ADR 027: the control also applies, whatever the tier, AI type and data, when every condition matches an answer.",
+            "$ref": "#/definitions/conditions"
           }
         }
       },
