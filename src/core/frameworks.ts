@@ -5,7 +5,7 @@ export const FRAMEWORKS: { id: FrameworkId; en: string; ar: string; short: strin
   { id: 'uae_gov_code', en: 'UAE Gov Services Code', ar: 'كود الإمارات للخدمات الحكومية', short: 'UAE Gov Code' },
   { id: 'uae_pdpl', en: 'UAE PDPL', ar: 'قانون حماية البيانات الشخصية', short: 'PDPL' },
   { id: 'uae_csc_ai', en: 'UAE AI Security Policy (CSC)', ar: 'السياسة الوطنية للأمن السيبراني للذكاء الاصطناعي', short: 'CSC AI' },
-  { id: 'uae_ai_decree', en: 'UAE Federal AI Decree-Law (federal entities)', ar: 'المرسوم بقانون الاتحادي بشأن الذكاء الاصطناعي في الجهات الاتحادية', short: 'UAE AI Decree' },
+  { id: 'uae_ai_decree', en: 'UAE Federal AI Decree-Law (federal entities)', ar: 'المرسوم بقانون الاتحادي بشأن تنظيم استخدام الذكاء الاصطناعي في الجهات الاتحادية', short: 'UAE AI Decree' },
   { id: 'difc_reg10', en: 'DIFC Regulation 10', ar: 'اللائحة 10 لمركز دبي المالي العالمي', short: 'DIFC Reg 10' },
   { id: 'dubai_ethics', en: 'Dubai AI Ethics', ar: 'أخلاقيات الذكاء الاصطناعي في دبي', short: 'Dubai' },
   { id: 'sdaia', en: 'SDAIA AI Ethics', ar: 'مبادئ أخلاقيات الذكاء الاصطناعي (سدايا)', short: 'SDAIA' },

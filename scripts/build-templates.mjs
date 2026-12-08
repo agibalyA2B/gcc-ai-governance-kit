@@ -26,7 +26,7 @@ const FRAMEWORKS = [
   { id: 'uae_pdpl', en: 'UAE PDPL', ar: 'قانون حماية البيانات الشخصية' },
   { id: 'uae_csc_ai', en: 'UAE AI Security Policy (CSC)', ar: 'السياسة الوطنية للأمن السيبراني للذكاء الاصطناعي' },
   // Official text not read yet (ADR 026): references are labelled as needing verification.
-  { id: 'uae_ai_decree', en: 'UAE Federal AI Decree-Law (federal entities)', ar: 'المرسوم بقانون الاتحادي بشأن الذكاء الاصطناعي في الجهات الاتحادية', pending: true },
+  { id: 'uae_ai_decree', en: 'UAE Federal AI Decree-Law (federal entities)', ar: 'المرسوم بقانون الاتحادي بشأن تنظيم استخدام الذكاء الاصطناعي في الجهات الاتحادية', pending: true },
   { id: 'difc_reg10', en: 'DIFC Regulation 10', ar: 'اللائحة 10 لمركز دبي المالي العالمي' },
   { id: 'dubai_ethics', en: 'Dubai AI Ethics', ar: 'أخلاقيات الذكاء الاصطناعي في دبي' },
   { id: 'sdaia', en: 'SDAIA AI Ethics', ar: 'مبادئ أخلاقيات الذكاء الاصطناعي (سدايا)' },
@@ -689,7 +689,7 @@ const NOTICE_ROWS = [
     B('The main reasons for this decision are: [reasons in plain language].', 'الأسباب الرئيسية لهذا القرار هي: [الأسباب بلغة واضحة].'),
     B('The reasons the decision-maker relied on, not a technical description of the model.', 'الأسباب التي استند إليها متخذ القرار، لا وصفاً تقنياً للنموذج.')],
   [B('Your right to a review', 'حقك في المراجعة'),
-    B('If you disagree, you can ask for this decision to be reviewed by a person, or object to it, within [period set by the applicable law or procedure], through [channel].', 'إذا لم توافق على هذا القرار، يمكنك طلب مراجعته من قِبل شخص، أو الاعتراض عليه، خلال [المدة التي يحددها القانون أو الإجراء المعمول به]، عبر [القناة].'),
+    B('If you disagree, you can ask for this decision to be reviewed by a person, or object to it, within [period set by the applicable law or procedure], through [channel].', 'إذا لم توافق على هذا القرار، يمكنك أن تطلب أن يراجعه شخص مختص، أو أن تعترض عليه، خلال [المدة التي يحددها القانون أو الإجراء المعمول به]، عبر [القناة].'),
     B('Use the period and channel your own rules set; the kit does not set them (CTL-HUM-02).', 'استخدم المدة والقناة التي تحددها أنظمتك؛ فالحقيبة لا تحددها (CTL-HUM-02).')],
   [B('Explanation', 'التفسير'),
     B('You can also ask us to explain how the AI was used in your case.', 'ويمكنك أيضاً أن تطلب منا توضيح كيفية استخدام الذكاء الاصطناعي في حالتك.'),
@@ -702,12 +702,12 @@ const REVIEW_ROWS = [
   [B('Decision reference', 'مرجع القرار'), B('[as shown on the decision]', '[كما ورد في القرار]'), B('', '')],
   [B('Date of the decision', 'تاريخ القرار'), B('[date]', '[التاريخ]'), B('', '')],
   [B('What you are asking for', 'ما تطلبه'),
-    B('I ask for this decision to be reviewed by a person. / I object to this decision.', 'أطلب مراجعة هذا القرار من قِبل شخص. / أعترض على هذا القرار.'),
+    B('I ask for this decision to be reviewed by a person. / I object to this decision.', 'أطلب أن يراجع هذا القرارَ شخصٌ مختص. / أعترض على هذا القرار.'),
     B('The person keeps one or both.', 'يختار الشخص أحدهما أو كليهما.')],
   [B('Why', 'السبب'), B('[your reasons, and anything the decision got wrong]', '[أسبابك، وأي خطأ ورد في القرار]'), B('', '')],
   [B('Information to add', 'معلومات إضافية'), B('[documents or facts the decision did not consider]', '[مستندات أو وقائع لم يأخذها القرار في الاعتبار]'), B('', '')],
   [B('How AI was used', 'دور الذكاء الاصطناعي'), B('I would like to know how AI was used in my case. [Yes / No]', 'أرغب في معرفة كيفية استخدام الذكاء الاصطناعي في حالتي. [نعم / لا]'), B('', '')],
-  [B('How to contact you', 'وسيلة التواصل معك'), B('[phone or email]', '[الهاتف أو البريد الإلكتروني]'), B('Ask only for what you need to reply.', 'اطلب فقط ما تحتاجه للرد.')],
+  [B('How to contact you', 'وسيلة التواصل معك'), B('[phone or email]', '[الهاتف أو البريد الإلكتروني]'), B('Ask only for what you need to reply.', 'لا تطلب إلا ما تحتاج إليه للرد.')],
 ];
 const ENTITY_ROWS = [
   [B('Both languages', 'اللغتان'), B('Send the notice in Arabic and English, in the letter or on the screen that gives the outcome.', 'أرسل الإشعار باللغتين العربية والإنجليزية، في الخطاب أو على الشاشة التي تُبلغ بالنتيجة.'), B('CTL-TRA-10', 'CTL-TRA-10')],
