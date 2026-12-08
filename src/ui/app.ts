@@ -111,7 +111,7 @@ function launchSheet(uc: UseCase, fw: FrameworkId[]): { name: string; rows: Row[
   const r = computeTier(uc.answers);
   if (r.tier === 'unacceptable' || actionMatrix(uc.answers, r.tier).level === 4) return [];
   const applicable = new Set(applicableControls(r.tier, uc.answers, fw).map((c) => c.id));
-  const rows = checkStates(uc.channel, uc.checks, uc.evidence, applicable).map(({ item: i, entry, conflicts }): Row => ({
+  const rows = checkStates(uc.channel, uc.checks, uc.evidence, applicable, uc.answers).map(({ item: i, entry, conflicts }): Row => ({
     [t(lang, 'rep.id')]: i.id, [t(lang, 'lc.col.group')]: t(lang, `lc.g.${i.group}`), [t(lang, 'lc.col.check')]: lang === 'ar' ? i.text_ar : i.text_en,
     [t(lang, 'lc.col.evidence')]: lang === 'ar' ? i.evidence_ar : i.evidence_en, [t(lang, 'lc.col.gate')]: t(lang, `stage.${i.gate}`),
     [t(lang, 'ev.status')]: t(lang, `lc.${entry.status || 'unset'}`), [t(lang, 'ev.note')]: entry.note,

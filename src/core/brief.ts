@@ -134,7 +134,7 @@ function evidence(lang: Lang, uc: UseCase, applicable: Control[], audience: Audi
 
 function done(lang: Lang, uc: UseCase, level: AutonomyLevel, applicable: Control[]): Block {
   const T = (k: string) => t(lang, k);
-  const states = checkStates(uc.channel, uc.checks, uc.evidence, new Set(applicable.map((c) => c.id)));
+  const states = checkStates(uc.channel, uc.checks, uc.evidence, new Set(applicable.map((c) => c.id)), uc.answers);
   const open = openAtStage(states, uc.releaseStage);
   return {
     id: 'done', title: T('br.b.done'),

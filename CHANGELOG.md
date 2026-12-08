@@ -17,6 +17,9 @@
   in the action matrix. A ticked action needs a person's approval and can never be set to Allowed. The agent brief then
   states that using AI is not a delegation of the entity's powers, and a new warning fires when decisions with legal
   effects are still set to Allowed (ADR 028).
+- **Decision trace drill.** A launch check for AI that shapes decisions with legal effects: pick one real decision
+  from the pilot and, within 10 minutes, retrieve the AI step, the approver and the exact notice the person received.
+  It must be done before Bounded autonomy (ADR 029).
 
 ## 0.6.0 (2026-12-07)
 Before an agent goes live: a launch checklist, operating conditions and a plain verdict when a design cannot be

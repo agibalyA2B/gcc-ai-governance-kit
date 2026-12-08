@@ -1,111 +1,226 @@
 [
   {
-    "id": "LC-REL-01", "group": "release", "gate": "shadow", "controls": ["CTL-ACC-05", "CTL-ACC-10"],
+    "id": "LC-REL-01",
+    "group": "release",
+    "gate": "shadow",
+    "controls": [
+      "CTL-ACC-05",
+      "CTL-ACC-10"
+    ],
     "text_en": "The release contract is agreed in writing for each action the AI will take.",
     "text_ar": "وثيقة اعتماد الإطلاق متفق عليها كتابياً لكل إجراء سينفذه الذكاء الاصطناعي.",
     "evidence_en": "Signed release contract with its thresholds.",
     "evidence_ar": "وثيقة اعتماد الإطلاق موقّعة، وتتضمن العتبات المحددة."
   },
   {
-    "id": "LC-REL-02", "group": "release", "gate": "bounded", "controls": ["CTL-HUM-06", "CTL-HUM-08"],
+    "id": "LC-REL-02",
+    "group": "release",
+    "gate": "bounded",
+    "controls": [
+      "CTL-HUM-06",
+      "CTL-HUM-08"
+    ],
     "text_en": "It is decided who can withdraw the AI's authority, how fast, and what happens to cases in progress.",
     "text_ar": "حُدّد من يستطيع سحب صلاحية الذكاء الاصطناعي، وبأي سرعة، وما مصير الحالات قيد التنفيذ.",
     "evidence_en": "Suspension procedure with named roles.",
     "evidence_ar": "إجراء تعليق موثّق بأدوار مسمّاة."
   },
   {
-    "id": "LC-ACT-01", "group": "alone", "gate": "shadow", "controls": ["CTL-ACC-02"],
+    "id": "LC-ACT-01",
+    "group": "alone",
+    "gate": "shadow",
+    "controls": [
+      "CTL-ACC-02"
+    ],
     "text_en": "One named person is accountable for what the AI does.",
     "text_ar": "شخص واحد محدد بالاسم مسؤول عمّا يفعله الذكاء الاصطناعي.",
     "evidence_en": "Owner's name in the register.",
     "evidence_ar": "اسم المسؤول في السجل."
   },
   {
-    "id": "LC-ACT-02", "group": "alone", "gate": "assisted", "controls": ["CTL-MON-02"],
+    "id": "LC-ACT-02",
+    "group": "alone",
+    "gate": "assisted",
+    "controls": [
+      "CTL-MON-02"
+    ],
     "text_en": "The log retention period is set, and it is clear who holds the logs.",
     "text_ar": "مدة الاحتفاظ بالسجلات محددة، ومعروف من يحتفظ بها.",
     "evidence_en": "The period you set, the holder, and how you get the logs without the vendor's help.",
     "evidence_ar": "المدة التي حددتها الجهة، ومن يحتفظ بالسجلات، وكيف تصل إليها دون مساعدة المورّد."
   },
   {
-    "id": "LC-ACT-03", "group": "alone", "gate": "bounded", "controls": ["CTL-HUM-06", "CTL-SEC-06"],
+    "id": "LC-ACT-03",
+    "group": "alone",
+    "gate": "bounded",
+    "controls": [
+      "CTL-HUM-06",
+      "CTL-SEC-06"
+    ],
     "text_en": "The stop switch and the rollback have both been tested.",
     "text_ar": "اختُبرت آلية الإيقاف وآلية التراجع كلتاهما.",
     "evidence_en": "Date and result of the last drill, including one action reversed.",
     "evidence_ar": "تاريخ آخر تمرين ونتيجته، بما في ذلك التراجع عن إجراء واحد."
   },
   {
-    "id": "LC-ACT-04", "group": "alone", "gate": "bounded", "controls": ["CTL-MON-02", "CTL-MON-03"],
+    "id": "LC-ACT-04",
+    "group": "alone",
+    "gate": "bounded",
+    "controls": [
+      "CTL-MON-02",
+      "CTL-MON-03"
+    ],
     "text_en": "The four records are kept: what runs, what it may do, each action and the outcome.",
     "text_ar": "تُحفظ السجلات الأربعة: ما الذي يعمل، وما المسموح له، وكل إجراء، والنتيجة.",
     "evidence_en": "One real case traced from request to outcome.",
     "evidence_ar": "حالة حقيقية واحدة جرى تتبعها من الطلب إلى النتيجة."
   },
   {
-    "id": "LC-ACT-05", "group": "alone", "gate": "bounded", "controls": ["CTL-SEC-04", "CTL-SEC-08"],
+    "id": "LC-ACT-05",
+    "group": "alone",
+    "gate": "bounded",
+    "controls": [
+      "CTL-SEC-04",
+      "CTL-SEC-08"
+    ],
     "text_en": "Permissions and limits are enforced outside the AI, by the systems it connects to.",
     "text_ar": "تُفرض الصلاحيات والحدود من خارج الذكاء الاصطناعي، في الأنظمة التي يتصل بها.",
     "evidence_en": "Test showing that an action outside the limits is refused.",
     "evidence_ar": "اختبار يبيّن رفض إجراء يتجاوز الحدود."
   },
   {
-    "id": "LC-ACT-06", "group": "alone", "gate": "bounded", "controls": ["CTL-HUM-11"],
+    "id": "LC-ACT-06",
+    "group": "alone",
+    "gate": "bounded",
+    "controls": [
+      "CTL-HUM-11"
+    ],
     "text_en": "Human review has been shown to catch errors.",
     "text_ar": "ثبت أن المراجعة البشرية تكتشف الأخطاء.",
     "evidence_en": "Results of the test with known flawed cases.",
     "evidence_ar": "نتائج الاختبار بحالات معروفة الخطأ."
   },
   {
-    "id": "LC-CON-01", "group": "conditions", "gate": "bounded", "controls": ["CTL-HUM-04", "CTL-MON-08"],
+    "id": "LC-ACT-07",
+    "group": "alone",
+    "gate": "bounded",
+    "requires": [
+      {
+        "q": "legal_effect",
+        "in": [
+          "yes"
+        ]
+      }
+    ],
+    "controls": [
+      "CTL-ACC-12",
+      "CTL-TRA-10",
+      "CTL-MON-02"
+    ],
+    "text_en": "Decision trace drill: pick one real decision from the pilot and, within 10 minutes, retrieve the AI step, the person who approved it and the exact notice the person affected received.",
+    "text_ar": "تمرين تتبّع القرار: اختر قراراً فعلياً من التجربة، واسترجع خلال 10 دقائق خطوة الذكاء الاصطناعي، ومن اعتمد القرار، ونص الإشعار الذي تلقّاه الشخص المعني كما هو.",
+    "evidence_en": "The decision chosen, the time taken, and what could not be found.",
+    "evidence_ar": "القرار الذي اختير، والوقت المستغرق، وما تعذّر العثور عليه."
+  },
+  {
+    "id": "LC-CON-01",
+    "group": "conditions",
+    "gate": "bounded",
+    "controls": [
+      "CTL-HUM-04",
+      "CTL-MON-08"
+    ],
     "text_en": "For each action, the longest time the AI may run before a person sees the result is stated.",
     "text_ar": "لكل إجراء، حُدّدت أطول مدة يجوز أن يعمل فيها الذكاء الاصطناعي قبل أن يطّلع شخص على النتيجة.",
     "evidence_en": "The time limit per action, and what enforces it.",
     "evidence_ar": "الحد الزمني لكل إجراء، وما الذي يفرضه."
   },
   {
-    "id": "LC-CON-02", "group": "conditions", "gate": "assisted", "controls": ["CTL-SEC-01"],
+    "id": "LC-CON-02",
+    "group": "conditions",
+    "gate": "assisted",
+    "controls": [
+      "CTL-SEC-01"
+    ],
     "text_en": "The inputs it will meet are described, and it has been tested with difficult ones.",
     "text_ar": "وُصفت المدخلات التي سيتعامل معها، واختُبر بمدخلات صعبة منها.",
     "evidence_en": "Test set and results: incomplete, angry, off-topic and misleading requests.",
     "evidence_ar": "مجموعة الاختبار ونتائجها: طلبات ناقصة أو غاضبة أو خارج الموضوع أو مضللة."
   },
   {
-    "id": "LC-CON-03", "group": "conditions", "gate": "assisted", "controls": ["CTL-SEC-01", "CTL-DAT-05"],
+    "id": "LC-CON-03",
+    "group": "conditions",
+    "gate": "assisted",
+    "controls": [
+      "CTL-SEC-01",
+      "CTL-DAT-05"
+    ],
     "text_en": "It has passed a test in the dialects and mixed Arabic-English its users actually use.",
     "text_ar": "اجتاز اختباراً باللهجات وبالخلط بين العربية والإنجليزية كما يستخدمها المتعاملون فعلاً.",
     "evidence_en": "Results per dialect and for mixed language.",
     "evidence_ar": "النتائج لكل لهجة وللخلط اللغوي."
   },
   {
-    "id": "LC-VOI-01", "group": "voice", "gate": "assisted", "channel": "voice", "controls": ["CTL-TRA-01"],
+    "id": "LC-VOI-01",
+    "group": "voice",
+    "gate": "assisted",
+    "channel": "voice",
+    "controls": [
+      "CTL-TRA-01"
+    ],
     "text_en": "It says it is an AI at the start of the call.",
     "text_ar": "يوضح في بداية المكالمة أنه ذكاء اصطناعي.",
     "evidence_en": "Opening script in each language.",
     "evidence_ar": "نص الافتتاح بكل لغة."
   },
   {
-    "id": "LC-VOI-02", "group": "voice", "gate": "assisted", "channel": "voice", "controls": ["CTL-SEC-01"],
+    "id": "LC-VOI-02",
+    "group": "voice",
+    "gate": "assisted",
+    "channel": "voice",
+    "controls": [
+      "CTL-SEC-01"
+    ],
     "text_en": "It stops and listens when the caller interrupts, and ignores speech in the background.",
     "text_ar": "يتوقف ويستمع عندما يقاطعه المتصل، ويتجاهل الكلام في الخلفية.",
     "evidence_en": "Test calls with interruptions and background noise.",
     "evidence_ar": "مكالمات اختبار فيها مقاطعات وضوضاء في الخلفية."
   },
   {
-    "id": "LC-VOI-03", "group": "voice", "gate": "assisted", "channel": "voice", "controls": ["CTL-MON-02"],
+    "id": "LC-VOI-03",
+    "group": "voice",
+    "gate": "assisted",
+    "channel": "voice",
+    "controls": [
+      "CTL-MON-02"
+    ],
     "text_en": "A transcript of what it actually said is kept, with timings.",
     "text_ar": "يُحفظ نص ما قاله فعلاً مع التوقيت.",
     "evidence_en": "Sample transcript checked against the recording.",
     "evidence_ar": "عيّنة من النصوص جرت مطابقتها مع التسجيل."
   },
   {
-    "id": "LC-VOI-04", "group": "voice", "gate": "assisted", "channel": "voice", "controls": ["CTL-HUM-09"],
+    "id": "LC-VOI-04",
+    "group": "voice",
+    "gate": "assisted",
+    "channel": "voice",
+    "controls": [
+      "CTL-HUM-09"
+    ],
     "text_en": "It hands the call to a person with the context, so the caller does not start again.",
     "text_ar": "يحوّل المكالمة إلى موظف مع السياق، فلا يبدأ المتصل من جديد.",
     "evidence_en": "Test handovers, including one asked for by the caller.",
     "evidence_ar": "تجارب تحويل، منها واحدة بطلب من المتصل."
   },
   {
-    "id": "LC-VOI-05", "group": "voice", "gate": "assisted", "channel": "voice", "controls": ["CTL-SEC-01", "CTL-SEC-03"],
+    "id": "LC-VOI-05",
+    "group": "voice",
+    "gate": "assisted",
+    "channel": "voice",
+    "controls": [
+      "CTL-SEC-01",
+      "CTL-SEC-03"
+    ],
     "text_en": "It has been tested with simulated difficult callers in the main dialects.",
     "text_ar": "اختُبر بمحاكاة متصلين صعبين باللهجات الرئيسية.",
     "evidence_en": "Scenarios, results and the failures fixed.",

@@ -541,6 +541,9 @@ test('legal-effect answer: optional, tier unchanged, switches on the notice and 
   await step('Controls');
   await expect(page.locator('li.control', { hasText: 'Notice inside the decision' })).toHaveCount(1);
   await expect(page.locator('li.control', { hasText: 'Decision record for each case' })).toHaveCount(1);
+  await step('Agent brief');
+  await expect(page.getByTestId('launch-checklist').locator('li')).toHaveCount(12);
+  await expect(page.getByTestId('launch-checklist')).toContainText('Decision trace drill');
 });
 
 test('discretionary decision: the AI can never act alone on it, kept, marked in the brief and export', async ({ page }) => {

@@ -61,3 +61,23 @@ describe('launch checks on a use case', () => {
     expect(setCheck(b.checks, 'LC-ACT-01', { status: '', note: '' })).toBeUndefined();
   });
 });
+
+describe('decision trace drill (ADR 029)', () => {
+  const all = new Set(CROSSWALK.map((c) => c.id));
+  const drill = CHECKLIST.find((i) => i.id === 'LC-ACT-07')!;
+  it('asks for one real decision traced in ten minutes, before Bounded autonomy, tied to the record and the notice', () => {
+    expect(drill).toMatchObject({ group: 'alone', gate: 'bounded' });
+    expect(drill.controls).toEqual(['CTL-ACC-12', 'CTL-TRA-10', 'CTL-MON-02']);
+    expect(drill.text_en).toMatch(/10 minutes/);
+    expect(drill.text_ar).toMatch(/10 دقائق/);
+  });
+  it('shows only when the AI has a substantive role in decisions with legal effects', () => {
+    const ids = (answers?: Record<string, string>) => checkStates('text', {}, {}, all, answers).map((s) => s.item.id);
+    expect(ids()).not.toContain('LC-ACT-07');
+    expect(ids({ legal_effect: 'no' })).not.toContain('LC-ACT-07');
+    expect(ids({ legal_effect: 'yes' })).toContain('LC-ACT-07');
+    expect(checkStates('voice', {}, {}, all, { legal_effect: 'yes' })).toHaveLength(17);
+    expect(openAtStage(checkStates('text', {}, {}, all, { legal_effect: 'yes' }), 'assisted').map((s) => s.item.id)).not.toContain('LC-ACT-07');
+    expect(openAtStage(checkStates('text', {}, {}, all, { legal_effect: 'yes' }), 'bounded').map((s) => s.item.id)).toContain('LC-ACT-07');
+  });
+});
