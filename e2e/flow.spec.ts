@@ -251,6 +251,8 @@ test('user guide is linked from the header, covers six topics and loads its scre
   await expect(page.locator('.guide-sec')).toHaveCount(6);
   await expect(page.locator('.tiers dt')).toHaveCount(4);
   await expect(page.locator('.guide')).toContainText('Not mapped yet: the Saudi PDPL');
+  for (const text of ['Decisions with legal effects.', 'Discretionary decisions.', 'Decision trace drill.', 'official text is published'])
+    await expect(page.locator('.guide')).toContainText(text);
   for (const x of ['Not a system of record.', 'Fix in this order.', 'Launch checklist.', 'Not defensible as designed.']) await expect(page.locator('.guide')).toContainText(x);
   const imgs = page.locator('.guide img');
   await expect(imgs).toHaveCount(5);

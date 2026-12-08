@@ -141,7 +141,9 @@ npm test && npm run e2e    # unit and end-to-end tests
 
 ## Roadmap
 
-- **First:** the CBUAE guidance note (February 2026), for licensed financial institutions.
+- **First:** verify the UAE federal AI decree-law against its official text once published, replace topics with
+  article numbers, and map the Cabinet's implementing controls when they are issued.
+- **Next:** the CBUAE guidance note (February 2026), for licensed financial institutions.
 - **Later:** more GCC frameworks (the Saudi PDPL, Qatar, Bahrain, Oman, Kuwait); shareable read-only links; an
   assessment-history diff per use case.
 
@@ -173,7 +175,10 @@ and governance programmes in UAE federal government.
 - تحديد ما يجوز للذكاء الاصطناعي فعله في كل إجراء (مسموح، أو يحتاج إلى موافقة، أو محظور)، مع إمكانية التشديد دون التخفيف؛
 - إنشاء موجز تفويض من ستة بنود، كملحق للجنة أو كمواصفات تسليم للفريق التقني، مع التنبيهات التي تخص حالتك فقط؛
 - تسجيل مرحلة الإطلاق لكل نشر، مع تنبيه إذا بلغ مرحلة التنفيذ وفي الأساسيات فجوات؛
-- قائمة تحقق قبل إطلاق الوكلاء، وفحص لجاهزية الجهة.
+- قائمة تحقق قبل إطلاق الوكلاء، وفحص لجاهزية الجهة؛
+- تطبيق ما أعلنه المرسوم بقانون الاتحادي بشأن الذكاء الاصطناعي في الجهات الاتحادية (ديسمبر 2026): الإشعار ضمن القرار
+  نفسه، وسجل لكل قرار، وعدم ممارسة الذكاء الاصطناعي للسلطة التقديرية، وإعادة تقييم المخاطر أثناء الاستخدام. وتبقى
+  مراجعه «بحاجة إلى تحقق» إلى حين نشر النص الرسمي.
 
 تعمل بالكامل داخل المتصفح، ولا تغادر بياناتك جهازك.
 تُفتح الواجهة بالإنجليزية؛ اضغط «عربي» في أعلى الصفحة وسيُحفظ اختيارك.
