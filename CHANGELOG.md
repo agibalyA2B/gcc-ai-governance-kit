@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.7.0 (date set at release)
+## 0.7.0 (2026-12-08)
 The UAE federal decree-law on AI in federal entities: a new framework, four controls, a discretionary-decision rule in
 the action matrix, a decision trace drill and a bilingual decision notice. The decree's official text was not yet
 available, so all of it is labelled "Needs verification" until the text is read. Scoring, weights, triggers and tiers
