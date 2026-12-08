@@ -20,6 +20,9 @@
 - **Decision trace drill.** A launch check for AI that shapes decisions with legal effects: pick one real decision
   from the pilot and, within 10 minutes, retrieve the AI step, the approver and the exact notice the person received.
   It must be done before Bounded autonomy (ADR 029).
+- **Decision notice template.** Bilingual wording for the notice inside a decision (how AI was used, who decided, the
+  main reasons, how to ask for a review) and a review request a person can fill in, with notes for the entity. Brackets
+  mark what to fill in; the kit sets no deadlines (ADR 030).
 
 ## 0.6.0 (2026-12-07)
 Before an agent goes live: a launch checklist, operating conditions and a plain verdict when a design cannot be

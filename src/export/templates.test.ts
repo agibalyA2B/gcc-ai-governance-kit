@@ -9,7 +9,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const LANGS = ['en', 'ar'] as const;
 const FILES = [
   'register', 'impact-assessment', 'control-checklist',
-  'vendor-ai-risk-assessment', 'committee-charter', 'raci', 'release-contract',
+  'vendor-ai-risk-assessment', 'committee-charter', 'raci', 'release-contract', 'decision-notice',
 ] as const;
 const EXTS = ['xlsx', 'csv', 'md'] as const;
 
@@ -18,7 +18,7 @@ const EXTS = ['xlsx', 'csv', 'md'] as const;
 execFileSync('node', ['scripts/build-templates.mjs'], { cwd: ROOT, stdio: 'pipe' });
 
 describe('templates pack', () => {
-  it('writes all 42 template files', () => {
+  it('writes all 48 template files', () => {
     for (const lang of LANGS) {
       for (const file of FILES) {
         for (const ext of EXTS) {
@@ -104,5 +104,27 @@ describe('UAE AI decree in the control checklist (ADR 026)', () => {
     expect(readFileSync(join(ROOT, 'public/templates/en/control-checklist.csv'), 'utf8'))
       .toContain('UAE Federal AI Decree-Law (federal entities): Grievance and appeal rights (Needs verification)');
     expect(readFileSync(join(ROOT, 'public/templates/ar/control-checklist.md'), 'utf8')).toContain('(بحاجة إلى تحقق)');
+  });
+});
+
+describe('decision notice and review request (ADR 030)', () => {
+  const md = (lang: string) => readFileSync(join(ROOT, 'public/templates', lang, 'decision-notice.md'), 'utf8');
+  it('gives notice wording and a review request in each language, tied to the controls', () => {
+    expect(md('en')).toContain('## Notice inside the decision');
+    expect(md('en')).toContain('## Review request');
+    expect(md('en')).toMatch(/CTL-TRA-10/);
+    expect(md('en')).toMatch(/CTL-ACC-12/);
+    expect(md('ar')).toContain('## الإشعار ضمن القرار نفسه');
+    expect(md('ar')).toContain('## طلب المراجعة');
+  });
+  it('leaves deadlines and the decree reference to the user: no invented periods or article numbers', () => {
+    for (const lang of LANGS) {
+      expect(md(lang)).not.toMatch(/\b\d+ (days|working days|يوم|أيام)\b/);
+      expect(md(lang)).not.toMatch(/Art\. \d|المادة \d/);
+    }
+  });
+  it('opens right-to-left in Arabic', () => {
+    const wb = XLSX.read(readFileSync(join(ROOT, 'public/templates/ar/decision-notice.xlsx')), { type: 'buffer' });
+    expect(wb.Workbook?.Views?.[0]?.RTL).toBe(true);
   });
 });

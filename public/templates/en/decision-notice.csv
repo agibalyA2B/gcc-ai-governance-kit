@@ -1,0 +1,19 @@
+﻿section,part,wording,note
+Section,Part,Suggested wording,How to use it
+Notice inside the decision,How AI was used,"An AI system [describe its role, for example: checked your documents / scored your application / drafted this decision] to help prepare this decision.","Say what the AI did in this case, in one sentence."
+Notice inside the decision,Who decided,"The decision was taken by [job title], [entity], on [date].","Name the role, not the system. The AI does not take discretionary decisions (CTL-HUM-12)."
+Notice inside the decision,Main reasons,The main reasons for this decision are: [reasons in plain language].,"The reasons the decision-maker relied on, not a technical description of the model."
+Notice inside the decision,Your right to a review,"If you disagree, you can ask for this decision to be reviewed by a person, or object to it, within [period set by the applicable law or procedure], through [channel].",Use the period and channel your own rules set; the kit does not set them (CTL-HUM-02).
+Notice inside the decision,Explanation,You can also ask us to explain how the AI was used in your case.,Keep this line where an explanation can be given (CTL-TRA-03).
+Notice inside the decision,Reference,Please quote this reference in any request: [decision reference].,"The same reference as the decision record, so the case can be found quickly (CTL-ACC-12)."
+Review request,Decision reference,[as shown on the decision],
+Review request,Date of the decision,[date],
+Review request,What you are asking for,I ask for this decision to be reviewed by a person. / I object to this decision.,The person keeps one or both.
+Review request,Why,"[your reasons, and anything the decision got wrong]",
+Review request,Information to add,[documents or facts the decision did not consider],
+Review request,How AI was used,I would like to know how AI was used in my case. [Yes / No],
+Review request,How to contact you,[phone or email],Ask only for what you need to reply.
+For the entity,Both languages,"Send the notice in Arabic and English, in the letter or on the screen that gives the outcome.",CTL-TRA-10
+For the entity,Keep what was sent,"Keep the exact text sent with the decision record, with the model or rule version and the approver.",CTL-ACC-12
+For the entity,When no notice is given,"If security or confidentiality rules prevent the notice, record the reason in the decision record.",CTL-TRA-10
+For the entity,Before use,Replace every bracket and have your legal team check the wording against the laws that apply to you.,

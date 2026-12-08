@@ -238,6 +238,9 @@ test('templates page says no upload is needed and links back to the app', async 
   await page.goto('./#/templates');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Prefer spreadsheets? Work offline');
   await expect(page.locator('main')).toContainText('nothing to download or upload');
+  const notice = page.locator('table.templates tr', { hasText: 'Decision notice and review request' });
+  await expect(notice.locator('a')).toHaveCount(6);
+  expect((await page.request.get(await notice.locator('a').first().getAttribute('href') as string, { failOnStatusCode: false })).status()).toBe(200);
   await page.getByRole('link', { name: 'Start an assessment in the browser instead' }).click();
   await expect(page.locator('#f-name')).toBeVisible();
 });

@@ -58,7 +58,7 @@ Qatar, Bahrain, Oman and Kuwait.
 | **Control-evidence map** | Record Met / Partly met / Gap / N/A and the evidence for each applicable control; it is saved with the use case and flows into every export. |
 | **Committee-ready outputs** | A one-to-two-page *AI Use-Case Risk Summary* (print to PDF) with evidence status and a sign-off block, plus control lists as CSV/XLSX with right-to-left Arabic sheets. |
 | **User guide** | An in-app [guide](https://agibalya2b.github.io/gcc-ai-governance-kit/#/guide) in Arabic and English, with screenshots: the three steps, what each tier means, reading controls and badges, exports and backups. Also as PDF: [English](docs/USER-GUIDE.pdf) · [العربية](docs/USER-GUIDE-ar.pdf). |
-| **Templates** | Register, impact assessment, control checklist, vendor AI risk assessment, committee charter, RACI and a one-page release contract in Arabic and English (XLSX, CSV, Markdown) for teams that prefer spreadsheets or work offline. You don't need them to use the app. |
+| **Templates** | Register, impact assessment, control checklist, vendor AI risk assessment, committee charter, RACI, a one-page release contract, and a decision notice with a review request in Arabic and English (XLSX, CSV, Markdown) for teams that prefer spreadsheets or work offline. You don't need them to use the app. |
 
 ## Worked example and sector notes
 

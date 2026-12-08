@@ -517,6 +517,10 @@ const HOW_TO = {
     en: 'Agree this contract in writing before replay starts, one per action or group of actions, so the goalposts cannot move. Set a threshold for each evidence dimension, then record the evidence and the result. A pass means the evidence is sufficient for this bounded authorisation; it never means the system is proved safe. See the autonomy release-ladder guide.',
     ar: 'اتفق على هذه الوثيقة كتابياً قبل بدء المحاكاة بأثر رجعي، وثيقةً لكل إجراء أو مجموعة إجراءات، حتى لا تتغير المعايير لاحقاً. حدّد حدّاً لكل بُعد من أبعاد الأدلة، ثم سجّل الأدلة والنتيجة. النجاح يعني أن الأدلة كافية لهذا التفويض المحدود، ولا يعني أبداً أن النظام ثبتت سلامته. راجع دليل سلّم الإطلاق.',
   },
+  notice: {
+    en: 'Wording for the notice a person receives when AI had a substantive role in a decision with legal effects on them, and a review request they can fill in. Adapt it to your service, use both languages, and keep the exact text sent with the decision record. Brackets mark what you must fill in; the kit sets no deadlines.',
+    ar: 'صياغة للإشعار الذي يتلقّاه الشخص عندما يكون للذكاء الاصطناعي دور جوهري في قرار يرتّب آثاراً قانونية عليه، ونموذج طلب مراجعة يمكنه تعبئته. عدّلهما بما يلائم خدمتك، واستخدم اللغتين، واحتفظ بالنص المرسَل كما هو ضمن سجل القرار. ما بين القوسين يجب أن تعبّئه أنت؛ والحقيبة لا تحدد أي مواعيد.',
+  },
   raci: {
     en: 'R = Responsible (does the work), A = Accountable (owns the outcome and signs it off — exactly one per row), C = Consulted (gives input beforehand), I = Informed (kept up to date afterwards). Adjust role names to match your own organisation structure.',
     ar: 'R = منفِّذ (يقوم بالعمل)، A = مسؤول (يملك النتيجة ويعتمدها — دور واحد فقط في كل صف)، C = مُستشار (يُستشار قبل التنفيذ)، I = يُبلَّغ (يُطلَع على النتيجة لاحقاً). عدّل أسماء الأدوار بما يلائم هيكل مؤسستك.',
@@ -530,6 +534,7 @@ const TITLES = {
   vendor: { en: 'Vendor AI Risk Assessment', ar: 'تقييم مخاطر موردي الذكاء الاصطناعي' },
   charter: { en: 'AI Governance Committee Charter', ar: 'ميثاق لجنة حوكمة الذكاء الاصطناعي' },
   contract: { en: 'AI Release Contract', ar: 'وثيقة اعتماد إطلاق الذكاء الاصطناعي' },
+  notice: { en: 'AI Decision Notice and Review Request', ar: 'إشعار القرار المدعوم بالذكاء الاصطناعي وطلب المراجعة' },
   raci: { en: 'AI Governance RACI Matrix', ar: 'مصفوفة المسؤوليات (RACI) لحوكمة الذكاء الاصطناعي' },
 };
 
@@ -665,6 +670,73 @@ function buildContractForLang(lang) {
   });
 }
 
-for (const lang of LANGS) { buildForLang(lang); buildContractForLang(lang); }
+// ---------- decision notice + review request (ADR 030; controls CTL-TRA-10, CTL-ACC-12, CTL-HUM-02) ----------
 
-console.log(`Wrote 42 template files to public/templates/{${LANGS.join(',')}}/`);
+const NOTICE_SECTIONS = {
+  notice: B('Notice inside the decision', 'الإشعار ضمن القرار نفسه'),
+  review: B('Review request', 'طلب المراجعة'),
+  entity: B('For the entity', 'للجهة'),
+};
+const NOTICE_COLS = { part: B('Part', 'الجزء'), wording: B('Suggested wording', 'الصياغة المقترحة'), note: B('How to use it', 'طريقة الاستخدام') };
+const NOTICE_ROWS = [
+  [B('How AI was used', 'دور الذكاء الاصطناعي'),
+    B('An AI system [describe its role, for example: checked your documents / scored your application / drafted this decision] to help prepare this decision.', 'أسهم نظام ذكاء اصطناعي في إعداد هذا القرار من خلال [صف دوره، مثل: التحقق من مستنداتك / تقييم طلبك / إعداد مسودة هذا القرار].'),
+    B('Say what the AI did in this case, in one sentence.', 'اذكر ما قام به الذكاء الاصطناعي في هذه الحالة في جملة واحدة.')],
+  [B('Who decided', 'من اتخذ القرار'),
+    B('The decision was taken by [job title], [entity], on [date].', 'اتخذ القرار [المسمى الوظيفي] في [اسم الجهة] بتاريخ [التاريخ].'),
+    B('Name the role, not the system. The AI does not take discretionary decisions (CTL-HUM-12).', 'اذكر الدور الوظيفي لا النظام؛ فالذكاء الاصطناعي لا يتخذ القرارات التقديرية (CTL-HUM-12).')],
+  [B('Main reasons', 'الأسباب الرئيسية'),
+    B('The main reasons for this decision are: [reasons in plain language].', 'الأسباب الرئيسية لهذا القرار هي: [الأسباب بلغة واضحة].'),
+    B('The reasons the decision-maker relied on, not a technical description of the model.', 'الأسباب التي استند إليها متخذ القرار، لا وصفاً تقنياً للنموذج.')],
+  [B('Your right to a review', 'حقك في المراجعة'),
+    B('If you disagree, you can ask for this decision to be reviewed by a person, or object to it, within [period set by the applicable law or procedure], through [channel].', 'إذا لم توافق على هذا القرار، يمكنك طلب مراجعته من قِبل شخص، أو الاعتراض عليه، خلال [المدة التي يحددها القانون أو الإجراء المعمول به]، عبر [القناة].'),
+    B('Use the period and channel your own rules set; the kit does not set them (CTL-HUM-02).', 'استخدم المدة والقناة التي تحددها أنظمتك؛ فالحقيبة لا تحددها (CTL-HUM-02).')],
+  [B('Explanation', 'التفسير'),
+    B('You can also ask us to explain how the AI was used in your case.', 'ويمكنك أيضاً أن تطلب منا توضيح كيفية استخدام الذكاء الاصطناعي في حالتك.'),
+    B('Keep this line where an explanation can be given (CTL-TRA-03).', 'أبقِ هذا السطر حيث يمكن تقديم التفسير (CTL-TRA-03).')],
+  [B('Reference', 'المرجع'),
+    B('Please quote this reference in any request: [decision reference].', 'يُرجى ذكر هذا المرجع في أي طلب: [مرجع القرار].'),
+    B('The same reference as the decision record, so the case can be found quickly (CTL-ACC-12).', 'المرجع نفسه المستخدم في سجل القرار، ليُعثر على الحالة بسرعة (CTL-ACC-12).')],
+];
+const REVIEW_ROWS = [
+  [B('Decision reference', 'مرجع القرار'), B('[as shown on the decision]', '[كما ورد في القرار]'), B('', '')],
+  [B('Date of the decision', 'تاريخ القرار'), B('[date]', '[التاريخ]'), B('', '')],
+  [B('What you are asking for', 'ما تطلبه'),
+    B('I ask for this decision to be reviewed by a person. / I object to this decision.', 'أطلب مراجعة هذا القرار من قِبل شخص. / أعترض على هذا القرار.'),
+    B('The person keeps one or both.', 'يختار الشخص أحدهما أو كليهما.')],
+  [B('Why', 'السبب'), B('[your reasons, and anything the decision got wrong]', '[أسبابك، وأي خطأ ورد في القرار]'), B('', '')],
+  [B('Information to add', 'معلومات إضافية'), B('[documents or facts the decision did not consider]', '[مستندات أو وقائع لم يأخذها القرار في الاعتبار]'), B('', '')],
+  [B('How AI was used', 'دور الذكاء الاصطناعي'), B('I would like to know how AI was used in my case. [Yes / No]', 'أرغب في معرفة كيفية استخدام الذكاء الاصطناعي في حالتي. [نعم / لا]'), B('', '')],
+  [B('How to contact you', 'وسيلة التواصل معك'), B('[phone or email]', '[الهاتف أو البريد الإلكتروني]'), B('Ask only for what you need to reply.', 'اطلب فقط ما تحتاجه للرد.')],
+];
+const ENTITY_ROWS = [
+  [B('Both languages', 'اللغتان'), B('Send the notice in Arabic and English, in the letter or on the screen that gives the outcome.', 'أرسل الإشعار باللغتين العربية والإنجليزية، في الخطاب أو على الشاشة التي تُبلغ بالنتيجة.'), B('CTL-TRA-10', 'CTL-TRA-10')],
+  [B('Keep what was sent', 'الاحتفاظ بما أُرسل'), B('Keep the exact text sent with the decision record, with the model or rule version and the approver.', 'احتفظ بالنص المرسَل كما هو ضمن سجل القرار، مع إصدار النموذج أو القاعدة واسم المعتمِد.'), B('CTL-ACC-12', 'CTL-ACC-12')],
+  [B('When no notice is given', 'عند عدم الإشعار'), B('If security or confidentiality rules prevent the notice, record the reason in the decision record.', 'إذا حالت متطلبات الأمن أو السرية دون الإشعار، وثّق السبب في سجل القرار.'), B('CTL-TRA-10', 'CTL-TRA-10')],
+  [B('Before use', 'قبل الاستخدام'), B('Replace every bracket and have your legal team check the wording against the laws that apply to you.', 'استبدل كل ما بين القوسين، واطلب من فريقك القانوني مراجعة الصياغة وفق القوانين المطبّقة عليك.'), B('', '')],
+];
+
+function buildDecisionNotice(lang) {
+  const machineHeader = ['section', 'part', 'wording', 'note'];
+  const humanHeader = [X.section[lang], ...Object.values(NOTICE_COLS).map((c) => c[lang])];
+  const rows = (sec, list) => list.map(([a, b, c]) => [NOTICE_SECTIONS[sec][lang], a[lang], b[lang], c[lang]]);
+  return { machineHeader, humanHeader, dataRows: [...rows('notice', NOTICE_ROWS), ...rows('review', REVIEW_ROWS), ...rows('entity', ENTITY_ROWS)] };
+}
+
+function buildNoticeForLang(lang) {
+  const dir = outDir(lang);
+  const { machineHeader, humanHeader, dataRows } = buildDecisionNotice(lang);
+  const matrix = [machineHeader, humanHeader, ...dataRows];
+  writeXlsxFile(join(dir, 'decision-notice.xlsx'), matrix, { rtl: lang === 'ar', sheetName: 'Decision notice', colWidths: [22, 24, 70, 50] });
+  writeCsvFile(join(dir, 'decision-notice.csv'), matrix);
+  const part = (sec, list) => [`## ${NOTICE_SECTIONS[sec][lang]}`, '', mdTable([NOTICE_COLS.part[lang], NOTICE_COLS.wording[lang], NOTICE_COLS.note[lang]], list.map(([a, b, c]) => [a[lang], b[lang], c[lang]]))];
+  writeMdFile(join(dir, 'decision-notice.md'), {
+    title: TITLES.notice[lang],
+    intro: HOW_TO.notice[lang],
+    sections: [part('notice', NOTICE_ROWS), part('review', REVIEW_ROWS), part('entity', ENTITY_ROWS)],
+  });
+}
+
+for (const lang of LANGS) { buildForLang(lang); buildContractForLang(lang); buildNoticeForLang(lang); }
+
+console.log(`Wrote 48 template files to public/templates/{${LANGS.join(',')}}/`);
