@@ -1050,7 +1050,7 @@
     "title_en": "Notice inside the decision",
     "title_ar": "الإشعار ضمن القرار نفسه",
     "control_text_en": "When AI had a substantive role in a decision with legal effects on a person, say so in the decision itself, in the letter or screen that gives the outcome: what the AI did, who took the decision, and how to ask for a review, in plain Arabic and English. If security or confidentiality rules prevent the notice, record why. This is separate from telling people they are dealing with an AI.",
-    "control_text_ar": "عندما يكون للذكاء الاصطناعي دور جوهري في قرار يرتّب آثاراً قانونية على شخص، يُذكر ذلك في القرار نفسه، أي في الخطاب أو الشاشة التي تُبلغه بالنتيجة: ما الذي قام به الذكاء الاصطناعي، ومن اتخذ القرار، وكيف يطلب مراجعته، بلغة عربية وإنجليزية واضحة. وإذا حالت متطلبات الأمن أو السرية دون الإشعار، يُوثَّق السبب. ويختلف ذلك عن إبلاغ الأشخاص بأنهم يتعاملون مع نظام ذكاء اصطناعي.",
+    "control_text_ar": "عندما يكون للذكاء الاصطناعي دور جوهري في قرار يرتّب آثاراً قانونية على شخص، يُذكر ذلك في القرار نفسه، أي في الخطاب أو الشاشة التي تُبلغه بالنتيجة: ما الذي قام به الذكاء الاصطناعي، ومن اتخذ القرار، وكيف يطلب مراجعته، بلغة واضحة باللغتين العربية والإنجليزية. وإذا حالت متطلبات الأمن أو السرية دون الإشعار، يُوثَّق السبب. ويختلف ذلك عن إبلاغ الأشخاص بأنهم يتعاملون مع نظام ذكاء اصطناعي.",
     "applies_when": {
       "min_tier": "little",
       "ai_types": [],
@@ -3207,7 +3207,7 @@
     "id": "CTL-MON-11",
     "theme": "monitoring",
     "title_en": "Risk re-assessment triggers",
-    "title_ar": "مسببات إعادة تقييم المخاطر",
+    "title_ar": "دواعي إعادة تقييم المخاطر",
     "control_text_en": "List the events that make you re-assess the risk and re-classify the system before it carries on: a change of model, prompt, tool, data source or scope; a serious incident or complaint; and a set interval. Name who runs the re-assessment and record the result.",
     "control_text_ar": "تحديد الأحداث التي تستوجب إعادة تقييم المخاطر وإعادة تصنيف النظام قبل استمرار تشغيله: تغيير النموذج أو التعليمات أو الأداة أو مصدر البيانات أو النطاق، ووقوع حادثة أو شكوى جسيمة، وانقضاء فترة زمنية محددة. وتسمية المسؤول عن إعادة التقييم، وتوثيق نتيجته.",
     "applies_when": {

@@ -317,7 +317,7 @@
       "text_en": "Does the AI have a substantive role in a decision that has legal effects on a person?",
       "text_ar": "هل للذكاء الاصطناعي دور جوهري في قرار يرتّب آثاراً قانونية على شخص؟",
       "help_en": "Legal effects include granting or refusing a licence, permit, benefit or application, or imposing a fine. The role is substantive when the AI output shapes the outcome: a score, a recommendation the decision-maker follows, or a drafted decision. Not scored: the answer only decides which controls apply.",
-      "help_ar": "تشمل الآثار القانونية منح ترخيص أو تصريح أو مستحق أو قبول طلب أو رفضه، أو فرض مخالفة. ويكون الدور جوهرياً حين تؤثر مخرجات الذكاء الاصطناعي في النتيجة، كدرجة تقييم، أو توصية يأخذ بها متخذ القرار، أو مسودة قرار. لا تُحتسب لهذه الإجابة نقاط، وإنما تحدّد الضوابط المنطبقة فقط.",
+      "help_ar": "تشمل الآثار القانونية منح ترخيص أو تصريح أو إعانة أو قبول طلب أو رفضه، أو فرض غرامة. ويكون الدور جوهرياً حين تؤثر مخرجات الذكاء الاصطناعي في النتيجة، كدرجة تقييم، أو توصية يأخذ بها متخذ القرار، أو مسودة قرار. لا تُحتسب لهذه الإجابة نقاط، وإنما تحدّد الضوابط المنطبقة فقط.",
       "options": [
         {
           "id": "yes",
