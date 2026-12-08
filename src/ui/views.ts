@@ -261,7 +261,7 @@ function actionRowHtml(lang: Lang, r: ActionRow): string {
 
 const launchStates = (uc: UseCase, r: TierResult, frameworks: FrameworkId[]): CheckState[] =>
   r.tier === 'unacceptable' || actionMatrix(uc.answers, r.tier).level === 4 ? []
-    : checkStates(uc.channel, uc.checks, uc.evidence, new Set(applicableControls(r.tier, uc.answers, frameworks).map((c) => c.id)));
+    : checkStates(uc.channel, uc.checks, uc.evidence, new Set(applicableControls(r.tier, uc.answers, frameworks).map((c) => c.id)), uc.answers);
 
 /** One banner per stage (ADR 016, ADR 020): basics at Gap in an acting stage, launch checks still open, or both. */
 export function stageBanner(lang: Lang, uc: UseCase, r: TierResult, frameworks: FrameworkId[]): string {
