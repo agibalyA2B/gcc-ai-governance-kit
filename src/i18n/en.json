@@ -536,6 +536,7 @@
   "stage.col": "Release stage",
   "stage.col.date": "Stage set on",
   "tpl.contract": "Release contract (one page)",
+  "tpl.notice": "Decision notice and review request",
   "eu.legend": "Could this AI reach the EU? (optional)",
   "eu.help": "For example, you sell it to EU clients, or its output is used in the EU. This never changes the risk tier; it only points you to a note.",
   "eu.no": "No",
