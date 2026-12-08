@@ -3,7 +3,9 @@
 Audit of `data/crosswalk.json`, carried out on 27 Sep 2026. The UAE Charter names were confirmed on 15 Oct 2026, which
 completed the audit. A row is marked **verified** only when every reference in it
 was checked against an official source fetched on that date. Rows that fail this test ship with `verified: false` and a
-`needs-verification:` note, and the app labels them as such.
+`needs-verification:` note, and the app labels them as such. One exception (ADR 026): references to a framework whose
+official text has not been published or read yet are labelled "Needs verification" on the reference itself, and the
+row's own status covers only the references that were checked.
 
 ## Summary
 
@@ -39,6 +41,29 @@ was checked against an official source fetched on that date. Rows that fail this
   27 Sep 2026 and CTL-MON-10.
 - 8 rows carry a UAE Charter principle name. They were held back as unverified until 15 Oct 2026, when the names were
   checked against the official Charter page (see "What could not be verified" below). One name was corrected.
+
+## UAE federal AI decree-law (added 8 Dec 2026, official text pending)
+
+Source so far: news reports of the government announcement on 8 Dec 2026 (WAM, UAE Barq, Al-Quds, CNN Business
+Arabic, all linked in the rows). The decree number and articles were not given, and the legislation portal blocks
+automated reading. Every reference is therefore a topic name, never an article, and is labelled "Needs verification".
+The reports say the decree covers federal entities, their committees and anyone performing federal government work,
+and not the private sector or the free zones.
+
+| Control | Topic (from the reports) |
+|---|---|
+| CTL-ACC-02 Named accountable owner | Entity stays responsible |
+| CTL-ACC-04 Impact assessment before approval | Risk classification before use |
+| CTL-MON-05 Periodic review and re-tiering | Risk classification during use |
+| CTL-HUM-01 Defined human oversight model | Human review proportionate to risk |
+| CTL-HUM-11 Oversight effectiveness | Human review proportionate to risk |
+| CTL-TRA-04 Notify people of AI-informed decisions | Notice of substantive AI role |
+| CTL-HUM-02 Right to challenge a decision | Grievance and appeal rights |
+| CTL-DAT-03 Privacy review and data minimisation | Data limited to purpose |
+| CTL-SEC-02 AI-specific security assessment | Confidentiality and cybersecurity |
+
+**Left out.** CTL-TRA-03 (explanation on request): the reports mention notice and review rights, not an explanation,
+so the fit is not shown. The Cabinet's implementing controls are a watch item: they will be mapped when published.
 
 ## DIFC Regulation 10 (added 7 Dec 2026)
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **UAE federal AI decree-law.** An eleventh framework for the decree-law on the use of AI in federal entities,
+  announced on 8 Dec 2026. Nine existing controls cite it. Its official text was not available yet, so every reference
+  is a topic from the government announcement, never an article number, and is labelled "Needs verification" on
+  screen, in the report and in the exports (ADR 026).
+
 ## 0.6.0 (2026-12-07)
 Before an agent goes live: a launch checklist, operating conditions and a plain verdict when a design cannot be
 defended, plus a readiness check for the organisation. Scoring, weights and autonomy levels are unchanged, and 0.5

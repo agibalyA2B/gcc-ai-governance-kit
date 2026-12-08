@@ -18,6 +18,7 @@
       "uae_csc_ai": [
         "2.1.1"
       ],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Accountability"
@@ -67,6 +68,9 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [
+        "Entity stays responsible"
+      ],
       "difc_reg10": [],
       "dubai_ethics": [
         "Accountability"
@@ -87,11 +91,15 @@
       "https://www.digitaldubai.ae/docs/default-source/ai-principles-resources/ai-ethics.pdf",
       "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf",
       "https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf",
-      "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+      "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "https://www.wam.ae/ar/article/c3ncq3x-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A-%D8%B4%D8%A3%D9%86-%D8%AA%D9%86%D8%B8%D9%8A%D9%85",
+      "https://www.uaebarq.ae/ar/2026/12/08/%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D9%8B-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA-11/",
+      "https://alquds.com/ar/posts/283928-uae-decree-regulating-artificial-intelligence-use",
+      "https://cnnbusinessarabic.com/technology/1154127/"
     ],
     "verified": true,
     "verified_on": "2026-10-15",
-    "notes": "UAE Charter principle name(s) Governance and accountability confirmed on 2026-10-15 against the official Charter page on the UAE Legislation portal (issued 10 Jun 2024), read in a browser because scripted fetches are blocked. All other refs in this row were confirmed on 2026-09-27. p.9 of the UAE Agentic AI National Reference (July 2026) confirmed against the document text; no public URL known, so it is recorded here rather than in source_urls."
+    "notes": "UAE Charter principle name(s) Governance and accountability confirmed on 2026-10-15 against the official Charter page on the UAE Legislation portal (issued 10 Jun 2024), read in a browser because scripted fetches are blocked. All other refs in this row were confirmed on 2026-09-27. p.9 of the UAE Agentic AI National Reference (July 2026) confirmed against the document text; no public URL known, so it is recorded here rather than in source_urls. needs-verification: UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. The rest of this row stays verified as dated."
   },
   {
     "id": "CTL-ACC-03",
@@ -115,6 +123,7 @@
       "uae_csc_ai": [
         "2.2.1"
       ],
+      "uae_ai_decree": [],
       "difc_reg10": [
         "10.2.2(g)"
       ],
@@ -162,6 +171,9 @@
       "uae_csc_ai": [
         "2.1.2"
       ],
+      "uae_ai_decree": [
+        "Risk classification before use"
+      ],
       "difc_reg10": [
         "10.2.2(d)"
       ],
@@ -193,11 +205,15 @@
       "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689",
       "https://uaelegislation.gov.ae/en/legislations/1972",
       "https://csc.gov.ae/en/w/national-artificial-intelligence-security-policy",
-      "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf"
+      "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf",
+      "https://www.wam.ae/ar/article/c3ncq3x-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A-%D8%B4%D8%A3%D9%86-%D8%AA%D9%86%D8%B8%D9%8A%D9%85",
+      "https://www.uaebarq.ae/ar/2026/12/08/%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D9%8B-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA-11/",
+      "https://alquds.com/ar/posts/283928-uae-decree-regulating-artificial-intelligence-use",
+      "https://cnnbusinessarabic.com/technology/1154127/"
     ],
     "verified": true,
     "verified_on": "2026-09-27",
-    "notes": "ISO/IEC 42001 numbers confirmed via the NIST-hosted crosswalk, which cites the FDIS Annex B guidance numbering that parallels Annex A. Added 2026-10-16 and checked against the official text: UAE PDPL (Federal Decree-Law 45/2021) Art. 21; CSC National Cyber Security Policy for AI v1.1 2.1.2."
+    "notes": "ISO/IEC 42001 numbers confirmed via the NIST-hosted crosswalk, which cites the FDIS Annex B guidance numbering that parallels Annex A. Added 2026-10-16 and checked against the official text: UAE PDPL (Federal Decree-Law 45/2021) Art. 21; CSC National Cyber Security Policy for AI v1.1 2.1.2. needs-verification: UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. The rest of this row stays verified as dated."
   },
   {
     "id": "CTL-ACC-05",
@@ -226,6 +242,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [
@@ -273,6 +290,7 @@
       "uae_csc_ai": [
         "2.1.3"
       ],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Accountability"
@@ -328,6 +346,7 @@
       "uae_csc_ai": [
         "2.5.1"
       ],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [],
@@ -373,6 +392,7 @@
       "uae_gov_code": [],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Accountability"
@@ -424,6 +444,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [
@@ -470,6 +491,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [],
@@ -511,6 +533,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [],
@@ -549,6 +572,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [
         "10.2.2(a)"
       ],
@@ -604,6 +628,7 @@
       "uae_gov_code": [],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Security"
@@ -656,6 +681,7 @@
         "Art. 13"
       ],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [
         "10.3.1(c)"
       ],
@@ -712,6 +738,9 @@
         "Art. 13"
       ],
       "uae_csc_ai": [],
+      "uae_ai_decree": [
+        "Notice of substantive AI role"
+      ],
       "difc_reg10": [],
       "dubai_ethics": [
         "Transparency"
@@ -733,11 +762,15 @@
       "https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf",
       "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689",
       "https://uaecabinet.ae/en/news/under-directives-of-uae-president-and-in-world-first-mohammed-bin-rashid-reveals-new-uae-government-framework-to-deploy-agentic-ai-across-50-of-government-sectors-operations-within-two-years",
-      "https://uaelegislation.gov.ae/en/legislations/1972"
+      "https://uaelegislation.gov.ae/en/legislations/1972",
+      "https://www.wam.ae/ar/article/c3ncq3x-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A-%D8%B4%D8%A3%D9%86-%D8%AA%D9%86%D8%B8%D9%8A%D9%85",
+      "https://www.uaebarq.ae/ar/2026/12/08/%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D9%8B-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA-11/",
+      "https://alquds.com/ar/posts/283928-uae-decree-regulating-artificial-intelligence-use",
+      "https://cnnbusinessarabic.com/technology/1154127/"
     ],
     "verified": true,
     "verified_on": "2026-09-27",
-    "notes": "ISO/IEC 42001 numbers confirmed via the NIST-hosted crosswalk, which cites the FDIS Annex B guidance numbering that parallels Annex A. Added 2026-10-16 and checked against the official text: UAE PDPL (Federal Decree-Law 45/2021) Art. 13. NIST AI RMF 1.0 checked 2026-11-09: no subcategory covers telling an affected person about an AI-informed decision, so no NIST ref is given."
+    "notes": "ISO/IEC 42001 numbers confirmed via the NIST-hosted crosswalk, which cites the FDIS Annex B guidance numbering that parallels Annex A. Added 2026-10-16 and checked against the official text: UAE PDPL (Federal Decree-Law 45/2021) Art. 13. NIST AI RMF 1.0 checked 2026-11-09: no subcategory covers telling an affected person about an AI-informed decision, so no NIST ref is given. needs-verification: UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. The rest of this row stays verified as dated."
   },
   {
     "id": "CTL-TRA-05",
@@ -756,6 +789,7 @@
       "uae_gov_code": [],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Transparency"
@@ -807,6 +841,7 @@
       "uae_gov_code": [],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Transparency"
@@ -849,6 +884,7 @@
       "uae_gov_code": [],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [
@@ -896,6 +932,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Transparency"
@@ -942,6 +979,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [],
@@ -977,6 +1015,7 @@
       "uae_gov_code": [],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Privacy"
@@ -1029,6 +1068,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Fairness"
@@ -1090,6 +1130,9 @@
       "uae_csc_ai": [
         "2.3.5"
       ],
+      "uae_ai_decree": [
+        "Data limited to purpose"
+      ],
       "difc_reg10": [
         "10.2.1"
       ],
@@ -1117,11 +1160,15 @@
       "https://uaecabinet.ae/en/news/under-directives-of-uae-president-and-in-world-first-mohammed-bin-rashid-reveals-new-uae-government-framework-to-deploy-agentic-ai-across-50-of-government-sectors-operations-within-two-years",
       "https://uaelegislation.gov.ae/en/legislations/1972",
       "https://csc.gov.ae/en/w/national-artificial-intelligence-security-policy",
-      "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf"
+      "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf",
+      "https://www.wam.ae/ar/article/c3ncq3x-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A-%D8%B4%D8%A3%D9%86-%D8%AA%D9%86%D8%B8%D9%8A%D9%85",
+      "https://www.uaebarq.ae/ar/2026/12/08/%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D9%8B-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA-11/",
+      "https://alquds.com/ar/posts/283928-uae-decree-regulating-artificial-intelligence-use",
+      "https://cnnbusinessarabic.com/technology/1154127/"
     ],
     "verified": true,
     "verified_on": "2026-10-15",
-    "notes": "UAE Charter principle name(s) Data privacy confirmed on 2026-10-15 against the official Charter page on the UAE Legislation portal (issued 10 Jun 2024), read in a browser because scripted fetches are blocked. All other refs in this row were confirmed on 2026-09-27. Art. 5 of the UAE Government Services Data Sharing Policy (May 2026) confirmed against the policy text; no public URL known, so it is recorded here rather than in source_urls. Added 2026-10-16 and checked against the official text: UAE PDPL (Federal Decree-Law 45/2021) Art. 5, Art. 21; CSC National Cyber Security Policy for AI v1.1 2.3.5."
+    "notes": "UAE Charter principle name(s) Data privacy confirmed on 2026-10-15 against the official Charter page on the UAE Legislation portal (issued 10 Jun 2024), read in a browser because scripted fetches are blocked. All other refs in this row were confirmed on 2026-09-27. Art. 5 of the UAE Government Services Data Sharing Policy (May 2026) confirmed against the policy text; no public URL known, so it is recorded here rather than in source_urls. Added 2026-10-16 and checked against the official text: UAE PDPL (Federal Decree-Law 45/2021) Art. 5, Art. 21; CSC National Cyber Security Policy for AI v1.1 2.3.5. needs-verification: UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. The rest of this row stays verified as dated."
   },
   {
     "id": "CTL-DAT-04",
@@ -1142,6 +1189,7 @@
       "uae_gov_code": [],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Fairness"
@@ -1191,6 +1239,7 @@
       "uae_gov_code": [],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [
         "10.3.1(b)"
       ],
@@ -1243,6 +1292,7 @@
       "uae_gov_code": [],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Privacy"
@@ -1289,6 +1339,7 @@
       "uae_gov_code": [],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [
@@ -1338,6 +1389,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [],
@@ -1382,6 +1434,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [],
@@ -1420,6 +1473,9 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [
+        "Human review proportionate to risk"
+      ],
       "difc_reg10": [
         "10.2.2(d)"
       ],
@@ -1450,11 +1506,15 @@
       "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689",
       "https://uaecabinet.ae/en/news/under-directives-of-uae-president-and-in-world-first-mohammed-bin-rashid-reveals-new-uae-government-framework-to-deploy-agentic-ai-across-50-of-government-sectors-operations-within-two-years",
       "https://uaemodel.egsep.ae/agentic_ai_guide_website.html",
-      "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf"
+      "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf",
+      "https://www.wam.ae/ar/article/c3ncq3x-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A-%D8%B4%D8%A3%D9%86-%D8%AA%D9%86%D8%B8%D9%8A%D9%85",
+      "https://www.uaebarq.ae/ar/2026/12/08/%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D9%8B-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA-11/",
+      "https://alquds.com/ar/posts/283928-uae-decree-regulating-artificial-intelligence-use",
+      "https://cnnbusinessarabic.com/technology/1154127/"
     ],
     "verified": true,
     "verified_on": "2026-10-15",
-    "notes": "UAE Charter principle name(s) Human oversight confirmed on 2026-10-15 against the official Charter page on the UAE Legislation portal (issued 10 Jun 2024), read in a browser because scripted fetches are blocked. All other refs in this row were confirmed on 2026-09-27. p.7 of the UAE Agentic AI National Reference (July 2026) confirmed against the document text; no public URL known, so it is recorded here rather than in source_urls."
+    "notes": "UAE Charter principle name(s) Human oversight confirmed on 2026-10-15 against the official Charter page on the UAE Legislation portal (issued 10 Jun 2024), read in a browser because scripted fetches are blocked. All other refs in this row were confirmed on 2026-09-27. p.7 of the UAE Agentic AI National Reference (July 2026) confirmed against the document text; no public URL known, so it is recorded here rather than in source_urls. needs-verification: UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. The rest of this row stays verified as dated."
   },
   {
     "id": "CTL-HUM-02",
@@ -1484,6 +1544,9 @@
         "Art. 18"
       ],
       "uae_csc_ai": [],
+      "uae_ai_decree": [
+        "Grievance and appeal rights"
+      ],
       "difc_reg10": [],
       "dubai_ethics": [
         "Accountability"
@@ -1506,11 +1569,15 @@
       "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
       "https://uaecabinet.ae/en/news/under-directives-of-uae-president-and-in-world-first-mohammed-bin-rashid-reveals-new-uae-government-framework-to-deploy-agentic-ai-across-50-of-government-sectors-operations-within-two-years",
       "https://uaemodel.egsep.ae/agentic_ai_guide_website.html",
-      "https://uaelegislation.gov.ae/en/legislations/1972"
+      "https://uaelegislation.gov.ae/en/legislations/1972",
+      "https://www.wam.ae/ar/article/c3ncq3x-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A-%D8%B4%D8%A3%D9%86-%D8%AA%D9%86%D8%B8%D9%8A%D9%85",
+      "https://www.uaebarq.ae/ar/2026/12/08/%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D9%8B-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA-11/",
+      "https://alquds.com/ar/posts/283928-uae-decree-regulating-artificial-intelligence-use",
+      "https://cnnbusinessarabic.com/technology/1154127/"
     ],
     "verified": true,
     "verified_on": "2026-09-27",
-    "notes": "ISO/IEC 42001 numbers confirmed via the NIST-hosted crosswalk, which cites the FDIS Annex B guidance numbering that parallels Annex A. Added 2026-10-16 and checked against the official text: UAE PDPL (Federal Decree-Law 45/2021) Art. 18."
+    "notes": "ISO/IEC 42001 numbers confirmed via the NIST-hosted crosswalk, which cites the FDIS Annex B guidance numbering that parallels Annex A. Added 2026-10-16 and checked against the official text: UAE PDPL (Federal Decree-Law 45/2021) Art. 18. needs-verification: UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. The rest of this row stays verified as dated."
   },
   {
     "id": "CTL-HUM-03",
@@ -1532,6 +1599,7 @@
       "uae_gov_code": [],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [],
@@ -1581,6 +1649,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [
         "10.3.2(a)"
       ],
@@ -1642,6 +1711,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Security"
@@ -1695,6 +1765,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Security"
@@ -1747,6 +1818,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [],
@@ -1789,6 +1861,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [],
@@ -1832,6 +1905,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [],
@@ -1875,6 +1949,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [],
@@ -1916,6 +1991,9 @@
       "uae_gov_code": [],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [
+        "Human review proportionate to risk"
+      ],
       "difc_reg10": [],
       "dubai_ethics": [
         "Security"
@@ -1937,11 +2015,15 @@
       "https://www.digitaldubai.ae/docs/default-source/ai-principles-resources/ai-ethics.pdf",
       "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf",
       "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
-      "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689"
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689",
+      "https://www.wam.ae/ar/article/c3ncq3x-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A-%D8%B4%D8%A3%D9%86-%D8%AA%D9%86%D8%B8%D9%8A%D9%85",
+      "https://www.uaebarq.ae/ar/2026/12/08/%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D9%8B-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA-11/",
+      "https://alquds.com/ar/posts/283928-uae-decree-regulating-artificial-intelligence-use",
+      "https://cnnbusinessarabic.com/technology/1154127/"
     ],
     "verified": true,
     "verified_on": "2026-10-15",
-    "notes": "New control (15 Oct 2026, ADR 013). Uses the same references as CTL-HUM-01, already checked against these sources; Art. 14(4)(b) names automation bias and MAP 3.5 requires oversight processes to be assessed, not only defined. Complements CTL-HUM-03 (training and override rates)."
+    "notes": "New control (15 Oct 2026, ADR 013). Uses the same references as CTL-HUM-01, already checked against these sources; Art. 14(4)(b) names automation bias and MAP 3.5 requires oversight processes to be assessed, not only defined. Complements CTL-HUM-03 (training and override rates). needs-verification: UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. The rest of this row stays verified as dated."
   },
   {
     "id": "CTL-SEC-01",
@@ -1967,6 +2049,7 @@
       "uae_csc_ai": [
         "2.4.4"
       ],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Security"
@@ -2022,6 +2105,9 @@
         "2.1.2",
         "2.3.2"
       ],
+      "uae_ai_decree": [
+        "Confidentiality and cybersecurity"
+      ],
       "difc_reg10": [
         "10.3.1(d)"
       ],
@@ -2050,11 +2136,15 @@
       "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689",
       "https://uaelegislation.gov.ae/en/legislations/1972",
       "https://csc.gov.ae/en/w/national-artificial-intelligence-security-policy",
-      "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf"
+      "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf",
+      "https://www.wam.ae/ar/article/c3ncq3x-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A-%D8%B4%D8%A3%D9%86-%D8%AA%D9%86%D8%B8%D9%8A%D9%85",
+      "https://www.uaebarq.ae/ar/2026/12/08/%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D9%8B-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA-11/",
+      "https://alquds.com/ar/posts/283928-uae-decree-regulating-artificial-intelligence-use",
+      "https://cnnbusinessarabic.com/technology/1154127/"
     ],
     "verified": true,
     "verified_on": "2026-09-28",
-    "notes": "ISO/IEC 42001 numbers confirmed via the NIST-hosted crosswalk, which cites the FDIS Annex B guidance numbering that parallels Annex A. Red-team and jailbreak testing (CTL-SEC-09) and model supply chain security (CTL-SEC-10) were split out on 28 Sep 2026 (ADR 010). NIST MAP 1.6 (system requirements elicited, design decisions address AI risks) added on 28 Sep 2026: it is the crosswalk's route to ISO/IEC 42001 A.6.2.2, which MEASURE 2.7 alone does not map to. Text checked in NIST.AI.100-1. Added 2026-10-16 and checked against the official text: UAE PDPL (Federal Decree-Law 45/2021) Art. 20; CSC National Cyber Security Policy for AI v1.1 2.1.2, 2.3.2."
+    "notes": "ISO/IEC 42001 numbers confirmed via the NIST-hosted crosswalk, which cites the FDIS Annex B guidance numbering that parallels Annex A. Red-team and jailbreak testing (CTL-SEC-09) and model supply chain security (CTL-SEC-10) were split out on 28 Sep 2026 (ADR 010). NIST MAP 1.6 (system requirements elicited, design decisions address AI risks) added on 28 Sep 2026: it is the crosswalk's route to ISO/IEC 42001 A.6.2.2, which MEASURE 2.7 alone does not map to. Text checked in NIST.AI.100-1. Added 2026-10-16 and checked against the official text: UAE PDPL (Federal Decree-Law 45/2021) Art. 20; CSC National Cyber Security Policy for AI v1.1 2.1.2, 2.3.2. needs-verification: UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. The rest of this row stays verified as dated."
   },
   {
     "id": "CTL-SEC-03",
@@ -2077,6 +2167,7 @@
       "uae_csc_ai": [
         "2.3.3"
       ],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Security"
@@ -2128,6 +2219,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Security"
@@ -2179,6 +2271,7 @@
       "uae_csc_ai": [
         "2.1.4"
       ],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Security"
@@ -2229,6 +2322,7 @@
         "2.4.2",
         "2.4.3"
       ],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [
@@ -2271,6 +2365,7 @@
       "uae_gov_code": [],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Security"
@@ -2323,6 +2418,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Security"
@@ -2369,6 +2465,7 @@
       "uae_csc_ai": [
         "2.5.2"
       ],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Security"
@@ -2421,6 +2518,7 @@
       "uae_csc_ai": [
         "2.1.3"
       ],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Security"
@@ -2475,6 +2573,7 @@
       "uae_csc_ai": [
         "2.6.1"
       ],
+      "uae_ai_decree": [],
       "difc_reg10": [
         "10.3.1(e)"
       ],
@@ -2527,6 +2626,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Transparency"
@@ -2583,6 +2683,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Transparency"
@@ -2635,6 +2736,7 @@
         "2.6.2",
         "2.6.3"
       ],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [
@@ -2685,6 +2787,9 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [
+        "Risk classification during use"
+      ],
       "difc_reg10": [
         "10.3.1(e)"
       ],
@@ -2709,11 +2814,15 @@
       "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
       "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689",
       "https://uaecabinet.ae/en/news/under-directives-of-uae-president-and-in-world-first-mohammed-bin-rashid-reveals-new-uae-government-framework-to-deploy-agentic-ai-across-50-of-government-sectors-operations-within-two-years",
-      "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf"
+      "https://assets.difc.com/v1/media/edge/images/dubaiintern0078-difcexperie96c5-production-3253/media/project/difcexperiences/difc/difcwebsite/documents/laws--regulations/data-protection-regulation.pdf",
+      "https://www.wam.ae/ar/article/c3ncq3x-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A-%D8%B4%D8%A3%D9%86-%D8%AA%D9%86%D8%B8%D9%8A%D9%85",
+      "https://www.uaebarq.ae/ar/2026/12/08/%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7%D9%8B-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA-11/",
+      "https://alquds.com/ar/posts/283928-uae-decree-regulating-artificial-intelligence-use",
+      "https://cnnbusinessarabic.com/technology/1154127/"
     ],
     "verified": true,
     "verified_on": "2026-09-27",
-    "notes": "ISO/IEC 42001 numbers confirmed via the NIST-hosted crosswalk, which cites the FDIS Annex B guidance numbering that parallels Annex A."
+    "notes": "ISO/IEC 42001 numbers confirmed via the NIST-hosted crosswalk, which cites the FDIS Annex B guidance numbering that parallels Annex A. needs-verification: UAE AI Decree refs are a news summary only (WAM / UAE Barq / Al-Quds / CNN Arabic, 8 Dec 2026); official text pending, so no article numbers are cited. The rest of this row stays verified as dated."
   },
   {
     "id": "CTL-MON-06",
@@ -2732,6 +2841,7 @@
       "uae_gov_code": [],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [
@@ -2773,6 +2883,7 @@
       "uae_gov_code": [],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Security"
@@ -2822,6 +2933,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [
         "Security"
@@ -2873,6 +2985,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [
@@ -2920,6 +3033,7 @@
       ],
       "uae_pdpl": [],
       "uae_csc_ai": [],
+      "uae_ai_decree": [],
       "difc_reg10": [],
       "dubai_ethics": [],
       "sdaia": [],

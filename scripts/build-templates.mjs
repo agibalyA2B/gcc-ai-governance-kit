@@ -25,6 +25,8 @@ const FRAMEWORKS = [
   { id: 'uae_gov_code', en: 'UAE Gov Services Code', ar: 'كود الإمارات للخدمات الحكومية' },
   { id: 'uae_pdpl', en: 'UAE PDPL', ar: 'قانون حماية البيانات الشخصية' },
   { id: 'uae_csc_ai', en: 'UAE AI Security Policy (CSC)', ar: 'السياسة الوطنية للأمن السيبراني للذكاء الاصطناعي' },
+  // Official text not read yet (ADR 026): references are labelled as needing verification.
+  { id: 'uae_ai_decree', en: 'UAE Federal AI Decree-Law (federal entities)', ar: 'المرسوم بقانون الاتحادي بشأن الذكاء الاصطناعي في الجهات الاتحادية', pending: true },
   { id: 'difc_reg10', en: 'DIFC Regulation 10', ar: 'اللائحة 10 لمركز دبي المالي العالمي' },
   { id: 'dubai_ethics', en: 'Dubai AI Ethics', ar: 'أخلاقيات الذكاء الاصطناعي في دبي' },
   { id: 'sdaia', en: 'SDAIA AI Ethics', ar: 'مبادئ أخلاقيات الذكاء الاصطناعي (سدايا)' },
@@ -212,7 +214,7 @@ function controlRow(c, lang) {
   const references = FRAMEWORKS
     .map((fw) => {
       const refs = c.refs[fw.id] ?? [];
-      return refs.length ? `${fw[lang]}: ${refs.join(', ')}` : null;
+      return refs.length ? `${fw[lang]}: ${refs.join(', ')}${fw.pending ? ` (${T('ctl.needs', lang)})` : ''}` : null;
     })
     .filter(Boolean)
     .join('; ');
