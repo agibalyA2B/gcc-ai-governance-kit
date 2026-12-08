@@ -30,6 +30,7 @@ export const WARNINGS: WarningDef[] = [
   { id: 'irreversible', severity: 'critical', owner: 'owner',
     when: (c) => !!c.answers.reversibility && c.answers.reversibility !== 'easy' && c.rows.some((r) => ['update', 'communicate', 'decide'].includes(r.id) && r.permission === 'allowed') },
   { id: 'unseen', severity: 'critical', owner: 'owner', when: (c) => longRuns(c.tier, c.rows).length > 0 },
+  { id: 'discretion', severity: 'critical', gcc: true, owner: 'owner', when: (c) => c.answers.legal_effect === 'yes' && c.rows.some((r) => r.id === 'decide' && r.permission === 'allowed') },
   { id: 'subagent', severity: 'critical', owner: 'platform', when: (c) => agentic(c) && c.level <= 2 },
   { id: 'rubber', severity: 'high', owner: 'supervisor', when: (c) => has(c, 'approval') },
   { id: 'copy', severity: 'high', owner: 'supervisor', when: (c) => c.level === 3 },

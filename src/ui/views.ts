@@ -8,7 +8,7 @@ import { EVIDENCE_STATUSES, evidenceSummary, type EvidenceMap } from '../core/ev
 import { esc, tierIcon } from './html';
 import { recommendAutonomy, nextSteps, type AutonomyResult } from '../core/autonomy';
 import { sensitivity } from '../core/sensitivity';
-import { actionMatrix, looser, PERMISSIONS, UNSEEN, type ActionRow } from '../core/actions';
+import { actionMatrix, looser, DISCRETION_ACTIONS, PERMISSIONS, UNSEEN, type ActionRow } from '../core/actions';
 import { buildBrief, verdictLines, type Audience, type Brief, type Table } from '../core/brief';
 import { STAGES, stageGaps } from '../core/stage';
 import { CHANNELS, CHECK_GROUPS, CHECK_STATUSES, checkStates, openAtStage, type CheckState } from '../core/checklist';
@@ -247,7 +247,9 @@ const permBadge = (lang: Lang, p: string) => `<span class="perm perm-${p}">${t(l
 
 function actionRowHtml(lang: Lang, r: ActionRow): string {
   const id = `act-${r.id}`;
-  return `<tr data-act="${r.id}" data-ceiling="${r.ceiling}"><th scope="row" id="${id}">${t(lang, `act.${r.id}`)}</th>
+  const disc = (DISCRETION_ACTIONS as readonly string[]).includes(r.id)
+    ? `<label class="disc small" title="${esc(t(lang, 'act.disc.hint'))}"><input type="checkbox" data-action="act-disc" data-act="${r.id}" ${r.discretionary ? 'checked' : ''}/> ${t(lang, 'act.disc')}</label>` : '';
+  return `<tr data-act="${r.id}" data-ceiling="${r.ceiling}"><th scope="row"><span id="${id}">${t(lang, `act.${r.id}`)}</span>${disc}</th>
     <td>${permBadge(lang, r.ceiling)}${r.capReasons.length ? `<br/><span class="small muted">${r.capReasons.map((c) => t(lang, `act.cap.${c}`)).join('; ')}</span>` : ''}</td>
     <td><select data-action="act-perm" data-act="${r.id}" aria-labelledby="${id} act-h-setting">${PERMISSIONS.map((p) => `<option value="${p}" ${r.permission === p ? 'selected' : ''}>${t(lang, `perm.${p}`)}${looser(p, r.ceiling) ? ` (${t(lang, 'act.above')})` : ''}</option>`).join('')}</select>
       ${r.loosened ? `<p class="small auto-exceeds" role="note">${t(lang, 'act.loosened')} <button type="button" class="link" data-action="act-accept" data-act="${r.id}">${t(lang, 'act.accept')}</button></p>` : ''}</td>
@@ -291,6 +293,7 @@ export function actionMatrixCard(lang: Lang, uc: UseCase, r: TierResult): string
     ${m.level === 4 ? `<p class="small">${t(lang, 'act.l4')}</p>` : ''}
     <div class="table-wrap"><table class="matrix" aria-labelledby="act-h"><thead><tr>${cols.map((c) => `<th scope="col" id="act-h-${c}">${t(lang, `act.col.${c}`)}</th>`).join('')}</tr></thead>
     <tbody>${m.rows.map((row) => actionRowHtml(lang, row)).join('')}</tbody></table></div>
+    <p class="small muted">${t(lang, 'act.disc.hint')}</p>
     ${uc.answers.ai_type === 'agentic' ? `<p class="small muted">${t(lang, 'act.multi')}</p>` : ''}</div>`;
 }
 

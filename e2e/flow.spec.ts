@@ -542,3 +542,27 @@ test('legal-effect answer: optional, tier unchanged, switches on the notice and 
   await expect(page.locator('li.control', { hasText: 'Notice inside the decision' })).toHaveCount(1);
   await expect(page.locator('li.control', { hasText: 'Decision record for each case' })).toHaveCount(1);
 });
+
+test('discretionary decision: the AI can never act alone on it, kept, marked in the brief and export', async ({ page }) => {
+  await page.getByRole('button', { name: 'Load 2 sample use cases' }).click();
+  await page.getByRole('link', { name: 'Website FAQ chatbot' }).click();
+  const step = (name: string) => page.locator('.stepper').getByRole('link', { name }).click();
+  await step('Deep-dive');
+  for (const [q, v] of [['usage', 'high'], ['complexity', 'low'], ['readiness', 'high']] as const) await page.locator(`input[name="${q}"][value="${v}"]`).check();
+  await step('Risk tier');
+  const matrix = page.getByTestId('action-matrix');
+  const decide = matrix.locator('select[data-action="act-perm"][data-act="decide"]');
+  await expect(decide).toHaveValue('allowed');
+  await expect(matrix.locator('input[data-action="act-disc"][data-act="recommend"]')).toHaveCount(0);
+  await matrix.locator('input[data-action="act-disc"][data-act="decide"]').check();
+  await expect(decide).toHaveValue('approval');
+  await expect(matrix.locator('tr[data-act="decide"]')).toContainText('capped: discretionary decision');
+  await decide.selectOption('allowed');
+  await expect(page.locator('.toast')).toContainText('Not saved');
+  await expect(decide).toHaveValue('approval');
+  await page.reload();
+  await expect(page.getByTestId('action-matrix').locator('input[data-action="act-disc"][data-act="decide"]')).toBeChecked();
+  await step('Agent brief');
+  await expect(page.locator('main')).toContainText("Using AI is not a delegation of the entity's powers.");
+  await expect(page.locator('main')).toContainText('(discretionary decision)');
+});

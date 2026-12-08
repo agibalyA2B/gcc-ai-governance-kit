@@ -98,15 +98,16 @@ function constraints(lang: Lang, uc: UseCase, tier: Tier): Block {
   return { id: 'constraints', title: T('br.b.constraints'), items, afterTitle: T('br.c.resp'), after: [T('br.c.resp.entity'), T(vendor ? 'br.c.resp.vendor' : 'br.c.resp.inhouse')] };
 }
 
-function authority(lang: Lang, rows: ActionRow[], audience: Audience): Block {
+function authority(lang: Lang, rows: ActionRow[], audience: Audience, legalEffect: boolean): Block {
   const T = (k: string) => t(lang, k);
+  const notDelegation = legalEffect || rows.some((r) => r.discretionary);
   return {
     id: 'authority', title: T('br.b.authority'), items: [],
     table: {
       head: ['act.col.action', 'act.col.setting', 'act.col.limits', 'act.col.unseen', 'act.col.rev', 'act.col.approver'].map(T),
-      rows: rows.map((r) => [T(`act.${r.id}`), T(`perm.${r.permission}`), r.limits || '—', r.unseen && r.permission !== 'blocked' ? T(`unseen.${r.unseen}`) : '—', r.reversible ? T(`act.rev.${r.reversible}`) : '—', r.approver || '—']),
+      rows: rows.map((r) => [`${T(`act.${r.id}`)}${r.discretionary ? ` (${T('act.disc.mark')})` : ''}`, T(`perm.${r.permission}`), r.limits || '—', r.unseen && r.permission !== 'blocked' ? T(`unseen.${r.unseen}`) : '—', r.reversible ? T(`act.rev.${r.reversible}`) : '—', r.approver || '—']),
     },
-    after: [T('br.a.role'), T('br.a.sub'), T('br.a.whole'), T('br.a.content'), ...(audience === 'handover' ? [T('br.a.enforce')] : [])],
+    after: [T('br.a.role'), T('br.a.sub'), T('br.a.whole'), ...(notDelegation ? [T('br.a.delegation')] : []), T('br.a.content'), ...(audience === 'handover' ? [T('br.a.enforce')] : [])],
   };
 }
 
@@ -167,7 +168,7 @@ export function buildBrief(uc: UseCase, lang: Lang, frameworks: FrameworkId[], a
     ...base, kind: 'brief', warnings,
     blocks: [
       intent(lang, uc, m.level), context(lang, uc, r.tier, r.points, m.level, m.provisional), constraints(lang, uc, r.tier),
-      authority(lang, m.rows, audience), evidence(lang, uc, applicable, audience), done(lang, uc, m.level, applicable),
+      authority(lang, m.rows, audience, uc.answers.legal_effect === 'yes'), evidence(lang, uc, applicable, audience), done(lang, uc, m.level, applicable),
     ],
   };
 }

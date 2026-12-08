@@ -76,3 +76,13 @@ describe('operating-condition warnings (ADR 021)', () => {
     expect(ids(ctx(agent, { tier: 'high', rows }))).toContain('unseen');
   });
 });
+
+describe('discretion warning (ADR 028)', () => {
+  const lvl1 = { ...quietTool, usage: 'high', complexity: 'low', readiness: 'high' };
+  it('fires when the AI may decide alone on a use case whose decisions have legal effects', () => {
+    expect(ids(ctx({ ...lvl1, legal_effect: 'yes' }))).toContain('discretion');
+    expect(ids(ctx(lvl1))).not.toContain('discretion');
+    const m = actionMatrix({ ...lvl1, legal_effect: 'yes' }, 'little', { decide: { discretionary: true } });
+    expect(ids(ctx({ ...lvl1, legal_effect: 'yes' }, { rows: m.rows }))).not.toContain('discretion');
+  });
+});

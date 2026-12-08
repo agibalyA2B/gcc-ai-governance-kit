@@ -1,4 +1,4 @@
-import { actionMatrix, setAction, normaliseActions, ACTIONS, PROVISIONAL_LEVEL, longRuns } from './actions';
+import { actionMatrix, setAction, normaliseActions, ACTIONS, PROVISIONAL_LEVEL, longRuns, DISCRETION_ACTIONS } from './actions';
 
 // Prioritisation answers that give each recommended level (see autonomy.test.ts).
 const L1 = { usage: 'high', complexity: 'low', readiness: 'high' };
@@ -95,5 +95,31 @@ describe('operating conditions (ADR 021)', () => {
     const c = (s = {}) => actionMatrix(high, 'high', s).rows.map((r) => r.ceiling);
     expect(c({ update: { unseen: 'longer' } })).toEqual(c());
     expect(normaliseActions({ update: { unseen: 'week' }, classify: { unseen: 'day' } })).toEqual({ classify: { unseen: 'day' } });
+  });
+});
+
+describe('discretionary decisions (ADR 028)', () => {
+  const row = (s: Parameters<typeof actionMatrix>[2], id = 'decide', answers = { ...L1, ...easy }) => actionMatrix(answers, 'limited', s).rows.find((r) => r.id === id)!;
+  it('caps a flagged action at Needs approval: the AI never acts alone on it', () => {
+    expect(row({}).ceiling).toBe('allowed');
+    expect(row({ decide: { discretionary: true } })).toMatchObject({ ceiling: 'approval', permission: 'approval', discretionary: true, capReasons: ['discretionary'] });
+    expect(row({ update: { discretionary: true } }, 'update')).toMatchObject({ ceiling: 'approval', discretionary: true });
+  });
+  it('refuses Allowed on a flagged action and keeps Blocked', () => {
+    const s = { decide: { discretionary: true } };
+    expect(setAction(s, 'decide', { permission: 'allowed' }, row(s).ceiling)).toBeNull();
+    expect(row({ decide: { discretionary: true, permission: 'blocked' } }).permission).toBe('blocked');
+  });
+  it('treats a stored Allowed on a flagged action as above the ceiling', () => {
+    expect(row({ decide: { discretionary: true, permission: 'allowed' } })).toMatchObject({ permission: 'approval', loosened: true });
+  });
+  it('cannot be set on recommending or drafting, which the AI may always do', () => {
+    expect(normaliseActions({ recommend: { discretionary: true }, draft: { discretionary: true }, decide: { discretionary: true, x: 1 } }))
+      .toEqual({ decide: { discretionary: true } });
+    expect(DISCRETION_ACTIONS).toEqual(['classify', 'update', 'communicate', 'decide']);
+  });
+  it('leaves rows without the flag exactly as before', () => {
+    expect(actionMatrix({ ...L2, ...easy }, 'limited', {}).rows.map((r) => [r.ceiling, r.discretionary])).toEqual(
+      [['allowed', false], ['allowed', false], ['allowed', false], ['allowed', false], ['approval', false], ['approval', false]]);
   });
 });
