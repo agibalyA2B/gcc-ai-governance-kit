@@ -1,6 +1,6 @@
 import { t, type Lang } from '../i18n';
 import { QUESTIONS, computeTier, topReasons, aiInScope, TIER_ORDER, type Tier, type TierResult } from '../core/scoring';
-import { FRAMEWORKS, refSource, refStatus, refText, type FrameworkId } from '../core/frameworks';
+import { FRAMEWORKS, FRAMEWORK_SOURCES, refSource, refStatus, refText, type FrameworkId } from '../core/frameworks';
 import { applicableControls, verifiedShare, THEMES, CROSSWALK, type Control } from '../core/controls';
 import { EU_EXPOSURE, INPUTS, showsEuNote, type UseCase } from '../core/usecase';
 import { groupByProduct } from '../core/products';
@@ -576,6 +576,7 @@ export function aboutView(lang: Lang): string {
     <h2>${t(lang, 'ab.sources')}</h2><ul>
       <li>${t(lang, 'ab.src.uae')}</li>
       <li><a href="https://uaecabinet.ae/en/news/under-directives-of-uae-president-and-in-world-first-mohammed-bin-rashid-reveals-new-uae-government-framework-to-deploy-agentic-ai-across-50-of-government-sectors-operations-within-two-years" target="_blank" rel="noopener">${t(lang, 'ab.src.uaecode')}</a></li>
+      <li><a href="${FRAMEWORK_SOURCES.uae_ai_decree}" target="_blank" rel="noopener">${t(lang, 'ab.src.decree')}</a></li>
       <li><a href="https://uaemodel.egsep.ae/agentic_ai_guide_website.html" target="_blank" rel="noopener">${t(lang, 'ab.src.egsep')}</a></li>
       <li>${t(lang, 'ab.src.datapolicy')}</li>
       <li>${t(lang, 'ab.src.agenticref')}</li>
@@ -615,14 +616,14 @@ export function guideView(lang: Lang, base: string): string {
     <div class="guide-tools no-print"><button type="button" class="btn" data-action="print-guide">${t(lang, 'gd.print')}</button></div>
     <nav class="guide-toc no-print" aria-label="${t(lang, 'gd.toc')}"><ol>${GUIDE_SECTIONS.map((id) => `<li><button type="button" class="link" data-action="goto" data-target="gd-${id}">${t(lang, `gd.${id}.h`).replace(/^\d+\.\s*/, '')}</button></li>`).join('')}</ol></nav>
     ${sec('s1', `<ol class="steps"><li>${t(lang, 'gd.s1.1')}</li><li>${t(lang, 'gd.s1.2')}</li><li>${t(lang, 'gd.s1.3')}</li></ol>
-      ${fig('home', 'gd.fig.home')}<p>${t(lang, 'gd.s1.fw')}</p>${fig('quick', 'gd.fig.quick')}<p>${t(lang, 'gd.s1.deep')}</p>${fig('tier', 'gd.fig.tier')}`)}
+      ${fig('home', 'gd.fig.home')}<p>${t(lang, 'gd.s1.fw')}</p>${fig('quick', 'gd.fig.quick')}<p>${t(lang, 'gd.s1.deep')}</p><p>${t(lang, 'gd.s1.legal')}</p>${fig('tier', 'gd.fig.tier')}`)}
     ${sec('s2', `<p>${t(lang, 'gd.s2.intro')}</p><p>${t(lang, 'gd.s2.sens')}</p><dl class="tiers">${TIER_ORDER.map((x) => `<dt>${tierBadge(lang, x)}</dt><dd>${t(lang, `gd.t.${x}`)}</dd>`).join('')}</dl>`)}
     ${sec('s3', `<p>${t(lang, 'gd.s3.p1')}</p><p>${t(lang, 'gd.s3.p2')}</p><p>${t(lang, 'gd.s3.badges')}</p>
       <ul class="badges"><li><span class="vbadge verified"><span aria-hidden="true">✓</span> ${t(lang, 'ctl.verified')}</span> ${t(lang, 'gd.s3.v')}</li>
-      <li><span class="vbadge pending"><span aria-hidden="true">⏱</span> ${t(lang, 'ctl.needs')}</span> ${t(lang, 'gd.s3.n')}</li></ul>
+      <li><span class="vbadge pending"><span aria-hidden="true">⏱</span> ${t(lang, 'ctl.needs')}</span> ${t(lang, 'gd.s3.n')}</li></ul><p>${t(lang, 'gd.s3.pending')}</p>
       <p>${t(lang, 'gd.s3.filter')}</p><p>${t(lang, 'gd.s3.evidence')}</p><p>${t(lang, 'gd.s3.gap')}</p><p>${t(lang, 'gd.s3.fix')}</p>${fig('controls', 'gd.fig.controls')}`)}
-    ${sec('s4', `<p>${t(lang, 'gd.s4.p1')}</p><ul>${[1, 2, 3, 4].map((n) => `<li><strong>${t(lang, 'auto.level')} ${n}:</strong> ${levelLabel(lang, n)}</li>`).join('')}</ul><p>${t(lang, 'gd.s4.p2')}</p><p>${t(lang, 'gd.s4.matrix')}</p><p>${t(lang, 'gd.s4.unseen')}</p><p>${t(lang, 'gd.s4.nd')}</p><p>${t(lang, 'gd.s4.stage')}</p>`)}
-    ${sec('s5', `<ul class="plain"><li>${t(lang, 'gd.s5.brief')}</li><li>${t(lang, 'gd.s5.launch')}</li><li>${t(lang, 'gd.s5.org')}</li><li>${t(lang, 'gd.s5.pdf')}</li><li>${t(lang, 'gd.s5.ctl')}</li></ul>${fig('export', 'gd.fig.export')}
+    ${sec('s4', `<p>${t(lang, 'gd.s4.p1')}</p><ul>${[1, 2, 3, 4].map((n) => `<li><strong>${t(lang, 'auto.level')} ${n}:</strong> ${levelLabel(lang, n)}</li>`).join('')}</ul><p>${t(lang, 'gd.s4.p2')}</p><p>${t(lang, 'gd.s4.matrix')}</p><p>${t(lang, 'gd.s4.disc')}</p><p>${t(lang, 'gd.s4.unseen')}</p><p>${t(lang, 'gd.s4.nd')}</p><p>${t(lang, 'gd.s4.stage')}</p>`)}
+    ${sec('s5', `<ul class="plain"><li>${t(lang, 'gd.s5.brief')}</li><li>${t(lang, 'gd.s5.launch')}</li><li>${t(lang, 'gd.s5.drill')}</li><li>${t(lang, 'gd.s5.org')}</li><li>${t(lang, 'gd.s5.pdf')}</li><li>${t(lang, 'gd.s5.ctl')}</li></ul>${fig('export', 'gd.fig.export')}
       <ul class="plain"><li>${t(lang, 'gd.s5.backup')}</li><li>${t(lang, 'gd.s5.share')}</li><li>${t(lang, 'gd.s5.tpl')}</li></ul>`)}
     ${sec('s6', `<p>${t(lang, 'gd.s6.p')}</p><p>${t(lang, 'gd.s6.record')}</p><p>${t(lang, 'gd.s6.clear')}</p>`)}
     <p class="muted small">${t(lang, 'rep.disclaimer')}</p>

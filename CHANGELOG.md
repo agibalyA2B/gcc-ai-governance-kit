@@ -23,6 +23,9 @@
 - **Decision notice template.** Bilingual wording for the notice inside a decision (how AI was used, who decided, the
   main reasons, how to ask for a review) and a review request a person can fill in, with notes for the entity. Brackets
   mark what to fill in; the kit sets no deadlines (ADR 030).
+- **Guide and roadmap.** The user guide covers the legal-effects question, reference-level verification labels,
+  discretionary decisions and the drill; the About page lists the decree-law announcement. The roadmap puts verifying
+  the decree-law first, then the CBUAE guidance note.
 
 ## 0.6.0 (2026-12-07)
 Before an agent goes live: a launch checklist, operating conditions and a plain verdict when a design cannot be
